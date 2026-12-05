@@ -1,0 +1,341 @@
+'use strict';
+/* Иероглифы за неделю: lessons (card → mini quiz), constructor questions, spaced repetition (Leitner), words. */
+const HAS = typeof window.Android !== 'undefined';
+const ALL = [];
+DAYS.forEach((d, di) => d.items.forEach(a => ALL.push({ ch: a[0], py: a[1], ru: a[2], story: a[3], pic: a[4] || null, parts: a[5] || null, day: di })));
+const BY = {}; ALL.forEach(x => { BY[x.ch] = x; });
+const KEY = 'hanzi7.v1';
+const INTERVAL = [0, 1, 2, 4, 7, 15, 30];
+const $app = document.getElementById('app');
+
+/* ---------- state ---------- */
+function blank() { return { v: 1, items: {}, days: {}, streak: { last: 0, n: 0 }, opts: { py: true } }; }
+function valid(s) { return s && s.v === 1 && typeof s.items === 'object' && typeof s.days === 'object'; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) return Object.assign(blank(), s); } catch (e) { } return blank(); }
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+function today() { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); }
+function rec(ch) { return S.items[ch] || (S.items[ch] = { box: 0, due: 0, r: 0, w: 0 }); }
+function isLearned(ch) { const r = S.items[ch]; return !!(r && r.box > 0); }
+function learnedCount() { return ALL.filter(x => isLearned(x.ch)).length; }
+function dueList() { const t = today(); return ALL.filter(x => { const r = S.items[x.ch]; return r && r.box > 0 && r.due <= t; }); }
+function markActive() {
+  const t = today();
+  if (S.streak.last === t) return;
+  S.streak.n = S.streak.last === t - 1 ? S.streak.n + 1 : 1;
+  S.streak.last = t;
+}
+function streakNow() { const t = today(); return (S.streak.last === t || S.streak.last === t - 1) ? S.streak.n : 0; }
+function learn(ch) { const r = rec(ch); if (r.box === 0) { r.box = 1; r.due = today() + 1; } markActive(); save(); }
+function grade(ch, ok) {
+  const r = rec(ch);
+  if (ok) { r.box = Math.min(r.box + 1, 6); r.r++; } else { r.box = 1; r.w++; }
+  r.due = today() + INTERVAL[r.box];
+  markActive(); save();
+}
+function dayDone(i) { return !!S.days[i]; }
+function currentDay() { for (let i = 0; i < DAYS.length; i++) if (!dayDone(i)) return i; return -1; }
+
+/* ---------- helpers ---------- */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.2" aria-hidden="true" width="18" height="18"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3"/></svg>'
+};
+function pic(key) { return key && PICS[key] ? `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PICS[key]}</svg>` : ''; }
+function hz(t, cls) { return `<span class="hz ${cls || ''}" lang="zh-Hans">${t}</span>`; }
+function tone(py) {
+  if (/[āēīōūǖ]/.test(py)) return '1-й тон → ровный';
+  if (/[áéíóúǘ]/.test(py)) return '2-й тон ↗ вверх';
+  if (/[ǎěǐǒǔǚ]/.test(py)) return '3-й тон ↘↗ вниз-вверх';
+  if (/[àèìòùǜ]/.test(py)) return '4-й тон ↘ резко вниз';
+  return 'лёгкий тон';
+}
+function partsHtml(x, withResult) {
+  if (!x.parts) return '';
+  const p = x.parts.map(c => `<div class="part">${hz(c)}</div>`).join('<div class="op">+</div>');
+  return `<div class="parts">${p}${withResult ? `<div class="op">=</div><div class="part res">${withResult === true ? hz(x.ch) : withResult}</div>` : ''}</div>`;
+}
+function partsNames(x) {
+  return x.parts.map(c => BY[c] ? `${c} ${BY[c].ru.split(',')[0]}` : c).join(' + ');
+}
+function seenIn(ch) { return ALL.filter(y => y.parts && y.parts.indexOf(ch) >= 0).slice(0, 4); }
+function wordsWith(ch) { return WORDS.filter(w => w[0].indexOf(ch) >= 0); }
+function wordOpen(w) { return Array.from(w[0]).every(c => isLearned(c)); }
+function toast(t) { if (window.Engine) Engine.toast(t); }
+
+/* ---------- screens ---------- */
+let screen = 'home', L = null, sheetOpen = false;
+function go(s) { screen = s; closeSheet(); render(); window.scrollTo(0, 0); }
+function render() {
+  const f = { home: home, lesson: lessonView, words: wordsView, list: listView, view: viewCard }[screen] || home;
+  $app.innerHTML = f();
+  $app.firstElementChild && $app.firstElementChild.classList.add('fade');
+  bind();
+}
+function bind() {
+  $app.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a, b.dataset.v, b); });
+}
+
+function home() {
+  const cur = currentDay(), n = learnedCount(), due = dueList(), st = streakNow();
+  const days = DAYS.map((d, i) => {
+    const state = dayDone(i) ? 'done' : (i === cur ? 'now' : 'lock');
+    const label = state === 'done' ? 'Готово' : (state === 'now' ? 'Сегодня' : 'Скоро');
+    return `<button class="day ${state}" data-a="day" data-v="${i}"><div class="chip">${i + 1}</div><div class="grow"><div class="t">${d.title}</div><div class="c">${hz(d.items.map(a => a[0]).join(' '))}</div></div><div class="s">${label}</div></button>`;
+  }).join('');
+  const rev = due.length
+    ? `<button class="review" data-a="review"><div class="grow"><b>Повторить сейчас: ${due.length}</b><br><span>Иероглифы, которые пора освежить</span></div><span style="font-size:22px;opacity:1">›</span></button>`
+    : (n ? `<div class="soft small mut">Повторение на сегодня сделано ✓</div>` : '');
+  const nextLabel = cur < 0 ? 'Повторить всё' : (cur === 0 && n === 0 ? 'Начать день 1' : `Продолжить день ${cur + 1}`);
+  return `<div style="display:contents">
+  <div class="row"><div class="grow"><div class="small mut">${cur < 0 ? 'Неделя пройдена!' : `День ${cur + 1} из 7`}</div><h1>Иероглифы за неделю</h1></div>
+  <div class="pill" aria-label="Дней подряд: ${st}">${ICON.flame}${st}</div>
+  <button class="icon" data-a="menu" aria-label="Меню">${ICON.menu}</button></div>
+  <div class="card"><div class="row small" style="justify-content:space-between;margin-bottom:8px"><span>Выучено</span><span>${n} из ${ALL.length}</span></div><div class="bar"><i style="width:${Math.round(n / ALL.length * 100)}%"></i></div></div>
+  ${rev}
+  <div style="display:flex;flex-direction:column;gap:8px">${days}</div>
+  <div class="bottom"><button class="btn" data-a="${cur < 0 ? 'reviewAll' : 'day'}" data-v="${cur}">${nextLabel}</button></div>
+  </div>`;
+}
+
+/* ---------- lesson & review sessions ---------- */
+function pickKind(x) { return x.parts ? (Math.random() < .6 ? 'build' : 'char') : (Math.random() < .5 ? 'meaning' : 'char'); }
+function startLesson(d) {
+  const items = DAYS[d].items.map(a => BY[a[0]]);
+  const q = [];
+  for (let i = 0; i < items.length; i += 4) {
+    const chunk = items.slice(i, i + 4);
+    chunk.forEach(x => q.push({ t: 'card', ch: x.ch }));
+    shuffle(chunk).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? 'build' : 'meaning' }));
+  }
+  shuffle(items).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? (Math.random() < .5 ? 'build' : 'char') : 'char' }));
+  L = { mode: 'lesson', day: d, q: q, i: 0, total: q.length, wrong: 0, ans: null, before: learnedCount() };
+  go('lesson');
+}
+function startReview(list) {
+  const items = shuffle(list).slice(0, 20);
+  if (!items.length) { toast('Пока нечего повторять'); return; }
+  L = { mode: 'review', q: items.map(x => ({ t: 'q', ch: x.ch, kind: pickKind(x) })), i: 0, wrong: 0, ans: null, graded: {} };
+  L.total = L.q.length;
+  go('lesson');
+}
+function lessonView() {
+  if (L.i >= L.q.length) return finishView();
+  const step = L.q[L.i], x = BY[step.ch];
+  const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button>
+    <div class="grow"><div class="small mut">${L.mode === 'lesson' ? `День ${L.day + 1} · ${DAYS[L.day].title}` : 'Повторение'}</div>
+    <div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.round(L.i / L.q.length * 100)}%"></i></div></div>
+    <div class="small mut">${Math.min(L.i + 1, L.q.length)}/${L.q.length}</div></div>`;
+  return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : quizHtml(step, x)}</div>`;
+}
+function cardHtml(x, inLesson) {
+  const first = inLesson && L.i === 0 && L.mode === 'lesson' ? `<div class="soft small">${DAYS[L.day].intro}</div>` : '';
+  const stage = x.pic
+    ? `<div class="stage" id="stage"><svg class="pic" viewBox="0 0 100 100" role="img" aria-label="Рисунок: ${x.ru}">${PICS[x.pic]}</svg><div class="over hz" lang="zh-Hans" aria-hidden="true">${x.ch}</div></div>`
+    : `<div class="center" style="min-height:170px;justify-content:center">${partsHtml(x, true)}<div class="small mut">${partsNames(x)}</div></div>`;
+  const tags = seenIn(x.ch).map(y => `<span class="tag">${hz(y.ch)} ${y.ru.split(',')[0]}</span>`)
+    .concat(wordsWith(x.ch).slice(0, 2).map(w => `<span class="tag">${hz(w[0])} ${w[2]}</span>`));
+  const pyLine = S.opts.py !== false ? `<div class="row" style="justify-content:center;gap:10px"><span class="py">${x.py}</span><span class="tone">${tone(x.py)}</span></div>` : '';
+  const actions = inLesson
+    ? `<div class="btns"><button class="btn grey" data-a="again">Ещё раз</button><button class="btn green" data-a="got" ${x.pic ? 'id="gotBtn"' : ''}>Запомнил</button></div>`
+    : `<button class="btn" data-a="list">К списку</button>`;
+  return `${first}<div class="card center">${stage}${x.pic ? `<button class="btn ghost" id="morph" data-a="morph" style="min-height:44px;width:auto;padding:0 18px">Превратить в иероглиф</button>` : ''}
+    ${pyLine}<div class="mean">${x.ru}</div></div>
+    <div class="soft" style="font-size:15px;line-height:1.45"><b>Подсказка:</b> ${x.story}</div>
+    ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
+    <div class="bottom"><button class="btn ghost" data-a="draw" data-v="${x.ch}">Нарисовать пальцем</button>${actions}</div>`;
+}
+function optionsFor(x, n) {
+  const sameDay = shuffle(ALL.filter(y => y.ch !== x.ch && y.day === x.day && y.ru !== x.ru));
+  const known = shuffle(ALL.filter(y => y.ch !== x.ch && y.day !== x.day && isLearned(y.ch)));
+  const pool = sameDay.concat(known, shuffle(ALL.filter(y => y.ch !== x.ch)));
+  const out = [], used = { [x.ru]: 1 };
+  for (const y of pool) { if (out.length >= n - 1) break; if (!used[y.ru] && out.indexOf(y) < 0) { used[y.ru] = 1; out.push(y); } }
+  return shuffle(out.concat([x]));
+}
+function quizHtml(step, x) {
+  if (!step.opts) step.opts = optionsFor(x, 4).map(y => y.ch);
+  const a = L.ans, done = !!a;
+  const cls = c => !done ? '' : (c === x.ch ? 'ok' : (c === a.pick ? 'bad' : ''));
+  let prompt, opts;
+  if (step.kind === 'char') {
+    prompt = `<div class="q">Какой иероглиф значит «${x.ru}»?</div><div class="card center">${x.pic ? pic(x.pic) : partsHtml(x, '?')}</div>`;
+    opts = step.opts.map(c => `<button class="opt hzopt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''} lang="zh-Hans">${hz(c)}</button>`).join('');
+  } else if (step.kind === 'build') {
+    prompt = `<div class="q">Собери смысл</div><div class="card center">${partsHtml(x, done ? true : '?')}<div class="small mut">${partsNames(x)}</div></div>`;
+    opts = step.opts.map(c => `<button class="opt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''}>${BY[c].ru}</button>`).join('');
+  } else {
+    prompt = `<div class="q">Что значит этот иероглиф?</div><div class="card center">${hz(x.ch, 'big')}${S.opts.py !== false ? `<div class="mut small">${x.py}</div>` : ''}</div>`;
+    opts = step.opts.map(c => { const y = BY[c]; return `<button class="opt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''}>${y.pic ? pic(y.pic) : ''}<span>${y.ru}</span></button>`; }).join('');
+  }
+  const fb = !done ? '' : (a.ok
+    ? `<div class="fb ok"><b>Верно!</b> ${hz(x.ch)} ${x.py} — ${x.ru}</div>`
+    : `<div class="fb bad"><b>Почти.</b> ${hz(x.ch)} ${x.py} — ${x.ru}. ${x.story}</div>`);
+  return `${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${done ? '<button class="btn" data-a="next">Дальше</button>' : ''}</div>`;
+}
+function finishView() {
+  if (L.mode === 'lesson') {
+    const d = L.day, gained = learnedCount() - L.before;
+    const words = WORDS.filter(w => wordOpen(w) && Array.from(w[0]).some(c => BY[c] && BY[c].day === d));
+    return `<div class="card center" style="margin-top:24px"><div class="done-big hz" lang="zh-Hans">好</div><h2>День ${d + 1} пройден!</h2>
+      <div class="mut">Новых иероглифов: ${Math.max(gained, 0)}. Ошибок: ${L.wrong}.<br>Завтра приложение напомнит повторить их.</div></div>
+      ${words.length ? `<div class="small mut">Ты уже можешь прочитать:</div><div style="display:flex;flex-direction:column;gap:8px">${words.slice(0, 6).map(wordRow).join('')}</div>` : ''}
+      <div class="bottom">${d < DAYS.length - 1 ? `<button class="btn" data-a="day" data-v="${d + 1}">Следующий день</button>` : ''}<button class="btn ghost" data-a="home">На главную</button></div>`;
+  }
+  return `<div class="card center" style="margin-top:24px"><div class="done-big hz" lang="zh-Hans">明</div><h2>Повторение готово</h2>
+    <div class="mut">Вопросов: ${L.total}. Ошибок: ${L.wrong}. Иероглифы с ошибками вернутся завтра.</div></div>
+    <div class="bottom"><button class="btn" data-a="home">На главную</button></div>`;
+}
+function wordRow(w) { return `<div class="word"><span class="w hz" lang="zh-Hans">${w[0]}</span><div class="grow"><div style="font-weight:800">${w[2]}</div>${S.opts.py !== false ? `<div class="small mut">${w[1]}</div>` : ''}</div></div>`; }
+function wordsView() {
+  const open = WORDS.filter(wordOpen), locked = WORDS.length - open.length;
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Слова и фразы</h2></div>
+    <div class="soft small">Слова открываются, когда выучены все их иероглифы. Открыто ${open.length} из ${WORDS.length}.</div>
+    <div style="display:flex;flex-direction:column;gap:8px">${open.map(wordRow).join('') || '<div class="mut">Пройди первый день — и появятся первые слова.</div>'}</div>
+    ${locked ? `<div class="small mut" style="text-align:center">Ещё ${locked} ждут впереди</div>` : ''}</div>`;
+}
+function listView() {
+  const cells = DAYS.map((d, i) => `<div class="small mut" style="margin-top:6px">День ${i + 1} · ${d.title}</div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${d.items.map(a =>
+    `<button class="opt hzopt" style="min-height:64px;font-size:34px;${isLearned(a[0]) ? 'border-color:#2E6B4F' : 'opacity:.75'}" data-a="view" data-v="${a[0]}" aria-label="${a[2]}" lang="zh-Hans">${hz(a[0])}</button>`).join('')}</div>`).join('');
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Все иероглифы</h2></div>
+    <div class="soft small">Зелёная рамка — выучено. Нажми на любой, чтобы посмотреть карточку.</div>${cells}</div>`;
+}
+let viewing = null;
+function viewCard() {
+  const x = BY[viewing];
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="list" aria-label="Назад">${ICON.back}</button><h2>Карточка</h2></div>${cardHtml(x, false)}</div>`;
+}
+
+/* ---------- actions ---------- */
+function act(a, v, el) {
+  switch (a) {
+    case 'home': go('home'); break;
+    case 'menu': openMenu(); break;
+    case 'day': {
+      const d = +v; if (d < 0) return;
+      const cur = currentDay();
+      if (!dayDone(d) && d !== cur && cur >= 0 && d > cur) { askLocked(d); return; }
+      startLesson(d); break;
+    }
+    case 'review': startReview(dueList()); break;
+    case 'reviewAll': startReview(dueList().length ? dueList() : ALL.filter(x => isLearned(x.ch))); break;
+    case 'morph': { const s = document.getElementById('stage'); if (s) { s.classList.add('shown'); el.remove(); } break; }
+    case 'got': learn(L.q[L.i].ch); L.i++; L.ans = null; render(); break;
+    case 'again': L.q.push({ t: 'card', ch: L.q[L.i].ch }); L.i++; L.ans = null; render(); break;
+    case 'pick': {
+      if (L.ans) return;
+      const step = L.q[L.i], ok = v === step.ch;
+      L.ans = { pick: v, ok: ok };
+      if (!ok) { L.wrong++; L.q.push({ t: 'q', ch: step.ch, kind: step.kind }); }
+      if (L.mode === 'review' && !L.graded[step.ch]) { L.graded[step.ch] = 1; grade(step.ch, ok); }
+      if (L.mode === 'lesson' && L.i === L.q.length - 1 && ok) finishLesson();
+      render(); break;
+    }
+    case 'next': L.i++; L.ans = null; if (L.mode === 'lesson' && L.i >= L.q.length) finishLesson(); render(); break;
+    case 'draw': openDraw(v); break;
+    case 'words': go('words'); break;
+    case 'list': go('list'); break;
+    case 'view': viewing = v; go('view'); break;
+  }
+}
+function finishLesson() {
+  DAYS[L.day].items.forEach(a => learn(a[0]));
+  S.days[L.day] = true; markActive(); save();
+}
+
+/* ---------- sheets ---------- */
+function sheet(html) {
+  closeSheet();
+  const s = document.createElement('div'); s.className = 'sheet'; s.id = 'sheet';
+  s.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`;
+  s.onclick = e => { if (e.target === s) closeSheet(); };
+  document.body.appendChild(s); sheetOpen = true;
+  s.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => sheetAct(b.dataset.s, b.dataset.v); });
+  const f = s.querySelector('button'); if (f) f.focus();
+  return s;
+}
+function closeSheet() { const s = document.getElementById('sheet'); if (s) s.remove(); sheetOpen = false; }
+function openMenu() {
+  sheet(`<h2>Меню</h2>
+    <button class="menu-item" data-s="list">Все иероглифы</button>
+    <button class="menu-item" data-s="words">Слова и фразы</button>
+    <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
+    <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
+    <button class="menu-item" data-s="restore">Загрузить копию</button>
+    <button class="menu-item" data-s="reset">Начать заново</button>
+    <button class="menu-item" data-s="about">О приложении</button>`);
+}
+function askLocked(d) {
+  sheet(`<h2>День ${d + 1} ещё впереди</h2><div class="mut">Лучше идти по порядку: каждый день опирается на предыдущий. Открыть всё равно?</div>
+    <button class="btn" data-s="close">Вернуться</button><button class="btn ghost" data-s="force" data-v="${d}">Открыть день ${d + 1}</button>`);
+}
+function sheetAct(a, v) {
+  switch (a) {
+    case 'close': closeSheet(); break;
+    case 'force': closeSheet(); startLesson(+v); break;
+    case 'list': go('list'); break;
+    case 'words': go('words'); break;
+    case 'py': S.opts.py = S.opts.py === false; save(); closeSheet(); render(); break;
+    case 'backup': closeSheet(); backup(); break;
+    case 'restore': closeSheet(); restore(); break;
+    case 'reset': sheet(`<h2>Начать заново?</h2><div class="mut">Весь прогресс сотрётся. Сначала можно сохранить копию.</div>
+      <button class="btn" data-s="close">Отмена</button><button class="btn ghost" data-s="resetYes">Стереть прогресс</button>`); break;
+    case 'resetYes': S = blank(); save(); go('home'); toast('Прогресс сброшен'); break;
+    case 'about': closeSheet(); if (window.Engine) Engine.about(); break;
+  }
+}
+
+/* ---------- drawing with a finger ---------- */
+function openDraw(ch) {
+  const s = sheet(`<div class="row"><h2 class="grow">Нарисуй ${hz(ch)}</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+    <div class="draw" id="draw"><div class="ghost hz" lang="zh-Hans" aria-hidden="true">${ch}</div><canvas aria-label="Поле для рисования"></canvas></div>
+    <div class="small mut">Обведи серый иероглиф пальцем: сверху вниз, слева направо.</div>
+    <div class="btns"><button class="btn grey" id="clr">Стереть</button><button class="btn green" data-s="close">Готово</button></div>`);
+  const box = s.querySelector('#draw'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1, r = box.getBoundingClientRect();
+  cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.scale(dpr, dpr);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E1A16'; ctx.lineWidth = Math.max(10, r.width / 28);
+  let drawing = false;
+  const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onpointerdown = e => { drawing = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); };
+  cv.onpointermove = e => { if (!drawing) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); };
+  cv.onpointerup = cv.onpointercancel = () => { drawing = false; };
+  s.querySelector('#clr').onclick = () => ctx.clearRect(0, 0, cv.width, cv.height);
+}
+
+/* ---------- backup ---------- */
+function b64utf8(s) { return btoa(unescape(encodeURIComponent(s))); }
+function stamp() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function backup() {
+  const b64 = b64utf8(JSON.stringify(S)), name = 'Hanzi7-backup-' + stamp() + '.json';
+  if (HAS && Android.saveFile) Android.saveFile(b64, name);
+  else { const a = document.createElement('a'); a.href = 'data:application/json;base64,' + b64; a.download = name; a.click(); window.onSaved(true, name); }
+}
+window.onSaved = function (ok, msg) { toast(ok ? 'Копия сохранена: Download/Hanzi7/' + msg : 'Не удалось сохранить: ' + msg); };
+function restore() {
+  if (HAS && Android.pickFile) { Android.pickFile(); return; }
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => { const f = inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => window.onPicked(f.name, String(rd.result).split(',')[1] || ''); rd.readAsDataURL(f); };
+  inp.click();
+}
+window.onPicked = function (name, b64) {
+  if (!b64) { toast(name || 'Файл не прочитан'); return; }
+  try {
+    const s = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if (!valid(s)) throw new Error('bad');
+    S = Object.assign(blank(), s); save(); go('home'); toast('Прогресс загружен');
+  } catch (e) { toast('Это не копия прогресса этого приложения'); }
+};
+
+/* ---------- back key & start ---------- */
+window.handleBack = function () {
+  if (sheetOpen) { closeSheet(); return true; }
+  if (screen === 'view') { go('list'); return true; }
+  if (screen !== 'home') { go('home'); return true; }
+  return false;
+};
+window.onResumeApp = function () { if (screen === 'home') render(); };
+render();
