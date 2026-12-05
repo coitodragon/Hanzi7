@@ -1,4 +1,4 @@
-# Иероглифы за неделю / Hanzi7 (Android, offline). Built with app-engine 1.0.0. The whole project lives in this one file.
+# Иероглифы за неделю / Hanzi7 (Android, offline). Built with app-engine 1.0.0. The whole project lives in this one file. Repo: coitodragon/Hanzi7.
 # Edit it on GitHub -> Commit -> new APK appears in Releases in 3-5 min,
 # phones see the yellow "New version available" bar and install it with one tap.
 # The Release also has Hanzi7.aab: the Google Play build (no self-update, no internet permission).
