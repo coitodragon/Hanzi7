@@ -936,7 +936,7 @@ jobs:
             if (HAS && Android.saveFile) Android.saveFile(b64, name);
             else { const a = document.createElement('a'); a.href = 'data:application/json;base64,' + b64; a.download = name; a.click(); window.onSaved(true, name); }
           }
-          window.onSaved = function (ok, msg) { toast(ok ? 'Копия сохранена: Download/Hanzi7/' + msg : 'Не удалось сохранить: ' + msg); };
+          window.onSaved = function (ok, msg) { toast(ok ? 'Копия сохранена: ' + (HAS ? 'Download/Hanzi7/' : '') + msg : 'Не удалось сохранить: ' + msg); };
           function restore() {
             if (HAS && Android.pickFile) { Android.pickFile(); return; }
             const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
