@@ -74,6 +74,7 @@ function render() {
   $app.innerHTML = f();
   $app.firstElementChild && $app.firstElementChild.classList.add('fade');
   bind();
+  if (screen === 'lesson' && L && L.q[L.i] && L.q[L.i].t === 'draw') initLessonPad(L.q[L.i].ch); else pad = null;
 }
 function bind() {
   $app.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a, b.dataset.v, b); });
@@ -108,7 +109,7 @@ function startLesson(d) {
   const q = [];
   for (let i = 0; i < items.length; i += 4) {
     const chunk = items.slice(i, i + 4);
-    chunk.forEach(x => q.push({ t: 'card', ch: x.ch }));
+    chunk.forEach(x => { q.push({ t: 'card', ch: x.ch }); q.push({ t: 'draw', ch: x.ch }); });
     shuffle(chunk).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? 'build' : 'meaning' }));
   }
   shuffle(items).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? (Math.random() < .5 ? 'build' : 'char') : 'char' }));
@@ -129,7 +130,7 @@ function lessonView() {
     <div class="grow"><div class="small mut">${L.mode === 'lesson' ? `День ${L.day + 1} · ${DAYS[L.day].title}` : 'Повторение'}</div>
     <div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.round(L.i / L.q.length * 100)}%"></i></div></div>
     <div class="small mut">${Math.min(L.i + 1, L.q.length)}/${L.q.length}</div></div>`;
-  return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : quizHtml(step, x)}</div>`;
+  return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : step.t === 'draw' ? drawStepHtml(x) : quizHtml(step, x)}</div>`;
 }
 function cardHtml(x, inLesson) {
   const first = inLesson && L.i === 0 && L.mode === 'lesson' ? `<div class="soft small">${DAYS[L.day].intro}</div>` : '';
@@ -146,7 +147,7 @@ function cardHtml(x, inLesson) {
     ${pyLine}<div class="mean">${x.ru}</div></div>
     <div class="soft" style="font-size:15px;line-height:1.45"><b>Подсказка:</b> ${x.story}</div>
     ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
-    <div class="bottom"><button class="btn ghost" data-a="draw" data-v="${x.ch}">Нарисовать пальцем</button>${actions}</div>`;
+    <div class="bottom">${inLesson ? '' : `<button class="btn ghost" data-a="draw" data-v="${x.ch}">Нарисовать</button>`}${actions}</div>`;
 }
 function optionsFor(x, n) {
   const sameDay = shuffle(ALL.filter(y => y.ch !== x.ch && y.day === x.day && y.ru !== x.ru));
@@ -224,7 +225,7 @@ function act(a, v, el) {
     case 'reviewAll': startReview(dueList().length ? dueList() : ALL.filter(x => isLearned(x.ch))); break;
     case 'morph': { const s = document.getElementById('stage'); if (s) { s.classList.add('shown'); el.remove(); } break; }
     case 'got': learn(L.q[L.i].ch); L.i++; L.ans = null; render(); break;
-    case 'again': L.q.push({ t: 'card', ch: L.q[L.i].ch }); L.i++; L.ans = null; render(); break;
+    case 'again': L.q.push({ t: 'card', ch: L.q[L.i].ch }, { t: 'draw', ch: L.q[L.i].ch }); L.i++; L.ans = null; render(); break;
     case 'pick': {
       if (L.ans) return;
       const step = L.q[L.i], ok = v === step.ch;
@@ -236,6 +237,8 @@ function act(a, v, el) {
     }
     case 'next': L.i++; L.ans = null; if (L.mode === 'lesson' && L.i >= L.q.length) finishLesson(); render(); break;
     case 'draw': openDraw(v); break;
+    case 'drawn': L.i++; L.ans = null; render(); break;
+    case 'clearPad': if (pad) pad.clear(); break;
     case 'words': go('words'); break;
     case 'list': go('list'); break;
     case 'view': viewing = v; go('view'); break;
@@ -288,22 +291,132 @@ function sheetAct(a, v) {
   }
 }
 
-/* ---------- drawing with a finger ---------- */
+/* ---------- drawing: pen with pressure or finger, one black brush, arrows show stroke order ---------- */
+let pad = null;
+function drawStepHtml(x) {
+  const n = STROKES[x.ch] ? STROKES[x.ch][1].length : 0;
+  return `<div class="q">Нарисуй ${hz(x.ch)} <span class="mut" style="font-weight:400">— ${x.ru}</span></div>
+    <div class="draw" id="pad"></div>
+    <div class="padhint" id="padHint">${n ? `Черта 1 из ${n}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф'}</div>
+    <div class="bottom"><div class="btns"><button class="btn grey" data-a="clearPad">Стереть</button><button class="btn green" data-a="drawn" id="drawnBtn" disabled>Дальше</button></div></div>`;
+}
+function initLessonPad(ch) {
+  const box = document.getElementById('pad'); if (!box) return;
+  pad = makePad(box, ch, (k, n, msg) => {
+    const h = document.getElementById('padHint'), b = document.getElementById('drawnBtn');
+    if (h) { h.textContent = msg; h.classList.toggle('ok', k >= n); }
+    if (b) b.disabled = k < n;
+  });
+}
 function openDraw(ch) {
   const s = sheet(`<div class="row"><h2 class="grow">Нарисуй ${hz(ch)}</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
-    <div class="draw" id="draw"><div class="ghost hz" lang="zh-Hans" aria-hidden="true">${ch}</div><canvas aria-label="Поле для рисования"></canvas></div>
-    <div class="small mut">Обведи серый иероглиф пальцем: сверху вниз, слева направо.</div>
+    <div class="draw" id="draw"></div><div class="padhint" id="sHint"></div>
     <div class="btns"><button class="btn grey" id="clr">Стереть</button><button class="btn green" data-s="close">Готово</button></div>`);
-  const box = s.querySelector('#draw'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
-  const dpr = window.devicePixelRatio || 1, r = box.getBoundingClientRect();
-  cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.scale(dpr, dpr);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E1A16'; ctx.lineWidth = Math.max(10, r.width / 28);
-  let drawing = false;
-  const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  cv.onpointerdown = e => { drawing = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); };
-  cv.onpointermove = e => { if (!drawing) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); };
-  cv.onpointerup = cv.onpointercancel = () => { drawing = false; };
-  s.querySelector('#clr').onclick = () => ctx.clearRect(0, 0, cv.width, cv.height);
+  const p = makePad(s.querySelector('#draw'), ch, (k, n, msg) => { const h = s.querySelector('#sHint'); h.textContent = msg; h.classList.toggle('ok', k >= n); });
+  s.querySelector('#clr').onclick = () => p.clear();
+}
+/* box: square .draw element. onStep(k, n, message) after every stroke. */
+function makePad(box, ch, onStep) {
+  const D = STROKES[ch], N = D ? D[1].length : 1;
+  const R0 = box.getBoundingClientRect(), W = Math.min(R0.width, R0.height || R0.width) || 300, sc = W / 1024;
+  box.style.width = box.style.height = W + 'px'; box.style.margin = '0 auto';
+  const grid = 'M0 512H1024M512 0V1024M0 0L1024 1024M1024 0L0 1024';
+  box.innerHTML = `<svg class="guide" viewBox="0 0 1024 1024" aria-hidden="true"><path class="grid" d="${grid}"/>` +
+    (D ? `<g transform="translate(0,900) scale(1,-1)">${D[0].map((p, i) => `<path class="gs" data-i="${i}" d="${p}"/>`).join('')}</g><g class="arrows"></g>` : '') +
+    `</svg>${D ? '' : `<div class="ghost hz" lang="zh-Hans">${ch}</div>`}<canvas aria-label="Поле для рисования"></canvas>`;
+  const svg = box.querySelector('svg'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); ctx.scale(dpr, dpr);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle = '#111';
+  const BASE = W / 20;
+  let ink = [], cur = null, k = 0, miss = 0, lastPen = -1e9, active = null;
+  const med = i => { const m = D[1][i], o = []; for (let j = 0; j < m.length; j += 2) o.push([m[j], 900 - m[j + 1]]); return o; };
+  function arrows() {
+    if (!D) return;
+    svg.querySelectorAll('.gs').forEach(p => { const i = +p.dataset.i; p.setAttribute('class', 'gs' + (i < k ? ' done' : i === k ? ' cur' : '')); });
+    const g = svg.querySelector('.arrows');
+    if (k >= N) { g.innerHTML = ''; return; }
+    const m = med(k), a = m[m.length - 1], b = m[Math.max(0, m.length - 2)];
+    const ang = Math.atan2(a[1] - b[1], a[0] - b[0]), L = 70, sp = .5;
+    const head = `M${a[0] + Math.cos(ang) * 30} ${a[1] + Math.sin(ang) * 30}L${a[0] - Math.cos(ang - sp) * L} ${a[1] - Math.sin(ang - sp) * L}L${a[0] - Math.cos(ang + sp) * L} ${a[1] - Math.sin(ang + sp) * L}Z`;
+    g.innerHTML = `<polyline class="arr" points="${m.map(p => p.join(',')).join(' ')}"/><path class="arrh" d="${head}"/>` +
+      `<circle class="num" cx="${m[0][0]}" cy="${m[0][1]}" r="50"/><text class="numt" x="${m[0][0]}" y="${m[0][1] + 20}">${k + 1}</text>`;
+  }
+  function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, msg); }
+  /* ---- ink: width from pen pressure; for a finger, from speed (slow = wider, like a brush) ---- */
+  function seg(a, b, c) { // quadratic from mid(a,b) to mid(b,c) through b
+    ctx.lineWidth = (a.w + b.w + c.w) / 3;
+    ctx.beginPath(); ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2); ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2); ctx.stroke();
+  }
+  function dot(p) { ctx.beginPath(); ctx.arc(p.x, p.y, p.w / 2, 0, 7); ctx.fill(); }
+  function paintStroke(s) { if (!s.length) return; dot(s[0]); for (let j = 1; j < s.length; j++) seg(s[Math.max(0, j - 2)], s[j - 1], s[j]); if (s.length > 1) dot(s[s.length - 1]); }
+  function repaint() { ctx.clearRect(0, 0, W, W); ink.forEach(paintStroke); }
+  function point(e) {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp || performance.now();
+    let w;
+    if (e.pointerType === 'pen') {
+      const pr = e.pressure > 0 ? e.pressure : .5;
+      cur.pf = cur.pf == null ? pr : cur.pf * .6 + pr * .4;
+      w = BASE * (.18 + 1.25 * cur.pf);
+    } else {
+      const last = cur.pts[cur.pts.length - 1];
+      const v = last ? Math.hypot(x - last.x, y - last.y) / Math.max(1, t - last.t) : 0;
+      cur.v = cur.v == null ? v : cur.v * .7 + v * .3;
+      w = BASE * Math.max(.55, Math.min(1.15, 1.15 - cur.v * .22));
+    }
+    const n = cur.pts.length; if (n < 4) w *= .55 + n * .15; // soft start
+    return { x: x, y: y, w: w, t: t };
+  }
+  function add(e) {
+    const p = point(e), s = cur.pts, last = s[s.length - 1];
+    if (last && Math.hypot(p.x - last.x, p.y - last.y) < 1.2) return;
+    s.push(p);
+    if (s.length === 1) dot(p); else seg(s[Math.max(0, s.length - 3)], s[s.length - 2], p);
+  }
+  cv.onpointerdown = e => {
+    if (e.pointerType === 'pen') lastPen = performance.now();
+    if (active != null || (e.pointerType === 'touch' && performance.now() - lastPen < 1500)) return; // palm rejection: the pen is near the screen
+    if (D && k >= N) return;
+    active = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    cur = { pts: [] }; add(e); e.preventDefault();
+  };
+  cv.onpointermove = e => {
+    if (e.pointerType === 'pen') lastPen = performance.now(); // also while the pen hovers
+    if (e.pointerId !== active || !cur) return;
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    (list.length ? list : [e]).forEach(add);
+  };
+  cv.onpointerup = cv.onpointercancel = e => {
+    if (e.pointerId !== active) return;
+    active = null; const s = cur ? cur.pts : []; cur = null;
+    if (!s.length) return;
+    if (s.length > 1) dot(s[s.length - 1]);
+    ink.push(s);
+    if (!D) { tell('Хорошо! Можно дорисовать или нажать «Дальше»'); return; }
+    judge(s);
+  };
+  /* ---- check the stroke against the expected one: same place, same direction ---- */
+  function distSeg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; let t = l ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+  function distLine(p, m) { if (m.length === 1) return Math.hypot(p[0] - m[0][0], p[1] - m[0][1]); let d = 1e9; for (let j = 1; j < m.length; j++) d = Math.min(d, distSeg(p, m[j - 1], m[j])); return d; }
+  function len(m) { let l = 0; for (let j = 1; j < m.length; j++) l += Math.hypot(m[j][0] - m[j - 1][0], m[j][1] - m[j - 1][1]); return l; }
+  function judge(s) {
+    const u = s.map(p => [p.x / sc, p.y / sc]), m = med(k), lm = len(m);
+    const tol = 150, avg = (A, B) => A.reduce((t, p) => t + distLine(p, B), 0) / A.length;
+    const near = avg(u, m) < tol && avg(m, u.length > 1 ? u : [u[0], u[0]]) < tol * 1.3;
+    const st = u[0], dirOk = lm < 160 || Math.hypot(st[0] - m[0][0], st[1] - m[0][1]) < Math.hypot(st[0] - m[m.length - 1][0], st[1] - m[m.length - 1][1]);
+    if ((near && dirOk) || miss >= 2) {
+      k++; miss = 0; arrows();
+      if (k >= N) { box.classList.add('win'); tell('Отлично! Иероглиф нарисован ✓'); if (navigator.vibrate) navigator.vibrate(30); }
+      else tell(`Черта ${k + 1} из ${N}: начни у цифры, веди по стрелке`);
+    } else {
+      miss++; ink.pop(); repaint();
+      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+      tell(!near ? `Не та черта. Нужна черта ${k + 1}: от цифры по стрелке` : 'Другое направление: начни у цифры');
+    }
+  }
+  function clear() { ink = []; k = 0; miss = 0; box.classList.remove('win'); repaint(); arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф'); }
+  arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф');
+  return { clear: clear };
 }
 
 /* ---------- backup ---------- */

@@ -67,6 +67,13 @@ h2{margin:0;font-size:20px;font-weight:800}
 .sheet>div{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px 24px;display:flex;flex-direction:column;gap:10px}
 .menu-item{display:flex;align-items:center;min-height:52px;width:100%;border:0;border-radius:14px;background:#fff;padding:0 16px;font-weight:700;font-size:16px;text-align:left}
 .draw{position:relative;width:100%;aspect-ratio:1;max-height:62vh;background:#fff;border-radius:20px;overflow:hidden;touch-action:none}
+.draw svg.guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.draw .grid{stroke:#E8DCC8;stroke-width:4;stroke-dasharray:18 14;fill:none}
+.draw .gs{fill:#EFE6D6;transition:fill .25s}.draw .gs.cur{fill:#E3CFB1}.draw.win .gs{fill:#F6D8D4}
+.draw .arr{fill:none;stroke:var(--red);stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 34;opacity:.9}
+.draw .arrh{fill:var(--red)}.draw .num{fill:var(--red)}.draw .numt{fill:#fff;font:700 60px system-ui,sans-serif;text-anchor:middle}
+.draw.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.padhint{text-align:center;font-size:15px;color:var(--mut);min-height:22px}.padhint.ok{color:var(--green);font-weight:700}
 .draw .ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(72vw,300px);line-height:1;color:#EFE6D6;pointer-events:none}
 .draw canvas{position:absolute;inset:0;width:100%;height:100%}
 .done-big{font-size:64px;line-height:1}
