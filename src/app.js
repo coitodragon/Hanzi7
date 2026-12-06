@@ -42,6 +42,7 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.2" aria-hidden="true" width="18" height="18"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3"/></svg>'
 };
 function pic(key) { return key && PICS[key] ? `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PICS[key]}</svg>` : ''; }
@@ -75,6 +76,7 @@ function render() {
   $app.firstElementChild && $app.firstElementChild.classList.add('fade');
   bind();
   if (screen === 'lesson' && L && L.q[L.i] && L.q[L.i].t === 'draw') initLessonPad(L.q[L.i].ch); else pad = null;
+  autoSay();
 }
 function bind() {
   $app.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a, b.dataset.v, b); });
@@ -103,7 +105,11 @@ function home() {
 }
 
 /* ---------- lesson & review sessions ---------- */
-function pickKind(x) { return x.parts ? (Math.random() < .6 ? 'build' : 'char') : (Math.random() < .5 ? 'meaning' : 'char'); }
+function soundOn() { return S.opts.snd !== false && ttsState !== 3 && ttsState !== 2; }
+function pickKind(x) {
+  if (soundOn() && Math.random() < .25) return 'listen';
+  return x.parts ? (Math.random() < .6 ? 'build' : 'char') : (Math.random() < .5 ? 'meaning' : 'char');
+}
 function startLesson(d) {
   const items = DAYS[d].items.map(a => BY[a[0]]);
   const q = [];
@@ -112,14 +118,14 @@ function startLesson(d) {
     chunk.forEach(x => { q.push({ t: 'card', ch: x.ch }); q.push({ t: 'draw', ch: x.ch }); });
     shuffle(chunk).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? 'build' : 'meaning' }));
   }
-  shuffle(items).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? (Math.random() < .5 ? 'build' : 'char') : 'char' }));
+  shuffle(items).forEach(x => q.push({ t: 'q', ch: x.ch, kind: soundOn() && Math.random() < .3 ? 'listen' : (x.parts ? (Math.random() < .5 ? 'build' : 'char') : 'char') }));
   L = { mode: 'lesson', day: d, q: q, i: 0, total: q.length, wrong: 0, ans: null, before: learnedCount() };
   go('lesson');
 }
-function startReview(list) {
+function startReview(list, practiceDay) {
   const items = shuffle(list).slice(0, 20);
   if (!items.length) { toast('Пока нечего повторять'); return; }
-  L = { mode: 'review', q: items.map(x => ({ t: 'q', ch: x.ch, kind: pickKind(x) })), i: 0, wrong: 0, ans: null, graded: {} };
+  L = { mode: practiceDay === undefined ? 'review' : 'practice', day: practiceDay, q: items.map(x => ({ t: 'q', ch: x.ch, kind: pickKind(x) })), i: 0, wrong: 0, ans: null, graded: {} };
   L.total = L.q.length;
   go('lesson');
 }
@@ -127,7 +133,7 @@ function lessonView() {
   if (L.i >= L.q.length) return finishView();
   const step = L.q[L.i], x = BY[step.ch];
   const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button>
-    <div class="grow"><div class="small mut">${L.mode === 'lesson' ? `День ${L.day + 1} · ${DAYS[L.day].title}` : 'Повторение'}</div>
+    <div class="grow"><div class="small mut">${L.mode === 'lesson' ? `День ${L.day + 1} · ${DAYS[L.day].title}` : (L.mode === 'practice' ? `Тренировка · ${DAYS[L.day].title}` : 'Повторение')}</div>
     <div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.round(L.i / L.q.length * 100)}%"></i></div></div>
     <div class="small mut">${Math.min(L.i + 1, L.q.length)}/${L.q.length}</div></div>`;
   return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : step.t === 'draw' ? drawStepHtml(x) : quizHtml(step, x)}</div>`;
@@ -139,26 +145,33 @@ function cardHtml(x, inLesson) {
     : `<div class="center" style="min-height:170px;justify-content:center">${partsHtml(x, true)}<div class="small mut">${partsNames(x)}</div></div>`;
   const tags = seenIn(x.ch).map(y => `<span class="tag">${hz(y.ch)} ${y.ru.split(',')[0]}</span>`)
     .concat(wordsWith(x.ch).slice(0, 2).map(w => `<span class="tag">${hz(w[0])} ${w[2]}</span>`));
-  const pyLine = S.opts.py !== false ? `<div class="row" style="justify-content:center;gap:10px"><span class="py">${x.py}</span><span class="tone">${tone(x.py)}</span></div>` : '';
+  const pyLine = S.opts.py !== false ? `<div class="row" style="justify-content:center;gap:10px"><span class="py">${x.py}</span><span class="tone">${tone(x.py)}</span>${spk(x.ch)}</div>` : `<div class="row" style="justify-content:center">${spk(x.ch)}</div>`;
+  const snd = SOUND[x.ch], real = snd ? null : REAL[x.ch];
+  const notes = (snd ? `<div class="soft small"><b>Подсказка звука:</b> ${hz(snd[0])} ${snd[1]} → ${hz(x.ch)} ${x.py}. Часть иероглифа подсказывает чтение — так устроено большинство иероглифов.</div>` : '')
+    + (real ? `<div class="small mut"><b>На самом деле:</b> ${real}</div>` : (x.pic ? '<div class="small mut"><b>На самом деле:</b> это настоящий древний рисунок.</div>' : ''));
   const actions = inLesson
     ? `<div class="btns"><button class="btn grey" data-a="again">Ещё раз</button><button class="btn green" data-a="got" ${x.pic ? 'id="gotBtn"' : ''}>Запомнил</button></div>`
     : `<button class="btn" data-a="list">К списку</button>`;
   return `${first}<div class="card center">${stage}${x.pic ? `<button class="btn ghost" id="morph" data-a="morph" style="min-height:44px;width:auto;padding:0 18px">Превратить в иероглиф</button>` : ''}
     ${pyLine}<div class="mean">${x.ru}</div></div>
-    <div class="soft" style="font-size:15px;line-height:1.45"><b>Подсказка:</b> ${x.story}</div>
+    <div class="soft" style="font-size:15px;line-height:1.45"><b>${REAL[x.ch] ? 'Запоминалка' : 'Подсказка'}:</b> ${x.story}</div>${notes}
     ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
     <div class="bottom">${inLesson ? '' : `<button class="btn ghost" data-a="draw" data-v="${x.ch}">Нарисовать</button>`}${actions}</div>`;
 }
-function optionsFor(x, n) {
+function optionsFor(x, n, bySound) {
   const sameDay = shuffle(ALL.filter(y => y.ch !== x.ch && y.day === x.day && y.ru !== x.ru));
   const known = shuffle(ALL.filter(y => y.ch !== x.ch && y.day !== x.day && isLearned(y.ch)));
   const pool = sameDay.concat(known, shuffle(ALL.filter(y => y.ch !== x.ch)));
-  const out = [], used = { [x.ru]: 1 };
-  for (const y of pool) { if (out.length >= n - 1) break; if (!used[y.ru] && out.indexOf(y) < 0) { used[y.ru] = 1; out.push(y); } }
+  const out = [], used = { [x.ru]: 1 }, usedPy = { [x.py.toLowerCase()]: 1 };
+  for (const y of pool) {
+    if (out.length >= n - 1) break;
+    if (used[y.ru] || out.indexOf(y) >= 0 || (bySound && usedPy[y.py.toLowerCase()])) continue;
+    used[y.ru] = 1; usedPy[y.py.toLowerCase()] = 1; out.push(y);
+  }
   return shuffle(out.concat([x]));
 }
 function quizHtml(step, x) {
-  if (!step.opts) step.opts = optionsFor(x, 4).map(y => y.ch);
+  if (!step.opts) step.opts = optionsFor(x, 4, step.kind === 'listen').map(y => y.ch);
   const a = L.ans, done = !!a;
   const cls = c => !done ? '' : (c === x.ch ? 'ok' : (c === a.pick ? 'bad' : ''));
   let prompt, opts;
@@ -168,13 +181,16 @@ function quizHtml(step, x) {
   } else if (step.kind === 'build') {
     prompt = `<div class="q">Собери смысл</div><div class="card center">${partsHtml(x, done ? true : '?')}<div class="small mut">${partsNames(x)}</div></div>`;
     opts = step.opts.map(c => `<button class="opt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''}>${BY[c].ru}</button>`).join('');
+  } else if (step.kind === 'listen') {
+    prompt = `<div class="q">Послушай и выбери иероглиф</div><div class="card center"><button class="spk big-spk" data-a="say" data-v="${x.ch}" aria-label="Послушать ещё раз">${ICON.sound}</button>${done ? `<div class="mut small">${x.py} — ${x.ru}</div>` : ''}</div>`;
+    opts = step.opts.map(c => `<button class="opt hzopt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''} lang="zh-Hans">${hz(c)}</button>`).join('');
   } else {
     prompt = `<div class="q">Что значит этот иероглиф?</div><div class="card center">${hz(x.ch, 'big')}${S.opts.py !== false ? `<div class="mut small">${x.py}</div>` : ''}</div>`;
     opts = step.opts.map(c => { const y = BY[c]; return `<button class="opt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''}>${y.pic ? pic(y.pic) : ''}<span>${y.ru}</span></button>`; }).join('');
   }
   const fb = !done ? '' : (a.ok
-    ? `<div class="fb ok"><b>Верно!</b> ${hz(x.ch)} ${x.py} — ${x.ru}</div>`
-    : `<div class="fb bad"><b>Почти.</b> ${hz(x.ch)} ${x.py} — ${x.ru}. ${x.story}</div>`);
+    ? `<div class="fb ok"><b>Верно!</b> ${hz(x.ch)} ${x.py} — ${x.ru} ${spk(x.ch, 'inline')}</div>`
+    : `<div class="fb bad"><b>Почти.</b> ${hz(x.ch)} ${x.py} — ${x.ru}. ${x.story} ${spk(x.ch, 'inline')}</div>`);
   return `${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${done ? '<button class="btn" data-a="next">Дальше</button>' : ''}</div>`;
 }
 function finishView() {
@@ -186,11 +202,11 @@ function finishView() {
       ${words.length ? `<div class="small mut">Ты уже можешь прочитать:</div><div style="display:flex;flex-direction:column;gap:8px">${words.slice(0, 6).map(wordRow).join('')}</div>` : ''}
       <div class="bottom">${d < DAYS.length - 1 ? `<button class="btn" data-a="day" data-v="${d + 1}">Следующий день</button>` : ''}<button class="btn ghost" data-a="home">На главную</button></div>`;
   }
-  return `<div class="card center" style="margin-top:24px"><div class="done-big hz" lang="zh-Hans">明</div><h2>Повторение готово</h2>
-    <div class="mut">Вопросов: ${L.total}. Ошибок: ${L.wrong}. Иероглифы с ошибками вернутся завтра.</div></div>
+  return `<div class="card center" style="margin-top:24px"><div class="done-big hz" lang="zh-Hans">明</div><h2>${L.mode === 'practice' ? 'Тренировка готова' : 'Повторение готово'}</h2>
+    <div class="mut">Вопросов: ${L.total}. Ошибок: ${L.wrong}.${L.mode === 'practice' ? '' : ' Иероглифы с ошибками вернутся завтра.'}</div></div>
     <div class="bottom"><button class="btn" data-a="home">На главную</button></div>`;
 }
-function wordRow(w) { return `<div class="word"><span class="w hz" lang="zh-Hans">${w[0]}</span><div class="grow"><div style="font-weight:800">${w[2]}</div>${S.opts.py !== false ? `<div class="small mut">${w[1]}</div>` : ''}</div></div>`; }
+function wordRow(w) { return `<div class="word"><span class="w hz" lang="zh-Hans">${w[0]}</span><div class="grow"><div style="font-weight:800">${w[2]}</div>${S.opts.py !== false ? `<div class="small mut">${w[1]}</div>` : ''}</div>${spk(w[0])}</div>`; }
 function wordsView() {
   const open = WORDS.filter(wordOpen), locked = WORDS.length - open.length;
   return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Слова и фразы</h2></div>
@@ -199,10 +215,10 @@ function wordsView() {
     ${locked ? `<div class="small mut" style="text-align:center">Ещё ${locked} ждут впереди</div>` : ''}</div>`;
 }
 function listView() {
-  const cells = DAYS.map((d, i) => `<div class="small mut" style="margin-top:6px">День ${i + 1} · ${d.title}</div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${d.items.map(a =>
-    `<button class="opt hzopt" style="min-height:64px;font-size:34px;${isLearned(a[0]) ? 'border-color:#2E6B4F' : 'opacity:.75'}" data-a="view" data-v="${a[0]}" aria-label="${a[2]}" lang="zh-Hans">${hz(a[0])}</button>`).join('')}</div>`).join('');
+  const cells = DAYS.map((d, i) => { const n = d.items.filter(a => isLearned(a[0])).length; return `<div class="row" style="margin-top:6px"><div class="small mut grow">День ${i + 1} · ${d.title} · выучено ${n} из ${d.items.length}</div>${n >= 2 ? `<button class="btn ghost" style="width:auto;min-height:44px;padding:0 14px;font-size:14px" data-a="practice" data-v="${i}">Повторить тему</button>` : ''}</div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${d.items.map(a =>
+    `<button class="opt hzopt" style="min-height:64px;font-size:34px;${isLearned(a[0]) ? 'border-color:#2E6B4F' : 'opacity:.75'}" data-a="view" data-v="${a[0]}" aria-label="${a[2]}" lang="zh-Hans">${hz(a[0])}</button>`).join('')}</div>`; }).join('');
   return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Все иероглифы</h2></div>
-    <div class="soft small">Зелёная рамка — выучено. Нажми на любой, чтобы посмотреть карточку.</div>${cells}</div>`;
+    <div class="soft small">Зелёная рамка — выучено. Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.</div>${cells}</div>`;
 }
 let viewing = null;
 function viewCard() {
@@ -242,6 +258,8 @@ function act(a, v, el) {
     case 'words': go('words'); break;
     case 'list': go('list'); break;
     case 'view': viewing = v; go('view'); break;
+    case 'say': speak(v); break;
+    case 'practice': { const d = +v; startReview(DAYS[d].items.map(a => BY[a[0]]).filter(x => isLearned(x.ch)), d); break; }
   }
 }
 function finishLesson() {
@@ -263,13 +281,16 @@ function sheet(html) {
 function closeSheet() { const s = document.getElementById('sheet'); if (s) s.remove(); sheetOpen = false; }
 function openMenu() {
   sheet(`<h2>Меню</h2>
-    <button class="menu-item" data-s="list">Все иероглифы</button>
+    <button class="menu-item" data-s="list">Все иероглифы и темы</button>
     <button class="menu-item" data-s="words">Слова и фразы</button>
     <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
+    <button class="menu-item" data-s="snd">Звук сам при показе: ${S.opts.snd !== false ? 'включён' : 'выключен'}</button>
+    <button class="menu-item" data-s="testVoice">Проверить голос: 你好</button>
     <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
     <button class="menu-item" data-s="restore">Загрузить копию</button>
     <button class="menu-item" data-s="reset">Начать заново</button>
-    <button class="menu-item" data-s="about">О приложении</button>`);
+    <button class="menu-item" data-s="about">О приложении</button>
+    <button class="menu-item" data-s="lic">Лицензии</button>`);
 }
 function askLocked(d) {
   sheet(`<h2>День ${d + 1} ещё впереди</h2><div class="mut">Лучше идти по порядку: каждый день опирается на предыдущий. Открыть всё равно?</div>
@@ -288,6 +309,12 @@ function sheetAct(a, v) {
       <button class="btn" data-s="close">Отмена</button><button class="btn ghost" data-s="resetYes">Стереть прогресс</button>`); break;
     case 'resetYes': S = blank(); save(); go('home'); toast('Прогресс сброшен'); break;
     case 'about': closeSheet(); if (window.Engine) Engine.about(); break;
+    case 'snd': S.opts.snd = S.opts.snd === false; save(); openMenu(); break;
+    case 'testVoice': closeSheet(); speak('你好'); break;
+    case 'installVoice': closeSheet(); if (HAS && Android.installVoice) Android.installVoice(); break;
+    case 'lic': sheet(`<div class="row"><h2 class="grow">Лицензии</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+      <div class="small">Рисунки и тексты — собственные. Порядок черт: данные Make Me a Hanzi (Shaunak Kishore) и hanzi-writer-data (David Chanin), получены из шрифтов Arphic Technology и распространяются по лицензии ARPHIC PUBLIC LICENSE:</div>
+      <pre style="white-space:pre-wrap;font-size:11px;max-height:45vh;overflow:auto;background:#fff;border-radius:12px;padding:10px;margin:0">${ARPHIC_LICENSE.replace(/</g, '&lt;')}</pre>`); break;
   }
 }
 
@@ -417,6 +444,48 @@ function makePad(box, ch, onStep) {
   function clear() { ink = []; k = 0; miss = 0; box.classList.remove('win'); repaint(); arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф'); }
   arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф');
   return { clear: clear };
+}
+
+/* ---------- sound: the phone's own Chinese voice (offline) ---------- */
+let ttsState = HAS ? 0 : (('speechSynthesis' in window) ? 0 : 3); // 0 unknown, 1 ok, 2 no Chinese voice, 3 no speech at all
+let zhVoice = null;
+function webVoices() {
+  try {
+    const v = speechSynthesis.getVoices();
+    zhVoice = v.find(x => /^zh[-_](CN|Hans)/i.test(x.lang)) || v.find(x => /^(zh|cmn)/i.test(x.lang) && !/HK|TW|yue/i.test(x.lang)) || null;
+    if (v.length) ttsState = zhVoice ? 1 : 2;
+  } catch (e) { ttsState = 3; }
+}
+if (!HAS && ttsState === 0) { webVoices(); try { speechSynthesis.onvoiceschanged = webVoices; } catch (e) { } }
+window.onTts = function (st) { ttsState = +st; };
+function speak(t, auto) {
+  if (HAS) {
+    if (!Android.speak) { if (!auto) toast('Звук появится после обновления'); return; }
+    try { ttsState = +Android.ttsState(); } catch (e) { }
+    if (ttsState === 2) { if (!auto) voiceMissing(); return; }
+    if (ttsState === 3) { if (!auto) toast('На телефоне нет синтеза речи'); return; }
+    Android.speak(t); return;
+  }
+  if (!('speechSynthesis' in window)) { if (!auto) toast('Этот браузер не умеет читать вслух'); return; }
+  webVoices();
+  if (!zhVoice) { if (!auto) voiceMissing(); return; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = zhVoice; u.lang = zhVoice.lang; u.rate = .8; speechSynthesis.speak(u); } catch (e) { }
+}
+function voiceMissing() {
+  sheet(`<h2>Нужен китайский голос</h2><div class="mut">${HAS
+    ? 'Приложение читает вслух голосом телефона. Китайский голос нужно один раз скачать: Настройки → Синтез речи (Text-to-speech) → Google → Установить голосовые данные → Китайский (Мандарин). Это бесплатно.'
+    : 'Китайский голос нужно один раз скачать: на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → Китайский (Китай материковый). Это бесплатно.'}</div>
+    ${HAS ? '<button class="btn" data-s="installVoice">Открыть настройки голоса</button>' : ''}<button class="btn ghost" data-s="close">Понятно</button>`);
+}
+function spk(t, inline) {
+  return `<button class="spk${inline ? ' inl' : ''}" data-a="say" data-v="${t}" aria-label="Послушать">${ICON.sound}</button>`;
+}
+function autoSay() {
+  if (S.opts.snd === false || ttsState === 2 || ttsState === 3) return;
+  if (screen === 'lesson' && L && L.i < L.q.length) {
+    const st = L.q[L.i];
+    if (st.t === 'card' || (st.t === 'q' && st.kind === 'listen' && !L.ans) || (st.t === 'q' && L.ans)) speak(st.ch, true);
+  }
 }
 
 /* ---------- backup ---------- */

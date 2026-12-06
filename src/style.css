@@ -80,3 +80,8 @@ h2{margin:0;font-size:20px;font-weight:800}
 .fade{animation:fade .3s}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 :focus-visible{outline:3px solid #0B4FA8;outline-offset:2px}
+.spk{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--red);display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle}
+.spk svg{width:22px;height:22px}
+.spk.inl{width:40px;height:40px;background:#fff}
+.big-spk{width:96px;height:96px;margin:18px 0}
+.big-spk svg{width:44px;height:44px}
