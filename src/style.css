@@ -85,3 +85,11 @@ h2{margin:0;font-size:20px;font-weight:800}
 .spk.inl{width:40px;height:40px;background:#fff}
 .big-spk{width:96px;height:96px;margin:18px 0}
 .big-spk svg{width:44px;height:44px}
+.chips{display:flex;gap:8px}
+.chip{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px}
+.chip.on{border:3px solid var(--ink);font-weight:800}
+.tonesvg{width:200px;height:46px}
+.toggle{gap:12px;min-height:60px;padding:8px 16px}
+.sw{width:52px;height:32px;border-radius:16px;background:#CFC4B2;position:relative;flex:none;transition:background .2s}
+.sw i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .2s}
+.sw.on{background:var(--green)}.sw.on i{left:24px}

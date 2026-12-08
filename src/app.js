@@ -42,6 +42,7 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.2" aria-hidden="true" width="18" height="18"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3"/></svg>'
 };
@@ -53,6 +54,13 @@ function tone(py) {
   if (/[ǎěǐǒǔǚ]/.test(py)) return '3-й тон ↘↗ вниз-вверх';
   if (/[àèìòùǜ]/.test(py)) return '4-й тон ↘ резко вниз';
   return 'лёгкий тон';
+}
+function toneNum(py) { return /[āēīōūǖ]/.test(py) ? 1 : /[áéíóúǘ]/.test(py) ? 2 : /[ǎěǐǒǔǚ]/.test(py) ? 3 : /[àèìòùǜ]/.test(py) ? 4 : 0; }
+/* pitch line of the tone: top = high voice, bottom = low */
+function toneSvg(py) {
+  if (Array.from(py).filter(c => /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(c)).length !== 1) return '';
+  const d = ['M14 40h0', 'M14 8H186', 'M14 30Q100 26 186 6', 'M14 18Q70 42 110 40Q150 38 186 8', 'M14 6L186 38'][toneNum(py)];
+  return `<svg class="tonesvg" viewBox="0 0 200 46" role="img" aria-label="${tone(py)}"><path d="M8 4H192M8 42H192" stroke="#EFE6D6" stroke-width="2"/><path d="${d}" fill="none" stroke="#B3261E" stroke-width="6" stroke-linecap="round"/></svg>`;
 }
 function partsHtml(x, withResult) {
   if (!x.parts) return '';
@@ -145,7 +153,7 @@ function cardHtml(x, inLesson) {
     : `<div class="center" style="min-height:170px;justify-content:center">${partsHtml(x, true)}<div class="small mut">${partsNames(x)}</div></div>`;
   const tags = seenIn(x.ch).map(y => `<span class="tag">${hz(y.ch)} ${y.ru.split(',')[0]}</span>`)
     .concat(wordsWith(x.ch).slice(0, 2).map(w => `<span class="tag">${hz(w[0])} ${w[2]}</span>`));
-  const pyLine = S.opts.py !== false ? `<div class="row" style="justify-content:center;gap:10px"><span class="py">${x.py}</span><span class="tone">${tone(x.py)}</span>${spk(x.ch)}</div>` : `<div class="row" style="justify-content:center">${spk(x.ch)}</div>`;
+  const pyLine = S.opts.py !== false ? `<div class="row" style="justify-content:center;gap:10px"><span class="py">${x.py}</span><span class="tone">${tone(x.py)}</span>${spk(x.ch)}<button class="spk" data-a="slow" data-v="${x.ch}" aria-label="Медленно">${ICON.slow}</button></div>${toneSvg(x.py)}` : `<div class="row" style="justify-content:center">${spk(x.ch)}</div>`;
   const snd = SOUND[x.ch], real = snd ? null : REAL[x.ch];
   const notes = (snd ? `<div class="soft small"><b>Подсказка звука:</b> ${hz(snd[0])} ${snd[1]} → ${hz(x.ch)} ${x.py}. Часть иероглифа подсказывает чтение — так устроено большинство иероглифов.</div>` : '')
     + (real ? `<div class="small mut"><b>На самом деле:</b> ${real}</div>` : (x.pic ? '<div class="small mut"><b>На самом деле:</b> это настоящий древний рисунок.</div>' : ''));
@@ -246,6 +254,7 @@ function act(a, v, el) {
       if (L.ans) return;
       const step = L.q[L.i], ok = v === step.ch;
       L.ans = { pick: v, ok: ok };
+      sfx(ok ? 'ok' : 'bad');
       if (!ok) { L.wrong++; L.q.push({ t: 'q', ch: step.ch, kind: step.kind }); }
       if (L.mode === 'review' && !L.graded[step.ch]) { L.graded[step.ch] = 1; grade(step.ch, ok); }
       if (L.mode === 'lesson' && L.i === L.q.length - 1 && ok) finishLesson();
@@ -259,10 +268,12 @@ function act(a, v, el) {
     case 'list': go('list'); break;
     case 'view': viewing = v; go('view'); break;
     case 'say': speak(v); break;
+    case 'slow': speak(v, false, true); break;
     case 'practice': { const d = +v; startReview(DAYS[d].items.map(a => BY[a[0]]).filter(x => isLearned(x.ch)), d); break; }
   }
 }
 function finishLesson() {
+  if (!L.finished) { L.finished = true; sfx('done'); }
   DAYS[L.day].items.forEach(a => learn(a[0]));
   S.days[L.day] = true; markActive(); save();
 }
@@ -284,8 +295,7 @@ function openMenu() {
     <button class="menu-item" data-s="list">Все иероглифы и темы</button>
     <button class="menu-item" data-s="words">Слова и фразы</button>
     <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
-    <button class="menu-item" data-s="snd">Звук сам при показе: ${S.opts.snd !== false ? 'включён' : 'выключен'}</button>
-    <button class="menu-item" data-s="testVoice">Проверить голос: 你好</button>
+    <button class="menu-item" data-s="sound">Звук и голос</button>
     <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
     <button class="menu-item" data-s="restore">Загрузить копию</button>
     <button class="menu-item" data-s="reset">Начать заново</button>
@@ -309,7 +319,8 @@ function sheetAct(a, v) {
       <button class="btn" data-s="close">Отмена</button><button class="btn ghost" data-s="resetYes">Стереть прогресс</button>`); break;
     case 'resetYes': S = blank(); save(); go('home'); toast('Прогресс сброшен'); break;
     case 'about': closeSheet(); if (window.Engine) Engine.about(); break;
-    case 'snd': S.opts.snd = S.opts.snd === false; save(); openMenu(); break;
+    case 'sound': soundSheet(); break;
+    case 'tg': if (v === 'snd') S.opts.snd = S.opts.snd === false; else { S.opts.sfx = S.opts.sfx || {}; S.opts.sfx[v] = S.opts.sfx[v] === false; if (S.opts.sfx[v] !== false) sfx(v); } save(); soundSheet(); break;
     case 'testVoice': closeSheet(); speak('你好'); break;
     case 'installVoice': closeSheet(); if (HAS && Android.installVoice) Android.installVoice(); break;
     case 'lic': sheet(`<div class="row"><h2 class="grow">Лицензии</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
@@ -325,10 +336,26 @@ function drawStepHtml(x) {
   return `<div class="q">Нарисуй ${hz(x.ch)} <span class="mut" style="font-weight:400">— ${x.ru}</span></div>
     <div class="draw" id="pad"></div>
     <div class="padhint" id="padHint">${n ? `Черта 1 из ${n}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф'}</div>
+    ${brushChips()}
     <div class="bottom"><div class="btns"><button class="btn grey" data-a="clearPad">Стереть</button><button class="btn green" data-a="drawn" id="drawnBtn" disabled>Дальше</button></div></div>`;
+}
+const BRUSH = { thin: ['Тонкая', 30], mid: ['Средняя', 20], thick: ['Толстая', 11] };
+function brushKey() { return BRUSH[S.opts.brush] ? S.opts.brush : 'thick'; }
+function brushChips() {
+  return `<div class="chips" role="group" aria-label="Толщина кисти">${Object.keys(BRUSH).map(k => `<button class="chip${k === brushKey() ? ' on' : ''}" data-brush="${k}" aria-pressed="${k === brushKey()}">${BRUSH[k][0]}</button>`).join('')}</div>`;
+}
+function bindBrush(root, getPad) {
+  root.querySelectorAll('[data-brush]').forEach(b => {
+    b.onclick = () => {
+      S.opts.brush = b.dataset.brush; save();
+      root.querySelectorAll('[data-brush]').forEach(x => { const on = x.dataset.brush === S.opts.brush; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      const p = getPad(); if (p) p.setBrush();
+    };
+  });
 }
 function initLessonPad(ch) {
   const box = document.getElementById('pad'); if (!box) return;
+  bindBrush($app, () => pad);
   pad = makePad(box, ch, (k, n, msg) => {
     const h = document.getElementById('padHint'), b = document.getElementById('drawnBtn');
     if (h) { h.textContent = msg; h.classList.toggle('ok', k >= n); }
@@ -337,10 +364,11 @@ function initLessonPad(ch) {
 }
 function openDraw(ch) {
   const s = sheet(`<div class="row"><h2 class="grow">Нарисуй ${hz(ch)}</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
-    <div class="draw" id="draw"></div><div class="padhint" id="sHint"></div>
+    <div class="draw" id="draw"></div><div class="padhint" id="sHint"></div>${brushChips()}
     <div class="btns"><button class="btn grey" id="clr">Стереть</button><button class="btn green" data-s="close">Готово</button></div>`);
   const p = makePad(s.querySelector('#draw'), ch, (k, n, msg) => { const h = s.querySelector('#sHint'); h.textContent = msg; h.classList.toggle('ok', k >= n); });
   s.querySelector('#clr').onclick = () => p.clear();
+  bindBrush(s, () => p);
 }
 /* box: square .draw element. onStep(k, n, message) after every stroke. */
 function makePad(box, ch, onStep) {
@@ -354,8 +382,14 @@ function makePad(box, ch, onStep) {
   const svg = box.querySelector('svg'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); ctx.scale(dpr, dpr);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle = '#111';
-  const BASE = W / 20;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  /* ink with a light grain, like a real brush (Samsung Notes style): mostly black, some lighter specks */
+  const gr = document.createElement('canvas'); gr.width = gr.height = 48;
+  const gx = gr.getContext('2d'), gi = gx.createImageData(48, 48);
+  for (let j = 0; j < gi.data.length; j += 4) { const v = 16 + Math.random() * 14; gi.data[j] = gi.data[j + 1] = gi.data[j + 2] = v; gi.data[j + 3] = Math.random() < .14 ? 150 + Math.random() * 60 : 255; }
+  gx.putImageData(gi, 0, 0);
+  ctx.strokeStyle = ctx.fillStyle = ctx.createPattern(gr, 'repeat') || '#111';
+  let BASE = W / BRUSH[brushKey()][1];
   let ink = [], cur = null, k = 0, miss = 0, lastPen = -1e9, active = null;
   const med = i => { const m = D[1][i], o = []; for (let j = 0; j < m.length; j += 2) o.push([m[j], 900 - m[j + 1]]); return o; };
   function arrows() {
@@ -372,11 +406,16 @@ function makePad(box, ch, onStep) {
   function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, msg); }
   /* ---- ink: width from pen pressure; for a finger, from speed (slow = wider, like a brush) ---- */
   function seg(a, b, c) { // quadratic from mid(a,b) to mid(b,c) through b
-    ctx.lineWidth = (a.w + b.w + c.w) / 3;
+    ctx.lineWidth = Math.max(1, (a.w + b.w + c.w) / 3 * BASE);
     ctx.beginPath(); ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2); ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2); ctx.stroke();
   }
-  function dot(p) { ctx.beginPath(); ctx.arc(p.x, p.y, p.w / 2, 0, 7); ctx.fill(); }
-  function paintStroke(s) { if (!s.length) return; dot(s[0]); for (let j = 1; j < s.length; j++) seg(s[Math.max(0, j - 2)], s[j - 1], s[j]); if (s.length > 1) dot(s[s.length - 1]); }
+  function dot(p) { ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(.5, p.w * BASE / 2), 0, 7); ctx.fill(); }
+  /* finished stroke: the brush lifts off — the last points get thinner, a sharp tip like a real brush */
+  function taper(s) {
+    const n = s.length, T = Math.min(8, Math.floor(n / 2));
+    return s.map((p, j) => { const e = n - 1 - j; return e < T ? Object.assign({}, p, { w: p.w * (.15 + .85 * e / T) }) : p; });
+  }
+  function paintStroke(s) { if (!s.length) return; const t = s.length > 3 ? taper(s) : s; dot(t[0]); for (let j = 1; j < t.length; j++) seg(t[Math.max(0, j - 2)], t[j - 1], t[j]); }
   function repaint() { ctx.clearRect(0, 0, W, W); ink.forEach(paintStroke); }
   function point(e) {
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = e.timeStamp || performance.now();
@@ -384,12 +423,12 @@ function makePad(box, ch, onStep) {
     if (e.pointerType === 'pen') {
       const pr = e.pressure > 0 ? e.pressure : .5;
       cur.pf = cur.pf == null ? pr : cur.pf * .6 + pr * .4;
-      w = BASE * (.18 + 1.25 * cur.pf);
+      w = .18 + 1.25 * cur.pf;
     } else {
       const last = cur.pts[cur.pts.length - 1];
       const v = last ? Math.hypot(x - last.x, y - last.y) / Math.max(1, t - last.t) : 0;
       cur.v = cur.v == null ? v : cur.v * .7 + v * .3;
-      w = BASE * Math.max(.55, Math.min(1.15, 1.15 - cur.v * .22));
+      w = Math.max(.55, Math.min(1.15, 1.15 - cur.v * .22));
     }
     const n = cur.pts.length; if (n < 4) w *= .55 + n * .15; // soft start
     return { x: x, y: y, w: w, t: t };
@@ -417,8 +456,7 @@ function makePad(box, ch, onStep) {
     if (e.pointerId !== active) return;
     active = null; const s = cur ? cur.pts : []; cur = null;
     if (!s.length) return;
-    if (s.length > 1) dot(s[s.length - 1]);
-    ink.push(s);
+    ink.push(s); repaint();
     if (!D) { tell('Хорошо! Можно дорисовать или нажать «Дальше»'); return; }
     judge(s);
   };
@@ -433,17 +471,18 @@ function makePad(box, ch, onStep) {
     const st = u[0], dirOk = lm < 160 || Math.hypot(st[0] - m[0][0], st[1] - m[0][1]) < Math.hypot(st[0] - m[m.length - 1][0], st[1] - m[m.length - 1][1]);
     if ((near && dirOk) || miss >= 2) {
       k++; miss = 0; arrows();
-      if (k >= N) { box.classList.add('win'); tell('Отлично! Иероглиф нарисован ✓'); if (navigator.vibrate) navigator.vibrate(30); }
-      else tell(`Черта ${k + 1} из ${N}: начни у цифры, веди по стрелке`);
+      if (k >= N) { box.classList.add('win'); tell('Отлично! Иероглиф нарисован ✓'); sfx('ok'); if (soundOn()) speak(ch, true); }
+      else { sfx('brush'); tell(`Черта ${k + 1} из ${N}: начни у цифры, веди по стрелке`); }
     } else {
-      miss++; ink.pop(); repaint();
+      miss++; ink.pop(); repaint(); sfx('bad');
       box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
       tell(!near ? `Не та черта. Нужна черта ${k + 1}: от цифры по стрелке` : 'Другое направление: начни у цифры');
     }
   }
   function clear() { ink = []; k = 0; miss = 0; box.classList.remove('win'); repaint(); arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф'); }
   arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф');
-  return { clear: clear };
+  function setBrush() { BASE = W / BRUSH[brushKey()][1]; repaint(); }
+  return { clear: clear, setBrush: setBrush };
 }
 
 /* ---------- sound: the phone's own Chinese voice (offline) ---------- */
@@ -458,18 +497,18 @@ function webVoices() {
 }
 if (!HAS && ttsState === 0) { webVoices(); try { speechSynthesis.onvoiceschanged = webVoices; } catch (e) { } }
 window.onTts = function (st) { ttsState = +st; };
-function speak(t, auto) {
+function speak(t, auto, slow) {
   if (HAS) {
     if (!Android.speak) { if (!auto) toast('Звук появится после обновления'); return; }
     try { ttsState = +Android.ttsState(); } catch (e) { }
     if (ttsState === 2) { if (!auto) voiceMissing(); return; }
     if (ttsState === 3) { if (!auto) toast('На телефоне нет синтеза речи'); return; }
-    Android.speak(t); return;
+    if (slow && Android.speakSlow) Android.speakSlow(t); else Android.speak(t); return;
   }
   if (!('speechSynthesis' in window)) { if (!auto) toast('Этот браузер не умеет читать вслух'); return; }
   webVoices();
   if (!zhVoice) { if (!auto) voiceMissing(); return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = zhVoice; u.lang = zhVoice.lang; u.rate = .8; speechSynthesis.speak(u); } catch (e) { }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = zhVoice; u.lang = zhVoice.lang; u.rate = slow ? .45 : .8; speechSynthesis.speak(u); } catch (e) { }
 }
 function voiceMissing() {
   sheet(`<h2>Нужен китайский голос</h2><div class="mut">${HAS
@@ -486,6 +525,47 @@ function autoSay() {
     const st = L.q[L.i];
     if (st.t === 'card' || (st.t === 'q' && st.kind === 'listen' && !L.ans) || (st.t === 'q' && L.ans)) speak(st.ch, true);
   }
+}
+
+/* ---------- answer sounds: synthesized on the phone (no files), Chinese pentatonic scale ---------- */
+let AC = null;
+function actx() {
+  try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; }
+  return AC;
+}
+function pluck(c, f, t0, dur, vol) { // guzheng-like pluck: bright attack, soft decay
+  const t = c.currentTime + t0, g = c.createGain(), o = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+  o.type = 'triangle'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = .35;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination);
+  o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
+}
+function swish(c, vol) { // soft brush sound: filtered noise
+  const n = c.sampleRate * .16, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = .8; g.gain.value = vol;
+  s.buffer = b; s.connect(f); f.connect(g); g.connect(c.destination); s.start();
+}
+function sfx(kind) {
+  const o = S.opts.sfx || {}; if (o[kind] === false) return;
+  const c = actx(); if (!c) return;
+  const D5 = 587.3, E5 = 659.3, F5 = 740, A5 = 880, B5 = 987.8, D6 = 1174.7;
+  if (kind === 'ok') { pluck(c, D5, 0, .5, .16); pluck(c, F5, .07, .5, .15); pluck(c, A5, .14, .7, .15); }
+  else if (kind === 'bad') { pluck(c, 233, 0, .35, .1); pluck(c, 196, .12, .5, .09); }
+  else if (kind === 'brush') swish(c, .05);
+  else if (kind === 'done') [D5, E5, F5, A5, B5, D6].forEach((f, i) => pluck(c, f, i * .11, i === 5 ? 1.2 : .5, .14));
+}
+function soundSheet() {
+  const o = S.opts.sfx || {};
+  const row = (k, t, d, on) => `<button class="menu-item toggle" data-s="tg" data-v="${k}" role="switch" aria-checked="${on}"><span class="grow"><b>${t}</b><br><span class="small mut">${d}</span></span><span class="sw${on ? ' on' : ''}"><i></i></span></button>`;
+  sheet(`<div class="row"><h2 class="grow">Звук и голос</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+    ${row('snd', 'Произношение сразу', 'иероглиф звучит при показе карточки', S.opts.snd !== false)}
+    ${row('ok', 'Верный ответ', 'перебор гучжэна вверх', o.ok !== false)}
+    ${row('bad', 'Ошибка', 'мягкий низкий тон', o.bad !== false)}
+    ${row('brush', 'Кисть', 'тихий шорох, когда черта засчитана', o.brush !== false)}
+    ${row('done', 'Конец урока', 'мелодия из пяти нот', o.done !== false)}
+    <button class="menu-item" data-s="testVoice">Проверить голос: 你好</button>`);
 }
 
 /* ---------- backup ---------- */
