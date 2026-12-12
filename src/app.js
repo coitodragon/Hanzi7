@@ -33,8 +33,24 @@ function grade(ch, ok) {
   r.due = today() + INTERVAL[r.box];
   markActive(); save();
 }
-function dayDone(i) { return !!S.days[i]; }
+/* each day is split into short lessons of 4 characters (about 3 minutes) */
+const PER = 4;
+function lessonsIn(d) { return Math.ceil(DAYS[d].items.length / PER); }
+function lessonDone(d, c) { return !!S.days[d] || !!(S.les && S.les[d + '.' + c]); }
+function dayDone(i) { if (S.days[i]) return true; for (let c = 0; c < lessonsIn(i); c++) if (!lessonDone(i, c)) return false; return true; }
 function currentDay() { for (let i = 0; i < DAYS.length; i++) if (!dayDone(i)) return i; return -1; }
+function nextLesson() { const d = currentDay(); if (d < 0) return null; for (let c = 0; c < lessonsIn(d); c++) if (!lessonDone(d, c)) return { d: d, c: c }; return null; }
+function lessonsDoneIn(d) { let n = 0; for (let c = 0; c < lessonsIn(d); c++) if (lessonDone(d, c)) n++; return n; }
+/* points: daily goal and total */
+function goal() { return S.opts.goal || 50; }
+function xpToday() { return S.xp && S.xp.d === today() ? S.xp.n : 0; }
+function addXP(n) {
+  const before = xpToday();
+  S.xp = { d: today(), n: before + n }; S.total = (S.total || 0) + n; markActive(); save();
+  if (before < goal() && before + n >= goal()) { toast('Цель дня выполнена! Серия продолжается'); setTimeout(() => sfx('done'), 400); }
+}
+function storyOpen(st) { return st.lines.every(l => l[0].every(t => t.length < 2 || Array.from(t[0]).every(isLearned))); }
+function storyNeed(st) { const m = new Set(); st.lines.forEach(l => l[0].forEach(t => { if (t.length > 1) Array.from(t[0]).forEach(c => { if (!isLearned(c)) m.add(c); }); })); return m.size; }
 
 /* ---------- helpers ---------- */
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -79,11 +95,12 @@ function toast(t) { if (window.Engine) Engine.toast(t); }
 let screen = 'home', L = null, sheetOpen = false;
 function go(s) { screen = s; closeSheet(); render(); window.scrollTo(0, 0); }
 function render() {
-  const f = { home: home, lesson: lessonView, words: wordsView, list: listView, view: viewCard }[screen] || home;
+  const f = { home: home, lesson: lessonView, words: wordsView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView }[screen] || home;
   $app.innerHTML = f();
   $app.firstElementChild && $app.firstElementChild.classList.add('fade');
   bind();
-  if (screen === 'lesson' && L && L.q[L.i] && L.q[L.i].t === 'draw') initLessonPad(L.q[L.i].ch); else pad = null;
+  pad = null;
+  if (screen !== 'blitz' && BZ && BZ.timer) { clearInterval(BZ.timer); BZ.timer = null; }
   autoSay();
 }
 function bind() {
@@ -91,43 +108,68 @@ function bind() {
 }
 
 function home() {
-  const cur = currentDay(), n = learnedCount(), due = dueList(), st = streakNow();
+  const n = learnedCount(), due = dueList(), st = streakNow(), nl = nextLesson(), x = xpToday(), g = goal();
+  const C = 2 * Math.PI * 34, fill = Math.min(1, x / g) * C;
+  const ring = `<svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="Цель дня: ${x} из ${g} очков"><circle cx="42" cy="42" r="34" fill="none" stroke="#EFE6D6" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${x >= g ? '#2E6B4F' : '#B3261E'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${fill} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="#1E1A16">${x}</text></svg>`;
+  const goalTxt = x >= g ? 'Цель дня выполнена ✓' : (x ? `Ещё ${g - x} очков — и серия продолжится` : 'Один короткий урок — и день засчитан');
+  let main;
+  if (nl) {
+    const items = DAYS[nl.d].items.slice(nl.c * PER, nl.c * PER + PER);
+    main = `<button class="lessonbtn" data-a="lesson" data-v="${nl.d}.${nl.c}"><span class="hz" lang="zh-Hans" style="font-size:40px;line-height:1">${items[0][0]}</span><span class="grow"><b>Урок ${nl.c + 1} из ${lessonsIn(nl.d)} · День ${nl.d + 1} · ${DAYS[nl.d].title}</b><br><span>${items.length} новых знака · 3 минуты</span></span><span aria-hidden="true" style="font-size:24px">›</span></button>`;
+  } else main = `<div class="card center"><b>Все 7 дней пройдены!</b><span class="small mut">Играй в «Пары», «Блиц» и читай истории — так знаки останутся в памяти.</span></div>`;
+  const rev = due.length ? `<button class="review" data-a="review"><div class="grow"><b>Повторить: ${due.length}</b><br><span>знаки, которые пора освежить · +5 очков</span></div><span style="font-size:22px">›</span></button>` : '';
+  const can = n >= 5;
+  const tiles = `<div class="grid2">
+    <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button></div>`;
+  const read = S.read || {}, open = STORIES.filter(storyOpen), fresh = open.find(t => !read[t.id]), next = STORIES.find(t => !storyOpen(t));
+  const story = fresh
+    ? `<button class="storybtn" data-a="story" data-v="${fresh.id}"><span class="hz" lang="zh-Hans" style="font-size:24px">${fresh.lines[0][0].map(t => t[0]).join('')}</span><span class="grow"><b>Новая история открыта!</b><br><span>«${fresh.title}»</span></span></button>`
+    : (next ? `<div class="soft small">Следующая история «${next.title}» откроется через ${storyNeed(next)} ${plural(storyNeed(next), 'знак', 'знака', 'знаков')}</div>` : '');
+  const words = WORDS.filter(wordOpen).length;
+  return `<div style="display:contents">
+  <div class="row"><h1 class="grow">Сегодня</h1>
+  <div class="pill" aria-label="Дней подряд: ${st}">${ICON.flame}${st} ${plural(st, 'день', 'дня', 'дней')}</div>
+  <button class="icon" data-a="menu" aria-label="Меню">${ICON.menu}</button></div>
+  <div class="card row" style="gap:16px">${ring}<div class="grow"><div style="font-weight:800">Цель дня: ${g} очков</div><div class="small mut">${goalTxt}</div></div></div>
+  ${main}${rev}${tiles}${story}
+  <div class="soft"><div style="font-weight:800;margin-bottom:8px">Ты уже читаешь</div><div class="stats">
+    <button data-a="list"><b>${n}</b><span>${plural(n, 'иероглиф', 'иероглифа', 'иероглифов')}</span></button>
+    <button data-a="words"><b>${words}</b><span>${plural(words, 'слово', 'слова', 'слов')}</span></button>
+    <button data-a="stories"><b>${open.length}</b><span>${plural(open.length, 'история', 'истории', 'историй')}</span></button></div></div>
+  <button class="btn ghost" data-a="path">Все уроки по дням</button>
+  </div>`;
+}
+function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
+function pathView() {
+  const cur = currentDay();
   const days = DAYS.map((d, i) => {
-    const state = dayDone(i) ? 'done' : (i === cur ? 'now' : 'lock');
-    const label = state === 'done' ? 'Готово' : (state === 'now' ? 'Сегодня' : 'Скоро');
+    const state = dayDone(i) ? 'done' : (i === cur ? 'now' : 'lock'), k = lessonsDoneIn(i), m = lessonsIn(i);
+    const label = state === 'done' ? 'Готово' : `${k}/${m} уроков`;
     return `<button class="day ${state}" data-a="day" data-v="${i}"><div class="chip">${i + 1}</div><div class="grow"><div class="t">${d.title}</div><div class="c">${hz(d.items.map(a => a[0]).join(' '))}</div></div><div class="s">${label}</div></button>`;
   }).join('');
-  const rev = due.length
-    ? `<button class="review" data-a="review"><div class="grow"><b>Повторить сейчас: ${due.length}</b><br><span>Иероглифы, которые пора освежить</span></div><span style="font-size:22px;opacity:1">›</span></button>`
-    : (n ? `<div class="soft small mut">Повторение на сегодня сделано ✓</div>` : '');
-  const nextLabel = cur < 0 ? 'Повторить всё' : (cur === 0 && n === 0 ? 'Начать день 1' : `Продолжить день ${cur + 1}`);
-  return `<div style="display:contents">
-  <div class="row"><div class="grow"><div class="small mut">${cur < 0 ? 'Неделя пройдена!' : `День ${cur + 1} из 7`}</div><h1>Иероглифы за неделю</h1></div>
-  <div class="pill" aria-label="Дней подряд: ${st}">${ICON.flame}${st}</div>
-  <button class="icon" data-a="menu" aria-label="Меню">${ICON.menu}</button></div>
-  <div class="card"><div class="row small" style="justify-content:space-between;margin-bottom:8px"><span>Выучено</span><span>${n} из ${ALL.length}</span></div><div class="bar"><i style="width:${Math.round(n / ALL.length * 100)}%"></i></div></div>
-  ${rev}
-  <div style="display:flex;flex-direction:column;gap:8px">${days}</div>
-  <div class="bottom"><button class="btn" data-a="${cur < 0 ? 'reviewAll' : 'day'}" data-v="${cur}">${nextLabel}</button></div>
-  </div>`;
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Все уроки</h2></div>
+    <div style="display:flex;flex-direction:column;gap:8px">${days}</div></div>`;
 }
 
 /* ---------- lesson & review sessions ---------- */
 function soundOn() { return S.opts.snd !== false && ttsState !== 3 && ttsState !== 2; }
 function pickKind(x) {
-  if (soundOn() && Math.random() < .25) return 'listen';
   return x.parts ? (Math.random() < .6 ? 'build' : 'char') : (Math.random() < .5 ? 'meaning' : 'char');
 }
-function startLesson(d) {
-  const items = DAYS[d].items.map(a => BY[a[0]]);
+function startLesson(d, c) {
+  if (c === undefined) { c = 0; while (c < lessonsIn(d) - 1 && lessonDone(d, c)) c++; }
+  const items = DAYS[d].items.slice(c * PER, c * PER + PER).map(a => BY[a[0]]);
   const q = [];
-  for (let i = 0; i < items.length; i += 4) {
-    const chunk = items.slice(i, i + 4);
-    chunk.forEach(x => { q.push({ t: 'card', ch: x.ch }); q.push({ t: 'draw', ch: x.ch }); });
-    shuffle(chunk).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? 'build' : 'meaning' }));
+  /* 2 new cards → 2 quick questions, twice; then one mixed round with up to 2 older characters (mixing helps memory) */
+  for (let i = 0; i < items.length; i += 2) {
+    const two = items.slice(i, i + 2);
+    two.forEach(x => q.push({ t: 'card', ch: x.ch }));
+    shuffle(two).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? 'build' : 'meaning' }));
   }
-  shuffle(items).forEach(x => q.push({ t: 'q', ch: x.ch, kind: soundOn() && Math.random() < .3 ? 'listen' : (x.parts ? (Math.random() < .5 ? 'build' : 'char') : 'char') }));
-  L = { mode: 'lesson', day: d, q: q, i: 0, total: q.length, wrong: 0, ans: null, before: learnedCount() };
+  const old = shuffle(ALL.filter(x => isLearned(x.ch) && items.indexOf(x) < 0)).slice(0, 2);
+  shuffle(items.concat(old)).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? (Math.random() < .5 ? 'build' : 'char') : 'char' }));
+  L = { mode: 'lesson', day: d, chunk: c, q: q, i: 0, total: q.length, wrong: 0, ans: null, before: learnedCount(), xp: 0 };
   go('lesson');
 }
 function startReview(list, practiceDay) {
@@ -141,13 +183,13 @@ function lessonView() {
   if (L.i >= L.q.length) return finishView();
   const step = L.q[L.i], x = BY[step.ch];
   const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button>
-    <div class="grow"><div class="small mut">${L.mode === 'lesson' ? `День ${L.day + 1} · ${DAYS[L.day].title}` : (L.mode === 'practice' ? `Тренировка · ${DAYS[L.day].title}` : 'Повторение')}</div>
+    <div class="grow"><div class="small mut">${L.mode === 'lesson' ? `Урок ${L.chunk + 1} из ${lessonsIn(L.day)} · ${DAYS[L.day].title}` : (L.mode === 'practice' ? `Тренировка · ${DAYS[L.day].title}` : 'Повторение')}</div>
     <div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.round(L.i / L.q.length * 100)}%"></i></div></div>
     <div class="small mut">${Math.min(L.i + 1, L.q.length)}/${L.q.length}</div></div>`;
-  return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : step.t === 'draw' ? drawStepHtml(x) : quizHtml(step, x)}</div>`;
+  return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : quizHtml(step, x)}</div>`;
 }
 function cardHtml(x, inLesson) {
-  const first = inLesson && L.i === 0 && L.mode === 'lesson' ? `<div class="soft small">${DAYS[L.day].intro}</div>` : '';
+  const first = inLesson && L.i === 0 && L.mode === 'lesson' && L.chunk === 0 ? `<div class="soft small">${DAYS[L.day].intro}</div>` : '';
   const stage = x.pic
     ? `<div class="stage" id="stage"><svg class="pic" viewBox="0 0 100 100" role="img" aria-label="Рисунок: ${x.ru}">${PICS[x.pic]}</svg><div class="over hz" lang="zh-Hans" aria-hidden="true">${x.ch}</div></div>`
     : `<div class="center" style="min-height:170px;justify-content:center">${partsHtml(x, true)}<div class="small mut">${partsNames(x)}</div></div>`;
@@ -164,7 +206,7 @@ function cardHtml(x, inLesson) {
     ${pyLine}<div class="mean">${x.ru}</div></div>
     <div class="soft" style="font-size:15px;line-height:1.45"><b>${REAL[x.ch] ? 'Запоминалка' : 'Подсказка'}:</b> ${x.story}</div>${notes}
     ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
-    <div class="bottom">${inLesson ? '' : `<button class="btn ghost" data-a="draw" data-v="${x.ch}">Нарисовать</button>`}${actions}</div>`;
+    <div class="bottom">${inLesson ? '' : `<button class="btn ghost" data-a="draw" data-v="${x.ch}" style="min-height:44px">Нарисовать</button>`}${actions}</div>`;
 }
 function optionsFor(x, n, bySound) {
   const sameDay = shuffle(ALL.filter(y => y.ch !== x.ch && y.day === x.day && y.ru !== x.ru));
@@ -179,7 +221,7 @@ function optionsFor(x, n, bySound) {
   return shuffle(out.concat([x]));
 }
 function quizHtml(step, x) {
-  if (!step.opts) step.opts = optionsFor(x, 4, step.kind === 'listen').map(y => y.ch);
+  if (!step.opts) step.opts = optionsFor(x, 4).map(y => y.ch);
   const a = L.ans, done = !!a;
   const cls = c => !done ? '' : (c === x.ch ? 'ok' : (c === a.pick ? 'bad' : ''));
   let prompt, opts;
@@ -189,9 +231,6 @@ function quizHtml(step, x) {
   } else if (step.kind === 'build') {
     prompt = `<div class="q">Собери смысл</div><div class="card center">${partsHtml(x, done ? true : '?')}<div class="small mut">${partsNames(x)}</div></div>`;
     opts = step.opts.map(c => `<button class="opt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''}>${BY[c].ru}</button>`).join('');
-  } else if (step.kind === 'listen') {
-    prompt = `<div class="q">Послушай и выбери иероглиф</div><div class="card center"><button class="spk big-spk" data-a="say" data-v="${x.ch}" aria-label="Послушать ещё раз">${ICON.sound}</button>${done ? `<div class="mut small">${x.py} — ${x.ru}</div>` : ''}</div>`;
-    opts = step.opts.map(c => `<button class="opt hzopt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''} lang="zh-Hans">${hz(c)}</button>`).join('');
   } else {
     prompt = `<div class="q">Что значит этот иероглиф?</div><div class="card center">${hz(x.ch, 'big')}${S.opts.py !== false ? `<div class="mut small">${x.py}</div>` : ''}</div>`;
     opts = step.opts.map(c => { const y = BY[c]; return `<button class="opt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''}>${y.pic ? pic(y.pic) : ''}<span>${y.ru}</span></button>`; }).join('');
@@ -203,15 +242,19 @@ function quizHtml(step, x) {
 }
 function finishView() {
   if (L.mode === 'lesson') {
-    const d = L.day, gained = learnedCount() - L.before;
-    const words = WORDS.filter(w => wordOpen(w) && Array.from(w[0]).some(c => BY[c] && BY[c].day === d));
-    return `<div class="card center" style="margin-top:24px"><div class="done-big hz" lang="zh-Hans">好</div><h2>День ${d + 1} пройден!</h2>
-      <div class="mut">Новых иероглифов: ${Math.max(gained, 0)}. Ошибок: ${L.wrong}.<br>Завтра приложение напомнит повторить их.</div></div>
-      ${words.length ? `<div class="small mut">Ты уже можешь прочитать:</div><div style="display:flex;flex-direction:column;gap:8px">${words.slice(0, 6).map(wordRow).join('')}</div>` : ''}
-      <div class="bottom">${d < DAYS.length - 1 ? `<button class="btn" data-a="day" data-v="${d + 1}">Следующий день</button>` : ''}<button class="btn ghost" data-a="home">На главную</button></div>`;
+    const d = L.day, gained = learnedCount() - L.before, nl = nextLesson();
+    const chars = DAYS[d].items.slice(L.chunk * PER, L.chunk * PER + PER).map(a => a[0]);
+    const words = WORDS.filter(w => wordOpen(w) && Array.from(w[0]).some(c => chars.indexOf(c) >= 0));
+    const st = STORIES.find(t => storyOpen(t) && !(S.read || {})[t.id]);
+    return `<div class="card center" style="margin-top:16px"><div class="done-big hz" lang="zh-Hans">${chars.join('')}</div><h2>${dayDone(d) ? `День ${d + 1} пройден!` : 'Урок готов!'}</h2>
+      <div class="mut">+${L.xp} очков · новых знаков: ${Math.max(gained, 0)} · ошибок: ${L.wrong}</div>
+      <div class="bar" style="width:100%;margin-top:6px"><i style="width:${Math.min(100, Math.round(xpToday() / goal() * 100))}%"></i></div><div class="small mut">Цель дня: ${xpToday()} из ${goal()}</div></div>
+      ${words.length ? `<div class="small mut">Новые слова, которые ты можешь прочитать:</div><div style="display:flex;flex-direction:column;gap:8px">${words.slice(0, 4).map(wordRow).join('')}</div>` : ''}
+      ${st ? `<button class="storybtn" data-a="story" data-v="${st.id}"><span class="grow"><b>Открыта история «${st.title}»!</b><br><span>прочитай её прямо сейчас</span></span></button>` : ''}
+      <div class="bottom">${nl ? `<button class="btn" data-a="lesson" data-v="${nl.d}.${nl.c}">Следующий урок · 3 мин</button>` : ''}<button class="btn ghost" data-a="home">На главную</button></div>`;
   }
   return `<div class="card center" style="margin-top:24px"><div class="done-big hz" lang="zh-Hans">明</div><h2>${L.mode === 'practice' ? 'Тренировка готова' : 'Повторение готово'}</h2>
-    <div class="mut">Вопросов: ${L.total}. Ошибок: ${L.wrong}.${L.mode === 'practice' ? '' : ' Иероглифы с ошибками вернутся завтра.'}</div></div>
+    <div class="mut">+${L.xp || 0} очков · вопросов: ${L.total} · ошибок: ${L.wrong}.${L.mode === 'practice' ? '' : ' Знаки с ошибками вернутся завтра.'}</div></div>
     <div class="bottom"><button class="btn" data-a="home">На главную</button></div>`;
 }
 function wordRow(w) { return `<div class="word"><span class="w hz" lang="zh-Hans">${w[0]}</span><div class="grow"><div style="font-weight:800">${w[2]}</div>${S.opts.py !== false ? `<div class="small mut">${w[1]}</div>` : ''}</div>${spk(w[0])}</div>`; }
@@ -243,24 +286,38 @@ function act(a, v, el) {
       const d = +v; if (d < 0) return;
       const cur = currentDay();
       if (!dayDone(d) && d !== cur && cur >= 0 && d > cur) { askLocked(d); return; }
+      if (dayDone(d)) { startLesson(d, 0); break; }
       startLesson(d); break;
     }
+    case 'lesson': { const [d, c] = v.split('.').map(Number); startLesson(d, c); break; }
+    case 'path': go('path'); break;
+    case 'pairs': startPairs(); break;
+    case 'blitz': startBlitz(); break;
+    case 'bz': blitzAnswer(v); break;
+    case 'bzAgain': startBlitz(); break;
+    case 'pr': pairsTap(v); break;
+    case 'stories': go('stories'); break;
+    case 'story': storyId = v; storyWord = null; storyTr = false; go('story'); break;
+    case 'sw': storyWord = v; render(); { const t = storyTok(v); if (t) speak(t[0], true); } break;
+    case 'str': storyTr = !storyTr; render(); break;
+    case 'storyDone': { S.read = S.read || {}; const first = !S.read[storyId]; S.read[storyId] = 1; save(); if (first) { addXP(5); sfx('done'); toast('+5 очков за историю'); } go('home'); break; }
     case 'review': startReview(dueList()); break;
     case 'reviewAll': startReview(dueList().length ? dueList() : ALL.filter(x => isLearned(x.ch))); break;
     case 'morph': { const s = document.getElementById('stage'); if (s) { s.classList.add('shown'); el.remove(); } break; }
     case 'got': learn(L.q[L.i].ch); L.i++; L.ans = null; render(); break;
-    case 'again': L.q.push({ t: 'card', ch: L.q[L.i].ch }, { t: 'draw', ch: L.q[L.i].ch }); L.i++; L.ans = null; render(); break;
+    case 'again': L.q.push({ t: 'card', ch: L.q[L.i].ch }); L.i++; L.ans = null; render(); break;
     case 'pick': {
       if (L.ans) return;
       const step = L.q[L.i], ok = v === step.ch;
       L.ans = { pick: v, ok: ok };
       sfx(ok ? 'ok' : 'bad');
+      if (ok && !L.ans.counted) { L.xp = (L.xp || 0) + 1; addXP(1); }
       if (!ok) { L.wrong++; L.q.push({ t: 'q', ch: step.ch, kind: step.kind }); }
       if (L.mode === 'review' && !L.graded[step.ch]) { L.graded[step.ch] = 1; grade(step.ch, ok); }
       if (L.mode === 'lesson' && L.i === L.q.length - 1 && ok) finishLesson();
       render(); break;
     }
-    case 'next': L.i++; L.ans = null; if (L.mode === 'lesson' && L.i >= L.q.length) finishLesson(); render(); break;
+    case 'next': L.i++; L.ans = null; if (L.i >= L.q.length) { if (L.mode === 'lesson') finishLesson(); else if (!L.bonus) { L.bonus = 1; L.xp = (L.xp || 0) + 5; addXP(5); sfx('done'); } } render(); break;
     case 'draw': openDraw(v); break;
     case 'drawn': L.i++; L.ans = null; render(); break;
     case 'clearPad': if (pad) pad.clear(); break;
@@ -273,9 +330,115 @@ function act(a, v, el) {
   }
 }
 function finishLesson() {
-  if (!L.finished) { L.finished = true; sfx('done'); }
-  DAYS[L.day].items.forEach(a => learn(a[0]));
-  S.days[L.day] = true; markActive(); save();
+  if (L.finished) return;
+  L.finished = true; sfx('done');
+  DAYS[L.day].items.slice(L.chunk * PER, L.chunk * PER + PER).forEach(a => learn(a[0]));
+  S.les = S.les || {}; S.les[L.day + '.' + L.chunk] = 1;
+  if (dayDone(L.day)) S.days[L.day] = true;
+  L.xp += 10; addXP(10);
+}
+
+/* ---------- game «Пары»: 5 characters ↔ 5 meanings, against the clock ---------- */
+let PR = null;
+function startPairs() {
+  const due = shuffle(dueList()), pool = due.concat(shuffle(ALL.filter(x => isLearned(x.ch) && due.indexOf(x) < 0)));
+  const pick = [], used = {};
+  for (const x of pool) { if (pick.length >= 5) break; if (!used[x.ru]) { used[x.ru] = 1; pick.push(x); } }
+  if (pick.length < 5) { toast('Нужно хотя бы 5 выученных знаков'); return; }
+  PR = { items: pick, left: shuffle(pick.map(x => x.ch)), right: shuffle(pick.map(x => x.ch)), found: {}, sel: null, bad: null, t0: Date.now(), miss: 0 };
+  go('pairs');
+}
+function pairsView() {
+  const done = Object.keys(PR.found).length === PR.items.length;
+  const cell = (side, ch) => {
+    const got = PR.found[ch], sel = PR.sel && PR.sel.side === side && PR.sel.ch === ch, bad = PR.bad && PR.bad.indexOf(side + ch) >= 0;
+    return `<button class="pcell${got ? ' got' : ''}${sel ? ' sel' : ''}${bad ? ' bad' : ''}${side === 'L' ? ' hzc' : ''}" data-a="pr" data-v="${side}${ch}" ${got ? 'disabled' : ''} ${side === 'L' ? 'lang="zh-Hans"' : ''}>${side === 'L' ? hz(ch) : BY[ch].ru}</button>`;
+  };
+  const sec = Math.round(((PR.end || Date.now()) - PR.t0) / 1000);
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button><h2 class="grow">Пары</h2><b class="mut">${done ? sec + ' с' : ''}</b></div>
+    <div class="small mut">Нажми иероглиф, потом его значение.</div>
+    <div class="pairs"><div>${PR.left.map(c => cell('L', c)).join('')}</div><div>${PR.right.map(c => cell('R', c)).join('')}</div></div>
+    ${done ? `<div class="fb ok"><b>Все пары за ${sec} с!</b> +${PR.xp} очков${PR.rec ? '. Новый рекорд!' : ''}</div>
+    <div class="bottom"><button class="btn" data-a="pairs">Ещё раз</button><button class="btn ghost" data-a="home">На главную</button></div>` : ''}</div>`;
+}
+function pairsTap(v) {
+  const side = v[0], ch = v.slice(1);
+  if (PR.found[ch]) return;
+  if (!PR.sel || PR.sel.side === side) { PR.sel = { side: side, ch: ch }; PR.bad = null; render(); return; }
+  if (PR.sel.ch === ch) {
+    PR.found[ch] = 1; PR.sel = null; PR.bad = null; sfx('brush');
+    if (Object.keys(PR.found).length === PR.items.length) {
+      PR.end = Date.now(); const sec = (PR.end - PR.t0) / 1000;
+      PR.xp = 10 + (sec < 30 ? 5 : 0); addXP(PR.xp); sfx('ok');
+      S.best = S.best || {}; if (!S.best.pairs || sec < S.best.pairs) { PR.rec = S.best.pairs != null; S.best.pairs = Math.round(sec); save(); }
+    }
+  } else { PR.bad = [PR.sel.side + PR.sel.ch, side + ch]; PR.sel = null; PR.miss++; sfx('bad'); }
+  render();
+}
+
+/* ---------- game «Блиц 60 с»: as many as you can, a streak gives double points ---------- */
+let BZ = null;
+function startBlitz() {
+  const pool = ALL.filter(x => isLearned(x.ch));
+  if (pool.length < 5) { toast('Нужно хотя бы 5 выученных знаков'); return; }
+  if (BZ && BZ.timer) clearInterval(BZ.timer);
+  BZ = { pool: pool, left: 60, score: 0, combo: 0, n: 0, over: false, last: null };
+  blitzNext(); go('blitz');
+  BZ.timer = setInterval(() => {
+    if (!BZ || BZ.over) return;
+    BZ.left--; const t = document.getElementById('bzt'), b = document.getElementById('bzb');
+    if (t) t.textContent = '0:' + String(Math.max(0, BZ.left)).padStart(2, '0');
+    if (b) b.style.width = Math.max(0, BZ.left / 60 * 100) + '%';
+    if (BZ.left <= 0) blitzEnd();
+  }, 1000);
+}
+function blitzNext() {
+  let x; do { x = BZ.pool[Math.floor(Math.random() * BZ.pool.length)]; } while (BZ.pool.length > 1 && x === BZ.last);
+  BZ.last = x; BZ.cur = x; BZ.opts = shuffle(optionsFor(x, 3).map(y => y.ch));
+}
+function blitzEnd() {
+  BZ.over = true; clearInterval(BZ.timer); BZ.timer = null;
+  S.best = S.best || {}; BZ.rec = BZ.score > (S.best.blitz || 0); if (BZ.rec) S.best.blitz = BZ.score;
+  if (BZ.score) addXP(BZ.score); save(); sfx('done'); render();
+}
+function blitzAnswer(v) {
+  if (!BZ || BZ.over) return;
+  if (v === BZ.cur.ch) { BZ.combo++; BZ.score += BZ.combo >= 5 ? 2 : 1; BZ.n++; sfx('ok'); }
+  else { BZ.combo = 0; sfx('bad'); toast(BZ.cur.ch + ' — ' + BZ.cur.ru); }
+  blitzNext(); render();
+}
+function blitzView() {
+  if (BZ.over) return `<div style="display:contents" class="dark"><div class="card center" style="margin-top:40px"><div class="done-big">${BZ.score}</div><h2>${BZ.rec ? 'Новый рекорд!' : 'Время вышло'}</h2>
+    <div class="mut">Правильно: ${BZ.n} · рекорд: ${S.best.blitz || 0} · +${BZ.score} очков</div></div>
+    <div class="bottom"><button class="btn" data-a="bzAgain">Ещё раз</button><button class="btn ghost" data-a="home">На главную</button></div></div>`;
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button>
+    <div class="grow bar"><i id="bzb" style="width:${BZ.left / 60 * 100}%;background:#E8A33A"></i></div><b id="bzt">0:${String(BZ.left).padStart(2, '0')}</b></div>
+    <div class="row" style="justify-content:space-between;font-weight:800"><span>Счёт: ${BZ.score}</span><span style="color:${BZ.combo >= 5 ? '#B3261E' : 'var(--mut)'}">${BZ.combo >= 5 ? 'Серия ×2!' : 'серия ' + BZ.combo}</span></div>
+    <div class="center" style="flex:1;justify-content:center;min-height:220px">${hz(BZ.cur.ch, 'big')}</div>
+    <div style="display:flex;flex-direction:column;gap:10px">${BZ.opts.map(c => `<button class="opt" style="min-height:60px;font-size:18px" data-a="bz" data-v="${c}">${BY[c].ru}</button>`).join('')}</div></div>`;
+}
+
+/* ---------- stories ---------- */
+let storyId = null, storyWord = null, storyTr = false;
+function storyTok(v) { const st = STORIES.find(t => t.id === storyId); if (!st || v == null) return null; const [l, k] = v.split('.').map(Number); return st.lines[l][0][k]; }
+function storyView() {
+  const st = STORIES.find(t => t.id === storyId); if (!st) return home();
+  const w = storyTok(storyWord);
+  const lines = st.lines.map((l, i) => `<div class="sline"><div class="stoks" lang="zh-Hans">${l[0].map((t, k) => t.length < 2 ? `<span class="hz punct">${t[0]}</span>` : `<button class="stok hz${storyWord === i + '.' + k ? ' on' : ''}" data-a="sw" data-v="${i}.${k}">${t[0]}</button>`).join('')}</div>${storyTr ? `<div class="small mut">${l[1]}</div>` : ''}</div>`).join('');
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="stories" aria-label="Назад">${ICON.back}</button><div class="grow"><h2>${st.title}</h2><div class="small mut">Все знаки ты уже знаешь</div></div>${spk(st.lines.map(l => l[0].map(t => t[0]).join('')).join(''))}</div>
+    <div class="card">${lines}</div>
+    <div class="winfo">${w ? `<b class="hz" lang="zh-Hans">${w[0]}</b> ${w[1]} — ${w[2]}` : '<span class="small" style="opacity:.8">Нажми на слово — увидишь чтение и перевод</span>'}</div>
+    <div class="soft small">Сначала прочитай сам, потом проверь перевод.</div>
+    <div class="bottom"><div class="btns"><button class="btn ghost" data-a="str">${storyTr ? 'Скрыть перевод' : 'Перевод'}</button><button class="btn green" data-a="storyDone">Прочитал</button></div></div></div>`;
+}
+function storiesView() {
+  const read = S.read || {};
+  const rows = STORIES.map(t => storyOpen(t)
+    ? `<button class="menu-item" data-a="story" data-v="${t.id}"><span class="grow"><b>${t.title}</b><br><span class="small mut hz" lang="zh-Hans">${t.lines[0][0].map(x => x[0]).join('')}…</span></span>${read[t.id] ? '<span class="small" style="color:var(--green)">прочитано ✓</span>' : '<span class="small" style="color:var(--red)">новая</span>'}</button>`
+    : `<div class="menu-item" style="opacity:.6"><span class="grow"><b>${t.title}</b><br><span class="small mut">откроется через ${storyNeed(t)} ${plural(storyNeed(t), 'знак', 'знака', 'знаков')}</span></span></div>`).join('');
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Истории</h2></div>
+    <div class="soft small">Каждая история — только из выученных знаков. Учишь новые — открываются новые истории.</div>
+    <div style="display:flex;flex-direction:column;gap:8px">${rows}</div></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -292,10 +455,13 @@ function sheet(html) {
 function closeSheet() { const s = document.getElementById('sheet'); if (s) s.remove(); sheetOpen = false; }
 function openMenu() {
   sheet(`<h2>Меню</h2>
+    <button class="menu-item" data-s="path">Все уроки по дням</button>
     <button class="menu-item" data-s="list">Все иероглифы и темы</button>
+    <button class="menu-item" data-s="stories">Истории</button>
     <button class="menu-item" data-s="words">Слова и фразы</button>
     <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
     <button class="menu-item" data-s="sound">Звук и голос</button>
+    <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
     <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
     <button class="menu-item" data-s="restore">Загрузить копию</button>
     <button class="menu-item" data-s="reset">Начать заново</button>
@@ -310,8 +476,11 @@ function sheetAct(a, v) {
   switch (a) {
     case 'close': closeSheet(); break;
     case 'force': closeSheet(); startLesson(+v); break;
+    case 'goal': S.opts.goal = +v; save(); openMenu(); break;
     case 'list': go('list'); break;
     case 'words': go('words'); break;
+    case 'path': go('path'); break;
+    case 'stories': go('stories'); break;
     case 'py': S.opts.py = S.opts.py === false; save(); closeSheet(); render(); break;
     case 'backup': closeSheet(); backup(); break;
     case 'restore': closeSheet(); restore(); break;
@@ -342,7 +511,7 @@ function drawStepHtml(x) {
 const BRUSH = { thin: ['Тонкая', 30], mid: ['Средняя', 20], thick: ['Толстая', 11] };
 function brushKey() { return BRUSH[S.opts.brush] ? S.opts.brush : 'thick'; }
 function brushChips() {
-  return `<div class="chips" role="group" aria-label="Толщина кисти">${Object.keys(BRUSH).map(k => `<button class="chip${k === brushKey() ? ' on' : ''}" data-brush="${k}" aria-pressed="${k === brushKey()}">${BRUSH[k][0]}</button>`).join('')}</div>`;
+  return `<div class="chips" role="group" aria-label="Толщина кисти">${Object.keys(BRUSH).map(k => `<button class="bchip${k === brushKey() ? ' on' : ''}" data-brush="${k}" aria-pressed="${k === brushKey()}">${BRUSH[k][0]}</button>`).join('')}</div>`;
 }
 function bindBrush(root, getPad) {
   root.querySelectorAll('[data-brush]').forEach(b => {
@@ -523,7 +692,7 @@ function autoSay() {
   if (S.opts.snd === false || ttsState === 2 || ttsState === 3) return;
   if (screen === 'lesson' && L && L.i < L.q.length) {
     const st = L.q[L.i];
-    if (st.t === 'card' || (st.t === 'q' && st.kind === 'listen' && !L.ans) || (st.t === 'q' && L.ans)) speak(st.ch, true);
+    if (st.t === 'card' || (st.t === 'q' && L.ans)) speak(st.ch, true);
   }
 }
 
@@ -595,6 +764,7 @@ window.onPicked = function (name, b64) {
 /* ---------- back key & start ---------- */
 window.handleBack = function () {
   if (sheetOpen) { closeSheet(); return true; }
+  if (screen === 'story') { go('stories'); return true; }
   if (screen === 'view') { go('list'); return true; }
   if (screen !== 'home') { go('home'); return true; }
   return false;
