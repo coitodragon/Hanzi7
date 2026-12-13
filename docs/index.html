@@ -347,6 +347,21 @@ h2{margin:0;font-size:20px;font-weight:800}
 .stok{border:0;background:transparent;border-radius:8px;padding:2px 3px;font-size:32px;min-height:48px;color:var(--ink)}
 .stok.on{background:var(--badbg)}
 .punct{font-size:32px;color:var(--mut)}
+.qrow{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+.qchk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex:none}
+.qrow.on .qchk{background:var(--green);border-color:var(--green)}
+.qrow.on .grow{color:var(--mut);text-decoration:line-through}
+.chestbtn{margin-top:8px;gap:8px}
+.chestbtn.ready{animation:wiggle 1.6s infinite}
+@keyframes wiggle{0%,78%,100%{transform:none}84%{transform:rotate(-2deg) scale(1.03)}90%{transform:rotate(2deg) scale(1.03)}96%{transform:rotate(-1deg)}}
+.seal{display:flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:18px;background:var(--red);color:#fff;font-size:76px;line-height:1;border:3px solid #fff;box-shadow:0 0 0 3px var(--red);margin:8px auto;padding:0}
+.seal.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.seals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.seal.sm{width:auto;height:auto;min-height:48px;aspect-ratio:1;font-size:28px;margin:0;border-width:2px;box-shadow:0 0 0 2px var(--red);border-radius:10px}
+.seal.sm.cur{box-shadow:0 0 0 2px var(--red),0 0 0 5px #F2C14E}
+.seal.off{background:var(--soft);color:var(--mut);box-shadow:none;border:2px dashed var(--line)}
+.combo{display:inline-block;margin:0 4px;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px;animation:pop .4s}
 </style>
 </head>
 <body>
@@ -602,7 +617,33 @@ const STORIES = [
     [[['我', 'wǒ', 'я'], ['不', 'bù', 'не'], ['吃', 'chī', 'есть (кушать)'], ['鱼', 'yú', 'рыба'], ['。']], 'Я не ем рыбу.'],
     [[['我', 'wǒ', 'я'], ['想', 'xiǎng', 'хотеть'], ['喝', 'hē', 'пить'], ['水', 'shuǐ', 'вода'], ['。']], 'Я хочу пить воду.'],
     [[['明天见', 'míngtiān jiàn', 'до завтра'], ['！']], 'До завтра!']
-  ]}
+  ]},
+  {"id": "world", "title": "Картина мира", "lines": [[[["山", "shān", "гора"], ["，"], ["水", "shuǐ", "вода"], ["。"]], "Горы и вода."], [[["日", "rì", "солнце"], ["，"], ["月", "yuè", "луна"], ["。"]], "Солнце и луна."], [[["火", "huǒ", "огонь"], ["，"], ["木", "mù", "дерево"], ["，"], ["土", "tǔ", "земля"], ["，"], ["石", "shí", "камень"], ["。"]], "Огонь, дерево, земля, камень."]]},
+  {"id": "sky", "title": "Под небом", "lines": [[[["天上", "tiānshàng", "на"], ["небе"], ["，"], ["日月", "rìyuè", "солнце"], ["и"], ["луна"], ["。"]], "На небе — солнце и луна."], [[["天下", "tiānxià", "под"], ["небом"], ["，"], ["山水", "shānshuǐ", "горы"], ["и"], ["реки"], ["。"]], "Под небом — горы и реки."], [[["山中", "shānzhōng", "в"], ["горах"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В горах мало людей."], [[["山", "shān", "гора"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Гора большая, человек маленький."]]},
+  {"id": "forest", "title": "Утро в лесу", "lines": [[[["早上", "zǎoshang", "утро"], ["，"], ["天", "tiān", "небо"], ["明", "míng", "светлый"], ["。"]], "Утро, светает."], [[["森林", "sēnlín", "лес"], ["中", "zhōng", "в"], ["，"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В лесу мало людей."], [[["木", "mù", "дерево"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Деревья большие, человек маленький."]]},
+  {"id": "home", "title": "Одна семья", "lines": [[[["大家好", "dàjiā hǎo", "всем"], ["привет"], ["！"]], "Всем привет!"], [[["父母", "fùmǔ", "родители"], ["，"], ["子女", "zǐnǚ", "дети"], ["，"], ["一家人", "yì jiā rén", "одна"], ["семья"], ["。"]], "Родители и дети — одна семья."], [[["家人", "jiārén", "родные"], ["安好", "ānhǎo", "в"], ["порядке"], ["。"]], "Дома всё спокойно."]]},
+  {"id": "look", "title": "Смотри!", "lines": [[[["看", "kàn", "смотри"], ["，"], ["大", "dà", "большой"], ["山", "shān", "гора"], ["！"]], "Смотри, большая гора!"], [[["山上", "shānshàng", "на"], ["горе"], ["下雨", "xiàyǔ", "идёт"], ["дождь"], ["。"]], "На горе идёт дождь."], [[["小心", "xiǎoxīn", "осторожно"], ["！"]], "Осторожно!"]]},
+  {"id": "miss", "title": "Скучаю", "lines": [[[["想", "xiǎng", "скучать"], ["家", "jiā", "дом"], ["。"]], "Скучаю по дому."], [[["想", "xiǎng", "скучать"], ["父母", "fùmǔ", "родители"], ["。"]], "Скучаю по родителям."], [[["明天", "míngtiān", "завтра"], ["见", "jiàn", "видеться"], ["！"]], "До завтра!"]]},
+  {"id": "farm", "title": "Под горой", "lines": [[[["山下", "shānxià", "под"], ["горой"], ["，"], ["一家人", "yì jiā rén", "одна"], ["семья"], ["。"]], "Под горой живёт семья."], [[["父", "fù", "отец"], ["去", "qù", "идти"], ["田", "tián", "поле"], ["，"], ["母", "mǔ", "мать"], ["去", "qù", "идти"], ["林", "lín", "лес"], ["。"]], "Отец идёт в поле, мать — в лес."], [[["子女", "zǐnǚ", "дети"], ["出门", "chūmén", "выйти"], ["из"], ["дома"], ["看", "kàn", "смотреть"], ["牛", "niú", "корова"], ["羊", "yáng", "овца"], ["。"]], "Дети выходят посмотреть на коров и овец."]]},
+  {"id": "fishy", "title": "Рыбка", "lines": [[[["水", "shuǐ", "вода"], ["中", "zhōng", "в"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["。"]], "В воде — рыбка."], [[["小鱼", "xiǎoyú", "рыбка"], ["来", "lái", "приходить"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["去", "qù", "уходить"], ["。"]], "Рыбка туда, рыбка сюда."], [[["鸟", "niǎo", "птица"], ["看", "kàn", "смотреть"], ["鱼", "yú", "рыба"], ["。"]], "Птица смотрит на рыбу."], [[["小鱼", "xiǎoyú", "рыбка"], ["，"], ["小心", "xiǎoxīn", "осторожно"], ["！"]], "Рыбка, осторожно!"]]},
+  {"id": "breakfast", "title": "Завтрак", "lines": [[[["妈妈", "māma", "мама"], ["，"], ["早上好", "zǎoshang hǎo", "доброе"], ["утро"], ["！"]], "Мама, доброе утро!"], [[["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["吃", "chī", "есть"], ["鱼", "yú", "рыба"], ["吗", "ma", "вопрос"], ["«ли»"], ["？"]], "Хочешь рыбы?"], [[["不", "bù", "нет"], ["，"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["喝", "hē", "пить"], ["水", "shuǐ", "вода"], ["。"]], "Нет, я хочу пить."]]},
+  {"id": "family", "title": "Моя семья", "lines": [[[["我", "wǒ", "я"], ["家", "jiā", "семья"], ["有", "yǒu", "иметь"], ["三", "sān", "три"], ["口", "kǒu", "(счёт"], ["членов"], ["семьи)"], ["人", "rén", "человек"], ["。"]], "В моей семье три человека."], [[["我", "wǒ", "я"], ["爱", "ài", "любить"], ["我的", "wǒ de", "мой"], ["家", "jiā", "семья"], ["。"]], "Я люблю свою семью."], [[["我的", "wǒ de", "мой"], ["家", "jiā", "дом"], ["很", "hěn", "очень"], ["好", "hǎo", "хорошо"], ["。"]], "У меня хорошая семья."]]},
+  {"id": "volcano", "title": "Вулкан", "lines": [[[["你", "nǐ", "ты"], ["看", "kàn", "смотри"], ["，"], ["火山", "huǒshān", "вулкан"], ["！"]], "Смотри, вулкан!"], [[["火山", "huǒshān", "вулкан"], ["很", "hěn", "очень"], ["大", "dà", "большой"], ["。"]], "Вулкан очень большой."], [[["人们", "rénmen", "люди"], ["不", "bù", "не"], ["去", "qù", "ходить"], ["火山口", "huǒshānkǒu", "кратер"], ["。"]], "Люди не ходят к кратеру."]]}
+];
+/* Seals for the daily chest: a bonus character with a true short note. [char, pinyin, meaning, note] */
+const SEALS = [
+  ['福', 'fú', 'удача', 'На Новый год 福 вешают на дверь вверх ногами: «перевёрнутый» (倒 dào) звучит как «пришёл» (到 dào) — удача пришла.'],
+  ['春', 'chūn', 'весна', 'Китайский Новый год называют 春节 — «праздник весны».'],
+  ['龙', 'lóng', 'дракон', 'В Китае дракон добрый: он приносит дождь для полей.'],
+  ['喜', 'xǐ', 'радость', 'На свадьбе вешают двойной знак 囍 — «двойная радость».'],
+  ['和', 'hé', 'мир, и', 'Внутри справа — 口 «рот», который ты знаешь. 和平 — «мир».'],
+  ['光', 'guāng', 'свет', 'Похоже на огонь над человеком: свет от костра.'],
+  ['风', 'fēng', 'ветер', '风水 — фэншуй, буквально «ветер и вода». 水 ты уже знаешь.'],
+  ['花', 'huā', 'цветок', 'Сверху 艹 — трава. Нижняя часть 化 (huà) подсказывает звук.'],
+  ['雪', 'xuě', 'снег', 'Сверху 雨 — дождь, его ты знаешь: снег — тоже то, что падает с неба.'],
+  ['星', 'xīng', 'звезда', 'Сверху 日 — солнце, знакомое тебе. Нижняя часть 生 (shēng) подсказывает звук.'],
+  ['梦', 'mèng', 'сон, мечта', 'Сверху 林 — лес, ты его знаешь, снизу 夕 — вечер.'],
+  ['茶', 'chá', 'чай', 'Сверху 艹 — трава, внизу похоже на 人 и 木: человек и дерево.']
 ];
 </script>
 <script>
@@ -616,6 +657,8 @@ const HAS = typeof window.Android !== 'undefined';
 const ALL = [];
 DAYS.forEach((d, di) => d.items.forEach(a => ALL.push({ ch: a[0], py: a[1], ru: a[2], story: a[3], pic: a[4] || null, parts: a[5] || null, day: di })));
 const BY = {}; ALL.forEach(x => { BY[x.ch] = x; });
+function storyDay(st) { let m = 0; st.lines.forEach(l => l[0].forEach(t => { if (t.length > 1) Array.from(t[0]).forEach(c => { if (BY[c]) m = Math.max(m, BY[c].day); }); })); return m; }
+STORIES.sort((a, b) => storyDay(a) - storyDay(b));
 const KEY = 'hanzi7.v1';
 const INTERVAL = [0, 1, 2, 4, 7, 15, 30];
 const $app = document.getElementById('app');
@@ -659,9 +702,40 @@ function xpToday() { return S.xp && S.xp.d === today() ? S.xp.n : 0; }
 function addXP(n) {
   const before = xpToday();
   S.xp = { d: today(), n: before + n }; S.total = (S.total || 0) + n; markActive(); save();
-  if (before < goal() && before + n >= goal()) { toast('Цель дня выполнена! Серия продолжается'); setTimeout(() => sfx('done'), 400); }
+  if (before < goal() && before + n >= goal()) { toast('Цель дня выполнена! Серия продолжается'); setTimeout(() => sfx('done'), 400); setTimeout(() => quest('goal'), 1800); }
 }
 function storyOpen(st) { return st.lines.every(l => l[0].every(t => t.length < 2 || Array.from(t[0]).every(isLearned))); }
+/* story of the day: a new one if there is one, otherwise a different read one each day */
+function storyOfDay() {
+  const open = STORIES.filter(storyOpen); if (!open.length) return null;
+  const read = S.read || {}, fresh = open.find(t => !read[t.id]);
+  if (S.sd && S.sd.d === today()) { const p = open.find(t => t.id === S.sd.id); if (p && (!read[p.id] || !fresh)) return p; }
+  const st = fresh || open[today() % open.length];
+  S.sd = { d: today(), id: st.id }; save(); return st;
+}
+/* daily quests: 3 small tasks, all done → chest with a seal */
+const QUESTS = { lesson: 'Пройди урок', review: 'Повтори знаки', pairs: 'Сыграй в «Пары»', blitz: 'Блиц: набери 15 очков', story: 'Прочитай историю дня', combo: 'Серия: 5 верных подряд', goal: 'Выполни цель дня' };
+function questsToday() {
+  const t = today();
+  if (!S.q || S.q.d !== t) {
+    const first = nextLesson() ? 'lesson' : (dueList().length ? 'review' : 'goal');
+    const pool = learnedCount() >= 5 ? ['pairs', 'blitz', 'combo'] : ['combo'];
+    if (STORIES.some(storyOpen)) pool.push('story');
+    if (first !== 'goal') pool.push('goal');
+    const list = [first]; let i = t;
+    while (list.length < 3 && pool.length) list.push(pool.splice(i++ % pool.length, 1)[0]);
+    S.q = { d: t, list: list, done: {}, open: false }; save();
+  }
+  return S.q;
+}
+function quest(k) {
+  const q = questsToday();
+  if (q.list.indexOf(k) < 0 || q.done[k]) return;
+  q.done[k] = 1; save();
+  const n = q.list.filter(x => q.done[x]).length;
+  toast(n === q.list.length ? 'Все задания дня выполнены — открой сундук!' : `Задание ${n} из ${q.list.length}: ${QUESTS[k]} ✓`);
+}
+function questsAll(q) { return q.list.every(k => q.done[k]); }
 function storyNeed(st) { const m = new Set(); st.lines.forEach(l => l[0].forEach(t => { if (t.length > 1) Array.from(t[0]).forEach(c => { if (!isLearned(c)) m.add(c); }); })); return m.size; }
 
 /* ---------- helpers ---------- */
@@ -707,7 +781,7 @@ function toast(t) { if (window.Engine) Engine.toast(t); }
 let screen = 'home', L = null, sheetOpen = false;
 function go(s) { screen = s; closeSheet(); render(); window.scrollTo(0, 0); }
 function render() {
-  const f = { home: home, lesson: lessonView, words: wordsView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView }[screen] || home;
+  const f = { home: home, lesson: lessonView, words: wordsView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView, chest: chestView }[screen] || home;
   $app.innerHTML = f();
   $app.firstElementChild && $app.firstElementChild.classList.add('fade');
   bind();
@@ -734,23 +808,55 @@ function home() {
   const tiles = `<div class="grid2">
     <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
     <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button></div>`;
-  const read = S.read || {}, open = STORIES.filter(storyOpen), fresh = open.find(t => !read[t.id]), next = STORIES.find(t => !storyOpen(t));
-  const story = fresh
-    ? `<button class="storybtn" data-a="story" data-v="${fresh.id}"><span class="hz" lang="zh-Hans" style="font-size:24px">${fresh.lines[0][0].map(t => t[0]).join('')}</span><span class="grow"><b>Новая история открыта!</b><br><span>«${fresh.title}»</span></span></button>`
-    : (next ? `<div class="soft small">Следующая история «${next.title}» откроется через ${storyNeed(next)} ${plural(storyNeed(next), 'знак', 'знака', 'знаков')}</div>` : '');
+  const read = S.read || {}, open = STORIES.filter(storyOpen), sd = storyOfDay(), next = STORIES.find(t => !storyOpen(t));
+  const nextTxt = next ? `Новая история «${next.title}» откроется через ${storyNeed(next)} ${plural(storyNeed(next), 'знак', 'знака', 'знаков')}` : 'Ты открыл все истории!';
+  const story = sd
+    ? `<button class="storybtn" data-a="story" data-v="${sd.id}"><span class="hz" lang="zh-Hans" style="font-size:24px">${sd.lines[0][0].map(t => t[0]).join('')}</span><span class="grow"><b>${read[sd.id] ? 'История дня' : 'Новая история!'}</b> «${sd.title}»<br><span>${!read[sd.id] ? 'прочитай · +5 очков' : (S.sdone === today() ? 'прочитана сегодня ✓ · завтра будет другая' : 'прочитай без перевода · +3 очка')}</span></span></button>${next ? `<div class="small mut" style="text-align:center">${nextTxt}</div>` : ''}`
+    : `<div class="soft small">${nextTxt}</div>`;
   const words = WORDS.filter(wordOpen).length;
   return `<div style="display:contents">
   <div class="row"><h1 class="grow">Сегодня</h1>
   <div class="pill" aria-label="Дней подряд: ${st}">${ICON.flame}${st} ${plural(st, 'день', 'дня', 'дней')}</div>
   <button class="icon" data-a="menu" aria-label="Меню">${ICON.menu}</button></div>
   <div class="card row" style="gap:16px">${ring}<div class="grow"><div style="font-weight:800">Цель дня: ${g} очков</div><div class="small mut">${goalTxt}</div></div></div>
-  ${main}${rev}${tiles}${story}
+  ${main}${rev}${questCard()}${tiles}${story}
   <div class="soft"><div style="font-weight:800;margin-bottom:8px">Ты уже читаешь</div><div class="stats">
     <button data-a="list"><b>${n}</b><span>${plural(n, 'иероглиф', 'иероглифа', 'иероглифов')}</span></button>
     <button data-a="words"><b>${words}</b><span>${plural(words, 'слово', 'слова', 'слов')}</span></button>
     <button data-a="stories"><b>${open.length}</b><span>${plural(open.length, 'история', 'истории', 'историй')}</span></button></div></div>
   <button class="btn ghost" data-a="path">Все уроки по дням</button>
   </div>`;
+}
+const CHEST = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h18v9H3zM3 10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4M10 10v3h4v-3"/></svg>';
+function questCard() {
+  const q = questsToday(), n = q.list.filter(k => q.done[k]).length, all = questsAll(q);
+  const rows = q.list.map(k => `<div class="qrow${q.done[k] ? ' on' : ''}"><span class="qchk" aria-hidden="true">${q.done[k] ? '✓' : ''}</span><span class="grow">${QUESTS[k]}</span></div>`).join('');
+  const sealN = (S.seals || []).length;
+  const btn = q.open
+    ? `<button class="btn ghost chestbtn" data-a="seals">${CHEST} Мои печати: ${sealN} из ${SEALS.length}</button>`
+    : `<button class="btn chestbtn${all ? ' ready' : ' ghost'}" data-a="chest" ${all ? '' : 'disabled'}>${CHEST} ${all ? 'Открыть сундук!' : `Сундук дня · ${n} из ${q.list.length}`}</button>`;
+  return `<div class="card"><div class="row"><b class="grow">Задания дня</b><span class="small mut">новые каждый день</span></div>${rows}${btn}</div>`;
+}
+/* chest and seals */
+let CH = null, CHnew = false;
+function openChest() {
+  const q = questsToday(); if (q.open || !questsAll(q)) return;
+  q.open = true; S.seals = S.seals || [];
+  const left = SEALS.filter(x => S.seals.indexOf(x[0]) < 0);
+  CH = left.length ? left[Math.floor(Math.random() * left.length)] : null; CHnew = true;
+  if (CH) S.seals.push(CH[0]);
+  addXP(15); save(); sfx('done'); go('chest');
+}
+function chestView() {
+  const own = S.seals || [], x = CH || (own.length ? SEALS.find(s => s[0] === own[own.length - 1]) : null);
+  const top = x
+    ? `<div class="card center"><div class="seal hz${CHnew ? ' pop' : ''}" lang="zh-Hans">${x[0]}</div><h2>${x[2]}</h2><div class="row" style="justify-content:center"><span class="mut">${x[1]}</span>${spk(x[0], 'inline')}</div><div class="soft small" style="text-align:left">${x[3]}</div>${CHnew ? '<div style="font-weight:800;color:var(--green)">Новая печать · +15 очков</div>' : ''}</div>`
+    : `<div class="card center"><div class="done-big">+15</div><h2>${own.length ? 'Все печати собраны!' : 'Печатей пока нет'}</h2><div class="mut">${own.length ? 'Сундук дал очки.' : 'Выполни 3 задания дня — откроешь сундук с печатью.'}</div></div>`;
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button><h2 class="grow">${CHnew ? 'Сундук дня' : 'Печати'}</h2></div>${top}
+    <div style="font-weight:800">Коллекция печатей: ${own.length} из ${SEALS.length}</div>
+    <div class="seals">${SEALS.map(s => own.indexOf(s[0]) >= 0 ? `<button class="seal sm hz${x && x[0] === s[0] ? ' cur' : ''}" data-a="seal" data-v="${s[0]}" lang="zh-Hans" aria-label="${s[2]}">${s[0]}</button>` : '<div class="seal sm off" aria-hidden="true">?</div>').join('')}</div>
+    <div class="small mut">Каждый день — 3 задания. Все выполнены — сундук с новой печатью.</div>
+    <div class="bottom"><button class="btn" data-a="home">${CHnew ? 'Забрать' : 'На главную'}</button></div></div>`;
 }
 function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
 function pathView() {
@@ -848,7 +954,7 @@ function quizHtml(step, x) {
     opts = step.opts.map(c => { const y = BY[c]; return `<button class="opt ${cls(c)}" data-a="pick" data-v="${c}" ${done ? 'disabled' : ''}>${y.pic ? pic(y.pic) : ''}<span>${y.ru}</span></button>`; }).join('');
   }
   const fb = !done ? '' : (a.ok
-    ? `<div class="fb ok"><b>Верно!</b> ${hz(x.ch)} ${x.py} — ${x.ru} ${spk(x.ch, 'inline')}</div>`
+    ? `<div class="fb ok"><b>Верно!</b>${a.mult > 1 ? `<span class="combo">серия ${L.combo} · ×${a.mult}</span>` : ''} ${hz(x.ch)} ${x.py} — ${x.ru} ${spk(x.ch, 'inline')}</div>`
     : `<div class="fb bad"><b>Почти.</b> ${hz(x.ch)} ${x.py} — ${x.ru}. ${x.story} ${spk(x.ch, 'inline')}</div>`);
   return `${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${done ? '<button class="btn" data-a="next">Дальше</button>' : ''}</div>`;
 }
@@ -909,10 +1015,19 @@ function act(a, v, el) {
     case 'bzAgain': startBlitz(); break;
     case 'pr': pairsTap(v); break;
     case 'stories': go('stories'); break;
+    case 'chest': openChest(); break;
+    case 'seals': CH = null; CHnew = false; go('chest'); break;
+    case 'seal': CH = SEALS.find(s => s[0] === v) || null; CHnew = false; render(); if (CH) speak(CH[0], true); break;
     case 'story': storyId = v; storyWord = null; storyTr = false; go('story'); break;
     case 'sw': storyWord = v; render(); { const t = storyTok(v); if (t) speak(t[0], true); } break;
     case 'str': storyTr = !storyTr; render(); break;
-    case 'storyDone': { S.read = S.read || {}; const first = !S.read[storyId]; S.read[storyId] = 1; save(); if (first) { addXP(5); sfx('done'); toast('+5 очков за историю'); } go('home'); break; }
+    case 'storyDone': {
+      S.read = S.read || {}; const sd = storyOfDay(), first = !S.read[storyId]; S.read[storyId] = 1; save();
+      if (first) { addXP(5); sfx('done'); toast('+5 очков за историю'); }
+      else if (sd && sd.id === storyId && S.sdone !== today()) { addXP(3); sfx('done'); toast('+3 очка за историю дня'); }
+      if (sd && sd.id === storyId) S.sdone = today();
+      save(); quest('story'); go('home'); break;
+    }
     case 'review': startReview(dueList()); break;
     case 'reviewAll': startReview(dueList().length ? dueList() : ALL.filter(x => isLearned(x.ch))); break;
     case 'morph': { const s = document.getElementById('stage'); if (s) { s.classList.add('shown'); el.remove(); } break; }
@@ -923,13 +1038,18 @@ function act(a, v, el) {
       const step = L.q[L.i], ok = v === step.ch;
       L.ans = { pick: v, ok: ok };
       sfx(ok ? 'ok' : 'bad');
-      if (ok && !L.ans.counted) { L.xp = (L.xp || 0) + 1; addXP(1); }
+      if (ok) {
+        L.combo = (L.combo || 0) + 1; const m = L.combo >= 5 ? 3 : L.combo >= 3 ? 2 : 1;
+        L.ans.mult = m; L.xp = (L.xp || 0) + m; addXP(m);
+        if (L.combo === 3 || L.combo === 5 || L.combo === 10) setTimeout(() => sfx('combo'), 250);
+        if (L.combo === 5) quest('combo');
+      } else L.combo = 0;
       if (!ok) { L.wrong++; L.q.push({ t: 'q', ch: step.ch, kind: step.kind }); }
       if (L.mode === 'review' && !L.graded[step.ch]) { L.graded[step.ch] = 1; grade(step.ch, ok); }
       if (L.mode === 'lesson' && L.i === L.q.length - 1 && ok) finishLesson();
       render(); break;
     }
-    case 'next': L.i++; L.ans = null; if (L.i >= L.q.length) { if (L.mode === 'lesson') finishLesson(); else if (!L.bonus) { L.bonus = 1; L.xp = (L.xp || 0) + 5; addXP(5); sfx('done'); } } render(); break;
+    case 'next': L.i++; L.ans = null; if (L.i >= L.q.length) { if (L.mode === 'lesson') finishLesson(); else if (!L.bonus) { L.bonus = 1; L.xp = (L.xp || 0) + 5; addXP(5); sfx('done'); quest('review'); } } render(); break;
     case 'draw': openDraw(v); break;
     case 'drawn': L.i++; L.ans = null; render(); break;
     case 'clearPad': if (pad) pad.clear(); break;
@@ -947,7 +1067,7 @@ function finishLesson() {
   DAYS[L.day].items.slice(L.chunk * PER, L.chunk * PER + PER).forEach(a => learn(a[0]));
   S.les = S.les || {}; S.les[L.day + '.' + L.chunk] = 1;
   if (dayDone(L.day)) S.days[L.day] = true;
-  L.xp += 10; addXP(10);
+  L.xp += 10; addXP(10); quest('lesson');
 }
 
 /* ---------- game «Пары»: 5 characters ↔ 5 meanings, against the clock ---------- */
@@ -981,7 +1101,7 @@ function pairsTap(v) {
     PR.found[ch] = 1; PR.sel = null; PR.bad = null; sfx('brush');
     if (Object.keys(PR.found).length === PR.items.length) {
       PR.end = Date.now(); const sec = (PR.end - PR.t0) / 1000;
-      PR.xp = 10 + (sec < 30 ? 5 : 0); addXP(PR.xp); sfx('ok');
+      PR.xp = 10 + (sec < 30 ? 5 : 0); addXP(PR.xp); sfx('ok'); quest('pairs');
       S.best = S.best || {}; if (!S.best.pairs || sec < S.best.pairs) { PR.rec = S.best.pairs != null; S.best.pairs = Math.round(sec); save(); }
     }
   } else { PR.bad = [PR.sel.side + PR.sel.ch, side + ch]; PR.sel = null; PR.miss++; sfx('bad'); }
@@ -1011,11 +1131,11 @@ function blitzNext() {
 function blitzEnd() {
   BZ.over = true; clearInterval(BZ.timer); BZ.timer = null;
   S.best = S.best || {}; BZ.rec = BZ.score > (S.best.blitz || 0); if (BZ.rec) S.best.blitz = BZ.score;
-  if (BZ.score) addXP(BZ.score); save(); sfx('done'); render();
+  if (BZ.score) addXP(BZ.score); save(); sfx('done'); if (BZ.score >= 15) quest('blitz'); render();
 }
 function blitzAnswer(v) {
   if (!BZ || BZ.over) return;
-  if (v === BZ.cur.ch) { BZ.combo++; BZ.score += BZ.combo >= 5 ? 2 : 1; BZ.n++; sfx('ok'); }
+  if (v === BZ.cur.ch) { BZ.combo++; BZ.score += BZ.combo >= 10 ? 3 : BZ.combo >= 5 ? 2 : 1; BZ.n++; sfx(BZ.combo === 5 || BZ.combo === 10 ? 'combo' : 'ok'); if (BZ.combo === 5) quest('combo'); }
   else { BZ.combo = 0; sfx('bad'); toast(BZ.cur.ch + ' — ' + BZ.cur.ru); }
   blitzNext(); render();
 }
@@ -1025,7 +1145,7 @@ function blitzView() {
     <div class="bottom"><button class="btn" data-a="bzAgain">Ещё раз</button><button class="btn ghost" data-a="home">На главную</button></div></div>`;
   return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button>
     <div class="grow bar"><i id="bzb" style="width:${BZ.left / 60 * 100}%;background:#E8A33A"></i></div><b id="bzt">0:${String(BZ.left).padStart(2, '0')}</b></div>
-    <div class="row" style="justify-content:space-between;font-weight:800"><span>Счёт: ${BZ.score}</span><span style="color:${BZ.combo >= 5 ? '#B3261E' : 'var(--mut)'}">${BZ.combo >= 5 ? 'Серия ×2!' : 'серия ' + BZ.combo}</span></div>
+    <div class="row" style="justify-content:space-between;font-weight:800"><span>Счёт: ${BZ.score}</span><span style="color:${BZ.combo >= 5 ? '#B3261E' : 'var(--mut)'}">${BZ.combo >= 10 ? 'Серия ×3!' : BZ.combo >= 5 ? 'Серия ×2!' : 'серия ' + BZ.combo}</span></div>
     <div class="center" style="flex:1;justify-content:center;min-height:220px">${hz(BZ.cur.ch, 'big')}</div>
     <div style="display:flex;flex-direction:column;gap:10px">${BZ.opts.map(c => `<button class="opt" style="min-height:60px;font-size:18px" data-a="bz" data-v="${c}">${BY[c].ru}</button>`).join('')}</div></div>`;
 }
@@ -1071,6 +1191,7 @@ function openMenu() {
     <button class="menu-item" data-s="list">Все иероглифы и темы</button>
     <button class="menu-item" data-s="stories">Истории</button>
     <button class="menu-item" data-s="words">Слова и фразы</button>
+    <button class="menu-item" data-s="seals">Печати из сундука</button>
     <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
     <button class="menu-item" data-s="sound">Звук и голос</button>
     <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
@@ -1093,6 +1214,7 @@ function sheetAct(a, v) {
     case 'words': go('words'); break;
     case 'path': go('path'); break;
     case 'stories': go('stories'); break;
+    case 'seals': CH = null; CHnew = false; go('chest'); break;
     case 'py': S.opts.py = S.opts.py === false; save(); closeSheet(); render(); break;
     case 'backup': closeSheet(); backup(); break;
     case 'restore': closeSheet(); restore(); break;
@@ -1335,6 +1457,7 @@ function sfx(kind) {
   if (kind === 'ok') { pluck(c, D5, 0, .5, .16); pluck(c, F5, .07, .5, .15); pluck(c, A5, .14, .7, .15); }
   else if (kind === 'bad') { pluck(c, 233, 0, .35, .1); pluck(c, 196, .12, .5, .09); }
   else if (kind === 'brush') swish(c, .05);
+  else if (kind === 'combo') { if (o.ok === false) return; [A5, B5, D6, D6 * 1.125].forEach((f, i) => pluck(c, f, i * .06, .6, .13)); }
   else if (kind === 'done') [D5, E5, F5, A5, B5, D6].forEach((f, i) => pluck(c, f, i * .11, i === 5 ? 1.2 : .5, .14));
 }
 function soundSheet() {
