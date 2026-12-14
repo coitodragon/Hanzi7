@@ -212,6 +212,10 @@ jobs:
           <title>Иероглифы за неделю</title>
           <script>/* app-engine 1.0.0 */window.APP_CONFIG={"name": "Иероглифы за неделю", "lang": "ru", "tagline": "Китайские иероглифы через картинки: рисунок превращается в знак, знаки складываются в слова. Без интернета.", "data": ["Прогресс обучения — в памяти приложения на телефоне.", "Копии прогресса — в папке Download/Hanzi7, только если вы сами нажмёте «Сохранить копию»."], "permissions": [{"name": "Интернет", "why": "проверить и скачать обновление с GitHub", "github": true}, {"name": "Установка приложений", "why": "поставить скачанное обновление через установщик Android, только после вашего подтверждения", "github": true}], "author": "coitodragon", "color": "#B3261E"};</script>
           <script>
+          /* Hanzi7: English UI if chosen in the menu (read before the engine starts) */
+          try { var s7 = JSON.parse(localStorage.getItem('hanzi7.v1')); if (s7 && s7.opts && s7.opts.lang === 'en') { APP_CONFIG.lang = 'en'; APP_CONFIG.name = 'Chinese characters in a week'; APP_CONFIG.tagline = 'Chinese characters through pictures: a drawing turns into a character, characters build words. Works offline.'; APP_CONFIG.data = ['Learning progress — in the app memory on the phone.', 'Progress backups — in Download/Hanzi7, only when you tap "Save a progress backup".']; APP_CONFIG.permissions = [{ name: 'Internet', why: 'check for and download updates from GitHub', github: true }, { name: 'Install apps', why: 'install a downloaded update through the Android installer, only after you confirm', github: true }]; } } catch (e) { }
+          </script>
+          <script>
           /* app-engine web part: update bar, toast, "About" screen with principles and privacy policy.
              Needs window.APP_CONFIG (written by the generator from app.json). Public API: window.Engine */
           (function () {
@@ -559,6 +563,9 @@ jobs:
           .seal.sm.cur{box-shadow:0 0 0 2px var(--red),0 0 0 5px #F2C14E}
           .seal.off{background:var(--soft);color:var(--mut);box-shadow:none;border:2px dashed var(--line)}
           .combo{display:inline-block;margin:0 4px;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px;animation:pop .4s}
+          button.part{border:0;color:inherit;font-family:inherit;cursor:pointer}
+          .part.pmean{background:#F6DCD8;box-shadow:inset 0 0 0 2px #B3261E}
+          .part.psnd{background:#DCE8F6;box-shadow:inset 0 0 0 2px #1F5FA8}
           </style>
           </head>
           <body>
@@ -816,15 +823,15 @@ jobs:
               [[['明天见', 'míngtiān jiàn', 'до завтра'], ['！']], 'До завтра!']
             ]},
             {"id": "world", "title": "Картина мира", "lines": [[[["山", "shān", "гора"], ["，"], ["水", "shuǐ", "вода"], ["。"]], "Горы и вода."], [[["日", "rì", "солнце"], ["，"], ["月", "yuè", "луна"], ["。"]], "Солнце и луна."], [[["火", "huǒ", "огонь"], ["，"], ["木", "mù", "дерево"], ["，"], ["土", "tǔ", "земля"], ["，"], ["石", "shí", "камень"], ["。"]], "Огонь, дерево, земля, камень."]]},
-            {"id": "sky", "title": "Под небом", "lines": [[[["天上", "tiānshàng", "на"], ["небе"], ["，"], ["日月", "rìyuè", "солнце"], ["и"], ["луна"], ["。"]], "На небе — солнце и луна."], [[["天下", "tiānxià", "под"], ["небом"], ["，"], ["山水", "shānshuǐ", "горы"], ["и"], ["реки"], ["。"]], "Под небом — горы и реки."], [[["山中", "shānzhōng", "в"], ["горах"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В горах мало людей."], [[["山", "shān", "гора"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Гора большая, человек маленький."]]},
+            {"id": "sky", "title": "Под небом", "lines": [[[["天上", "tiānshàng", "на небе"], ["，"], ["日月", "rìyuè", "солнце и луна"], ["。"]], "На небе — солнце и луна."], [[["天下", "tiānxià", "под небом"], ["，"], ["山水", "shānshuǐ", "горы и реки"], ["。"]], "Под небом — горы и реки."], [[["山中", "shānzhōng", "в горах"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В горах мало людей."], [[["山", "shān", "гора"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Гора большая, человек маленький."]]},
             {"id": "forest", "title": "Утро в лесу", "lines": [[[["早上", "zǎoshang", "утро"], ["，"], ["天", "tiān", "небо"], ["明", "míng", "светлый"], ["。"]], "Утро, светает."], [[["森林", "sēnlín", "лес"], ["中", "zhōng", "в"], ["，"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В лесу мало людей."], [[["木", "mù", "дерево"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Деревья большие, человек маленький."]]},
-            {"id": "home", "title": "Одна семья", "lines": [[[["大家好", "dàjiā hǎo", "всем"], ["привет"], ["！"]], "Всем привет!"], [[["父母", "fùmǔ", "родители"], ["，"], ["子女", "zǐnǚ", "дети"], ["，"], ["一家人", "yì jiā rén", "одна"], ["семья"], ["。"]], "Родители и дети — одна семья."], [[["家人", "jiārén", "родные"], ["安好", "ānhǎo", "в"], ["порядке"], ["。"]], "Дома всё спокойно."]]},
-            {"id": "look", "title": "Смотри!", "lines": [[[["看", "kàn", "смотри"], ["，"], ["大", "dà", "большой"], ["山", "shān", "гора"], ["！"]], "Смотри, большая гора!"], [[["山上", "shānshàng", "на"], ["горе"], ["下雨", "xiàyǔ", "идёт"], ["дождь"], ["。"]], "На горе идёт дождь."], [[["小心", "xiǎoxīn", "осторожно"], ["！"]], "Осторожно!"]]},
+            {"id": "home", "title": "Одна семья", "lines": [[[["大家好", "dàjiā hǎo", "всем привет"], ["！"]], "Всем привет!"], [[["父母", "fùmǔ", "родители"], ["，"], ["子女", "zǐnǚ", "дети"], ["，"], ["一家人", "yì jiā rén", "одна семья"], ["。"]], "Родители и дети — одна семья."], [[["家人", "jiārén", "родные"], ["安好", "ānhǎo", "в порядке"], ["。"]], "Дома всё спокойно."]]},
+            {"id": "look", "title": "Смотри!", "lines": [[[["看", "kàn", "смотри"], ["，"], ["大", "dà", "большой"], ["山", "shān", "гора"], ["！"]], "Смотри, большая гора!"], [[["山上", "shānshàng", "на горе"], ["下雨", "xiàyǔ", "идёт дождь"], ["。"]], "На горе идёт дождь."], [[["小心", "xiǎoxīn", "осторожно"], ["！"]], "Осторожно!"]]},
             {"id": "miss", "title": "Скучаю", "lines": [[[["想", "xiǎng", "скучать"], ["家", "jiā", "дом"], ["。"]], "Скучаю по дому."], [[["想", "xiǎng", "скучать"], ["父母", "fùmǔ", "родители"], ["。"]], "Скучаю по родителям."], [[["明天", "míngtiān", "завтра"], ["见", "jiàn", "видеться"], ["！"]], "До завтра!"]]},
-            {"id": "farm", "title": "Под горой", "lines": [[[["山下", "shānxià", "под"], ["горой"], ["，"], ["一家人", "yì jiā rén", "одна"], ["семья"], ["。"]], "Под горой живёт семья."], [[["父", "fù", "отец"], ["去", "qù", "идти"], ["田", "tián", "поле"], ["，"], ["母", "mǔ", "мать"], ["去", "qù", "идти"], ["林", "lín", "лес"], ["。"]], "Отец идёт в поле, мать — в лес."], [[["子女", "zǐnǚ", "дети"], ["出门", "chūmén", "выйти"], ["из"], ["дома"], ["看", "kàn", "смотреть"], ["牛", "niú", "корова"], ["羊", "yáng", "овца"], ["。"]], "Дети выходят посмотреть на коров и овец."]]},
+            {"id": "farm", "title": "Под горой", "lines": [[[["山下", "shānxià", "под горой"], ["，"], ["一家人", "yì jiā rén", "одна семья"], ["。"]], "Под горой живёт семья."], [[["父", "fù", "отец"], ["去", "qù", "идти"], ["田", "tián", "поле"], ["，"], ["母", "mǔ", "мать"], ["去", "qù", "идти"], ["林", "lín", "лес"], ["。"]], "Отец идёт в поле, мать — в лес."], [[["子女", "zǐnǚ", "дети"], ["出门", "chūmén", "выйти из дома"], ["看", "kàn", "смотреть"], ["牛", "niú", "корова"], ["羊", "yáng", "овца"], ["。"]], "Дети выходят посмотреть на коров и овец."]]},
             {"id": "fishy", "title": "Рыбка", "lines": [[[["水", "shuǐ", "вода"], ["中", "zhōng", "в"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["。"]], "В воде — рыбка."], [[["小鱼", "xiǎoyú", "рыбка"], ["来", "lái", "приходить"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["去", "qù", "уходить"], ["。"]], "Рыбка туда, рыбка сюда."], [[["鸟", "niǎo", "птица"], ["看", "kàn", "смотреть"], ["鱼", "yú", "рыба"], ["。"]], "Птица смотрит на рыбу."], [[["小鱼", "xiǎoyú", "рыбка"], ["，"], ["小心", "xiǎoxīn", "осторожно"], ["！"]], "Рыбка, осторожно!"]]},
-            {"id": "breakfast", "title": "Завтрак", "lines": [[[["妈妈", "māma", "мама"], ["，"], ["早上好", "zǎoshang hǎo", "доброе"], ["утро"], ["！"]], "Мама, доброе утро!"], [[["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["吃", "chī", "есть"], ["鱼", "yú", "рыба"], ["吗", "ma", "вопрос"], ["«ли»"], ["？"]], "Хочешь рыбы?"], [[["不", "bù", "нет"], ["，"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["喝", "hē", "пить"], ["水", "shuǐ", "вода"], ["。"]], "Нет, я хочу пить."]]},
-            {"id": "family", "title": "Моя семья", "lines": [[[["我", "wǒ", "я"], ["家", "jiā", "семья"], ["有", "yǒu", "иметь"], ["三", "sān", "три"], ["口", "kǒu", "(счёт"], ["членов"], ["семьи)"], ["人", "rén", "человек"], ["。"]], "В моей семье три человека."], [[["我", "wǒ", "я"], ["爱", "ài", "любить"], ["我的", "wǒ de", "мой"], ["家", "jiā", "семья"], ["。"]], "Я люблю свою семью."], [[["我的", "wǒ de", "мой"], ["家", "jiā", "дом"], ["很", "hěn", "очень"], ["好", "hǎo", "хорошо"], ["。"]], "У меня хорошая семья."]]},
+            {"id": "breakfast", "title": "Завтрак", "lines": [[[["妈妈", "māma", "мама"], ["，"], ["早上好", "zǎoshang hǎo", "доброе утро"], ["！"]], "Мама, доброе утро!"], [[["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["吃", "chī", "есть"], ["鱼", "yú", "рыба"], ["吗", "ma", "вопрос «ли»"], ["？"]], "Хочешь рыбы?"], [[["不", "bù", "нет"], ["，"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["喝", "hē", "пить"], ["水", "shuǐ", "вода"], ["。"]], "Нет, я хочу пить."]]},
+            {"id": "family", "title": "Моя семья", "lines": [[[["我", "wǒ", "я"], ["家", "jiā", "семья"], ["有", "yǒu", "иметь"], ["三", "sān", "три"], ["口", "kǒu", "(счёт членов семьи)"], ["人", "rén", "человек"], ["。"]], "В моей семье три человека."], [[["我", "wǒ", "я"], ["爱", "ài", "любить"], ["我的", "wǒ de", "мой"], ["家", "jiā", "семья"], ["。"]], "Я люблю свою семью."], [[["我的", "wǒ de", "мой"], ["家", "jiā", "дом"], ["很", "hěn", "очень"], ["好", "hǎo", "хорошо"], ["。"]], "У меня хорошая семья."]]},
             {"id": "volcano", "title": "Вулкан", "lines": [[[["你", "nǐ", "ты"], ["看", "kàn", "смотри"], ["，"], ["火山", "huǒshān", "вулкан"], ["！"]], "Смотри, вулкан!"], [[["火山", "huǒshān", "вулкан"], ["很", "hěn", "очень"], ["大", "dà", "большой"], ["。"]], "Вулкан очень большой."], [[["人们", "rénmen", "люди"], ["不", "bù", "не"], ["去", "qù", "ходить"], ["火山口", "huǒshānkǒu", "кратер"], ["。"]], "Люди не ходят к кратеру."]]}
           ];
           /* Seals for the daily chest: a bonus character with a true short note. [char, pinyin, meaning, note] */
@@ -842,6 +849,223 @@ jobs:
             ['梦', 'mèng', 'сон, мечта', 'Сверху 林 — лес, ты его знаешь, снизу 夕 — вечер.'],
             ['茶', 'chá', 'чай', 'Сверху 艹 — трава, внизу похоже на 人 и 木: человек и дерево.']
           ];
+
+          /* English version. Language is chosen in the menu (S.opts.lang) and applied at start: content is swapped here, UI text in app.js (tr / L10). */
+          const LANG = (() => { try { const s = JSON.parse(localStorage.getItem('hanzi7.v1')); return s && s.opts && s.opts.lang === 'en' ? 'en' : 'ru'; } catch (e) { return 'ru'; } })();
+          const EN_DAYS = [
+            ['Nature', 'Characters began as pictures. Today: the 12 oldest pictures.'],
+            ['Numbers and size', 'Sticks, arrows and a person with arms spread wide.'],
+            ['Constructor', 'Put pictures together and get new words.'],
+            ['Family and home', 'A woman, a child, a roof — and words grow out of them.'],
+            ['Body', 'Eye, ear, hand — and what they do together.'],
+            ['Animals and motion', 'Horse, fish, bird — and how we walk.'],
+            ['First phrases', 'Words that already make phrases.']
+          ];
+          const EN_ITEMS = {
+            '人': ['person', 'A person walking: two legs apart.'],
+            '口': ['mouth', 'An open mouth became a little square.'],
+            '日': ['sun, day', 'The sun with a dot in the middle. A circle is hard to paint with a brush, so it became a square.'],
+            '月': ['moon, month', 'A crescent standing upright, two little clouds inside.'],
+            '山': ['mountain', 'Three peaks, the middle one is the highest.'],
+            '水': ['water', 'A stream in the middle and splashes on both sides.'],
+            '火': ['fire', 'A campfire: flames and two sparks.'],
+            '木': ['tree', 'A trunk, branches to the sides and roots below.'],
+            '土': ['earth', 'A sprout above the ground: a short line over a long one.'],
+            '田': ['field', 'A field divided by paths into four beds.'],
+            '雨': ['rain', 'The sky like a roof on top, drops falling below.'],
+            '石': ['stone', 'A square stone lying under a cliff.'],
+            '一': ['one', 'One stick.'],
+            '二': ['two', 'Two sticks, the lower one is longer.'],
+            '三': ['three', 'Three sticks.'],
+            '十': ['ten', 'Two palms crossed — all ten fingers.'],
+            '大': ['big', 'A person spreads their arms: "this big!"'],
+            '小': ['small', 'Three crumbs — something tiny.'],
+            '中': ['middle', 'An arrow hit the exact centre of the target. 中国 — the Middle Kingdom, China.'],
+            '上': ['up, above', 'Something rises above the ground line.'],
+            '下': ['down, below', 'Something sinks below the line.'],
+            '天': ['sky, day', 'Above a big person 大 — the line of the sky.'],
+            '太': ['too (much)', 'Big 大 plus one more dot — that is too much.'],
+            '少': ['few, little', 'A piece cut off from small 小 — very little.'],
+            '林': ['woods', 'Two trees — already a little wood.'],
+            '森': ['forest', 'Three trees — a thick forest.'],
+            '明': ['bright', 'Sun and moon together — bright. 明天 — tomorrow.'],
+            '休': ['rest', 'A person leaning on a tree — resting.'],
+            '炎': ['heat', 'Fire on fire — scorching.'],
+            '从': ['follow', 'One person walks behind another.'],
+            '众': ['crowd', 'Three people — already a crowd.'],
+            '品': ['goods, taste', 'Many mouths tasting the goods.'],
+            '早': ['early, morning', 'The sun rose above a blade of grass — morning.'],
+            '旦': ['dawn', 'The sun above the horizon line.'],
+            '晶': ['sparkle', 'Three suns — everything sparkles.'],
+            '困': ['stuck, sleepy', 'A tree locked in a box — it is stuck.'],
+            '本': ['root, origin', 'A line marks the root of the tree. 日本 — "origin of the sun", Japan.'],
+            '体': ['body', 'The base 本 of a person 人 — the body.'],
+            '女': ['woman', 'A woman kneeling with crossed arms.'],
+            '子': ['child', 'A swaddled baby with little arms spread.'],
+            '好': ['good', 'A mother with a child — that is good. 你好 — hello.'],
+            '母': ['mother', 'A woman with two dots — a mother feeding her baby.'],
+            '父': ['father', 'Two crossed sticks — a father holding a tool.'],
+            '力': ['strength', 'A tense arm with a muscle.'],
+            '男': ['man', 'Strength 力 in the field 田 — a man.'],
+            '门': ['door', 'The two leaves of a door.'],
+            '宀': ['roof (part)', 'The roof of a house. Not a word on its own, but it lives in many characters.'],
+            '安': ['peace, calm', 'A woman under a roof — the home is calm.'],
+            '字': ['character, letter', 'A child under a roof learning characters.'],
+            '家': ['home, family', 'A pig 豕 lives under the roof — the home is prosperous.'],
+            '们': ['plural marker', 'People at the door — there are many of them. 我们 — we.'],
+            '目': ['eye', 'An eye turned upright.'],
+            '耳': ['ear', 'An ear with its curls.'],
+            '手': ['hand', 'A palm with fingers.'],
+            '足': ['foot, leg', 'A knee-square on top, a foot below.'],
+            '心': ['heart', 'A heart with drops around it.'],
+            '自': ['self', 'A nose. Saying "me myself", Chinese people point at their nose.'],
+            '牙': ['tooth', 'A fang with its root.'],
+            '看': ['look, watch', 'A hand shading the eye — looking far away.'],
+            '相': ['mutual', 'I look at the tree, and it looks at me.'],
+            '想': ['think, want', 'Looking 相 with the heart 心 — thinking.'],
+            '闻': ['smell, hear', 'An ear at the door — eavesdropping.'],
+            '见': ['see', 'An eye on little legs: it walks and sees. 再见 — goodbye.'],
+            '马': ['horse', 'A horse with a mane running on hooked legs.'],
+            '鱼': ['fish', 'Head, scaly body and tail.'],
+            '鸟': ['bird', 'A bird with a beak, a wing and a foot.'],
+            '牛': ['cow', 'A cow\'s head with horns.'],
+            '羊': ['sheep', 'A ram\'s head with curled horns.'],
+            '虫': ['insect', 'A bug with a head and legs.'],
+            '鲜': ['fresh', 'Fish and lamb — fresh food.'],
+            '走': ['walk', 'A person taking a big step: the foot is at the bottom.'],
+            '来': ['come', 'An ear of wheat — a gift that came from the sky.'],
+            '去': ['go, leave', 'A person on the earth 土 leaving a cave.'],
+            '出': ['go out', 'A sprout comes out of a hole, and again.'],
+            '入': ['enter', 'An arrow-roof: going inside. 入口 — entrance.'],
+            '我': ['I, me', 'A hand 手 holding a spear 戈 — "I defend myself".'],
+            '你': ['you', 'A person 人 next to you.'],
+            '他': ['he', 'A person 人 and "also" 也 — he.'],
+            '她': ['she', 'A woman 女 and "also" 也 — she.'],
+            '是': ['to be', 'Under the sun 日 — the right path. It is true.'],
+            '不': ['not, no', 'A bird flew into the sky and did not come back.'],
+            '有': ['have', 'A hand holding a piece of meat 月 — I have it.'],
+            '很': ['very', 'A step 彳 and a stubborn look 艮 — very insistent.'],
+            '爱': ['love', 'A hand on top, a roof, and a friend 友 below — love protects a friend.'],
+            '吃': ['eat', 'A mouth 口 asking for food.'],
+            '喝': ['drink', 'A mouth 口 and the sound "he".'],
+            '妈': ['mom', 'A woman 女 + the sound "ma" from horse 马.'],
+            '吗': ['question particle', 'Mouth 口 + "ma" 马: put it at the end of a question.'],
+            '的': ['of (particle)', 'White 白 and a spoon 勺. 我的 — my.']
+          };
+          const EN_REAL = {
+            '土': 'in ancient times — a lump of earth on its surface.',
+            '十': 'in ancient times just a vertical line, later with a dot in the middle.',
+            '中': 'by a common theory — a pole with flags in the middle of a camp.',
+            '天': 'a person with a big highlighted head; later the head became a line.',
+            '早': 'the exact origin is disputed; "sun above grass" is a memory aid.',
+            '体': 'a simplified form. The full form 體 has "bone" 骨 and a sound part.',
+            '力': 'probably an ancient plough, not an arm.',
+            '们': 'person 亻 + the sound of 门 mén. Doors have nothing to do with it.',
+            '来': 'a picture of an ear of wheat. The meaning "come" was borrowed by sound.',
+            '去': 'the origin is disputed; the cave story is a memory aid.',
+            '出': 'a foot leaving a pit-dwelling.',
+            '入': 'the origin is disputed: an arrowhead or an entrance.',
+            '我': 'a picture of an ancient toothed weapon. The meaning "I" was borrowed by sound.',
+            '她': 'invented in the 1920s to tell "she" from "he" in writing.',
+            '是': 'what the top part showed is not known for sure.',
+            '不': 'by one theory, a flower\'s calyx. The meaning "not" was borrowed by sound.',
+            '爱': 'the full form 愛 had a heart 心 in the middle; simplification removed it.',
+            '很': 'step 彳 + the sound part 艮.',
+            '你': 'person 亻 + the sound part 尔.',
+            '的': 'white 白 + the sound part 勺.',
+            '吃': 'mouth 口 + the sound part 乞 qǐ.',
+            '喝': 'mouth 口 + the sound part 曷 hé.',
+            '妈': 'woman 女 + the sound of 马 mǎ.',
+            '吗': 'mouth 口 + the sound of 马 mǎ.',
+            '闻': 'ear 耳 + the sound of 门 mén.',
+            '想': 'heart 心 + the sound of 相 xiāng.',
+            '字': 'roof 宀 + child 子, which also hints at the sound zǐ.'
+          };
+          const EN_WORDS = {
+            '人口': 'population', '火山': 'volcano', '山水': 'landscape', '木马': 'wooden horse', '大人': 'adult', '大山': 'big mountain',
+            '上山': 'go up the mountain', '下雨': 'it is raining', '天天': 'every day', '明天': 'tomorrow', '日本': 'Japan', '森林': 'forest',
+            '好人': 'good person', '女人': 'woman', '男人': 'man', '父母': 'parents', '大家': 'everybody', '女子': 'girl', '人们': 'people',
+            '出口': 'exit', '入口': 'entrance', '出来': 'come out', '小心': 'careful!', '小鸟': 'little bird', '手心': 'palm',
+            '你好': 'hello', '我们': 'we', '你们': 'you (plural)', '他们': 'they', '妈妈': 'mom', '我爱你': 'I love you',
+            '你好吗': 'how are you?', '我很好': 'I am fine', '我是人': 'I am a person', '我爱妈妈': 'I love mom', '我的家': 'my home',
+            '她是我妈妈': 'she is my mom', '他不吃鱼': 'he does not eat fish', '你有马吗': 'do you have a horse?',
+            '我想喝水': 'I want to drink water', '明天见': 'see you tomorrow', '大家好': 'hello everyone'
+          };
+          const EN_SEALS = {
+            '福': ['luck', 'At New Year 福 is hung upside down: "upside down" (倒 dào) sounds like "arrived" (到 dào) — luck has arrived.'],
+            '春': ['spring', 'Chinese New Year is called 春节 — "the Spring Festival".'],
+            '龙': ['dragon', 'In China the dragon is kind: it brings rain to the fields.'],
+            '喜': ['joy', 'At weddings people hang the double sign 囍 — "double happiness".'],
+            '和': ['peace, and', 'On the right is 口 "mouth", which you know. 和平 — "peace".'],
+            '光': ['light', 'Looks like fire above a person: light from a campfire.'],
+            '风': ['wind', '风水 — feng shui, literally "wind and water". You already know 水.'],
+            '花': ['flower', 'On top is 艹 — grass. The lower part 化 (huà) hints at the sound.'],
+            '雪': ['snow', 'On top is 雨 — rain, which you know: snow also falls from the sky.'],
+            '星': ['star', 'On top is 日 — the sun you know. The lower part 生 (shēng) hints at the sound.'],
+            '梦': ['dream', 'On top is 林 — woods, which you know; below is 夕 — evening.'],
+            '茶': ['tea', 'On top is 艹 — grass; below looks like 人 and 木: a person and a tree.']
+          };
+          /* story token meanings: by word, with per-story overrides "storyId:word" */
+          const EN_TOK = {
+            '大': 'big', '山': 'mountain', '小': 'small', '山上': 'on the mountain', '下雨': 'it rains', '雨水': 'rainwater', '下': 'go down',
+            '马': 'horse', '上': 'go up', '小鸟': 'little bird', '出来': 'come out', '我': 'I', '是': 'to be', '人': 'person', '有': 'have',
+            '很': 'very', '爱': 'love', '我的': 'my', '她': 'she', '妈妈': 'mom', '你好': 'hello', '你': 'you', '好': 'good', '吗': 'question particle',
+            '吃': 'eat', '鱼': 'fish', '不': 'not', '想': 'want', '喝': 'drink', '水': 'water', '明天见': 'see you tomorrow', '日': 'sun', '月': 'moon',
+            '火': 'fire', '木': 'tree', '土': 'earth', '石': 'stone', '天上': 'in the sky', '日月': 'sun and moon', '天下': 'under heaven',
+            '山水': 'mountains and rivers', '山中': 'in the mountains', '少': 'few', '早上': 'morning', '天': 'sky', '明': 'bright', '森林': 'forest',
+            '中': 'in', '大家好': 'hello everyone', '父母': 'parents', '子女': 'children', '一家人': 'one family', '家人': 'family members',
+            '安好': 'safe and well', '看': 'look', '小心': 'careful', '家': 'home', '明天': 'tomorrow', '见': 'see', '山下': 'below the mountain',
+            '父': 'father', '去': 'go', '田': 'field', '母': 'mother', '林': 'woods', '出门': 'go out', '牛': 'cow', '羊': 'sheep', '小鱼': 'little fish',
+            '来': 'come', '鸟': 'bird', '早上好': 'good morning', '三': 'three', '口': '(measure word for family members)', '火山': 'volcano',
+            '人们': 'people', '火山口': 'crater',
+            'miss:想': 'miss', 'family:家': 'family', 'fishy:中': 'in', 'fishy:来': 'come', 'fishy:去': 'go', 'volcano:去': 'go to'
+          };
+          const EN_STORIES = {
+            rain: ['Rain in the mountains', ['A big mountain, a small mountain.', 'It is raining on the mountain.', 'Rainwater runs down the mountain.']],
+            horse: ['Little horse', ['A big horse, a small horse.', 'The little horse climbs the mountain.', 'A little bird flies out!']],
+            myhorse: ['My horse', ['I am a person.', 'I have a horse.', 'The horse is very big.', 'I love my horse.']],
+            mama: ['Mom', ['She is my mom.', 'Mom, hello!', 'How are you?', 'I am fine. I love you!']],
+            fish: ['Fish', ['Do you eat fish?', 'I do not eat fish.', 'I want to drink water.', 'See you tomorrow!']],
+            world: ['Picture of the world', ['Mountains and water.', 'Sun and moon.', 'Fire, tree, earth, stone.']],
+            sky: ['Under the sky', ['In the sky — the sun and the moon.', 'Under the sky — mountains and rivers.', 'There are few people in the mountains.', 'The mountain is big, the person is small.']],
+            forest: ['Morning in the woods', ['Morning, it is getting light.', 'There are few people in the forest.', 'The trees are big, the person is small.']],
+            home: ['One family', ['Hello everyone!', 'Parents and children — one family.', 'All is calm at home.']],
+            look: ['Look!', ['Look, a big mountain!', 'It is raining on the mountain.', 'Careful!']],
+            miss: ['Missing home', ['I miss home.', 'I miss my parents.', 'See you tomorrow!']],
+            farm: ['Below the mountain', ['A family lives below the mountain.', 'Father goes to the field, mother goes to the woods.', 'The children go out to look at the cows and sheep.']],
+            fishy: ['Little fish', ['In the water — a little fish.', 'The little fish swims here and there.', 'A bird watches the fish.', 'Little fish, careful!']],
+            breakfast: ['Breakfast', ['Mom, good morning!', 'Do you want some fish?', 'No, I want to drink water.']],
+            family: ['My family', ['There are three people in my family.', 'I love my family.', 'My family is very good.']],
+            volcano: ['Volcano', ['Look, a volcano!', 'The volcano is very big.', 'People do not go to the crater.']]
+          };
+          if (LANG === 'en') {
+            DAYS.forEach((d, i) => { if (EN_DAYS[i]) { d.title = EN_DAYS[i][0]; d.intro = EN_DAYS[i][1]; } d.items.forEach(a => { const e = EN_ITEMS[a[0]]; if (e) { a[2] = e[0]; a[3] = e[1]; } }); });
+            Object.keys(REAL).forEach(k => { if (EN_REAL[k]) REAL[k] = EN_REAL[k]; });
+            WORDS.forEach(w => { if (EN_WORDS[w[0]]) w[2] = EN_WORDS[w[0]]; });
+            if (typeof SEALS !== 'undefined') SEALS.forEach(s => { const e = EN_SEALS[s[0]]; if (e) { s[2] = e[0]; s[3] = e[1]; } });
+            STORIES.forEach(st => {
+              const e = EN_STORIES[st.id]; if (e) st.title = e[0];
+              st.lines.forEach((l, i) => { if (e && e[1][i]) l[1] = e[1][i]; l[0].forEach(t => { if (t.length > 2) { const m = EN_TOK[st.id + ':' + t[0]] || EN_TOK[t[0]]; if (m) t[2] = m; } }); });
+            });
+          }
+
+          /* «Угадай по детали»: new characters whose meaning part (key) the learner can already read. [char, pinyin, ru, en, key] */
+          const KEYPARTS = {
+            '氵': ['вода', 'water', '水'], '扌': ['рука', 'hand', '手'], '忄': ['сердце, чувства', 'heart, feelings', '心'], '亻': ['человек', 'person', '人'],
+            '口': ['рот, речь', 'mouth, speech', '口'], '木': ['дерево', 'tree, wood', '木'], '女': ['женщина', 'woman', '女'], '火': ['огонь', 'fire', '火'],
+            '日': ['солнце, время', 'sun, time', '日'], '目': ['глаз', 'eye', '目'], '土': ['земля', 'earth', '土'], '鸟': ['птица', 'bird', '鸟']
+          };
+          const GUESS = [
+            ['河', 'hé', 'река', 'river', '氵'], ['海', 'hǎi', 'море', 'sea', '氵'], ['洗', 'xǐ', 'мыть', 'wash', '氵'], ['汤', 'tāng', 'суп', 'soup', '氵'],
+            ['打', 'dǎ', 'бить', 'hit', '扌'], ['找', 'zhǎo', 'искать', 'look for', '扌'], ['拍', 'pāi', 'хлопать', 'clap', '扌'],
+            ['快', 'kuài', 'радостный, быстрый', 'happy, fast', '忄'], ['忙', 'máng', 'занятой', 'busy', '忄'], ['情', 'qíng', 'чувство', 'feeling', '忄'],
+            ['住', 'zhù', 'жить', 'live', '亻'], ['信', 'xìn', 'письмо, верить', 'letter, trust', '亻'], ['叫', 'jiào', 'звать', 'call', '口'], ['吹', 'chuī', 'дуть', 'blow', '口'],
+            ['树', 'shù', 'дерево', 'tree', '木'], ['村', 'cūn', 'деревня', 'village', '木'], ['妹', 'mèi', 'младшая сестра', 'younger sister', '女'], ['姐', 'jiě', 'старшая сестра', 'elder sister', '女'],
+            ['灯', 'dēng', 'лампа', 'lamp', '火'], ['烧', 'shāo', 'жечь', 'burn', '火'], ['时', 'shí', 'время', 'time', '日'], ['晚', 'wǎn', 'вечер', 'evening', '日'],
+            ['眼', 'yǎn', 'глаз', 'eye', '目'], ['睡', 'shuì', 'спать', 'sleep', '目'], ['地', 'dì', 'земля', 'ground', '土'], ['场', 'chǎng', 'площадь', 'square, field', '土'], ['鸡', 'jī', 'курица', 'chicken', '鸟']
+          ];
+          /* «Найди отличие»: groups of look-alike course characters */
+          const LOOKALIKE = [['人', '入'], ['日', '目', '田'], ['大', '太', '天'], ['木', '本', '林'], ['口', '日'], ['土', '上'], ['子', '字'], ['小', '少'], ['自', '目'], ['牛', '手'], ['鸟', '马']];
           </script>
           <script>
           /* Full text of the ARPHIC PUBLIC LICENSE (stroke data), shown in Menu → Лицензии. */
@@ -963,8 +1187,9 @@ jobs:
           }
           function partsHtml(x, withResult) {
             if (!x.parts) return '';
-            const p = x.parts.map(c => `<div class="part">${hz(c)}</div>`).join('<div class="op">+</div>');
-            return `<div class="parts">${p}${withResult ? `<div class="op">=</div><div class="part res">${withResult === true ? hz(x.ch) : withResult}</div>` : ''}</div>`;
+            const snd = SOUND[x.ch] && SOUND[x.ch][0];
+            const p = x.parts.map(c => `<button class="part ${c === snd ? 'psnd' : 'pmean'}" data-a="part" data-v="${c}|${x.ch}" aria-label="${c === snd ? 'часть со звуком' : 'часть со смыслом'}">${hz(c)}</button>`).join('<div class="op">+</div>');
+            return `<div class="parts">${p}${withResult ? `<div class="op">=</div><div class="part res">${withResult === true ? hz(x.ch) : withResult}</div>` : ''}</div><div class="small mut">красный — смысл, синий — звук. Нажми на часть.</div>`;
           }
           function partsNames(x) {
             return x.parts.map(c => BY[c] ? `${c} ${BY[c].ru.split(',')[0]}` : c).join(' + ');
@@ -972,14 +1197,86 @@ jobs:
           function seenIn(ch) { return ALL.filter(y => y.parts && y.parts.indexOf(ch) >= 0).slice(0, 4); }
           function wordsWith(ch) { return WORDS.filter(w => w[0].indexOf(ch) >= 0); }
           function wordOpen(w) { return Array.from(w[0]).every(c => isLearned(c)); }
-          function toast(t) { if (window.Engine) Engine.toast(t); }
+          function toast(t) { if (window.Engine) Engine.toast(L10(t)); }
+          /* ---------- English: phrases, then patterns with numbers, then single words (only when LANG === 'en') ---------- */
+          const EN_UI = [
+           ['Сегодня', 'Today'], ['Меню', 'Menu'], ['Закрыть', 'Close'], ['Назад', 'Back'], ['На главную', 'Home'], ['Дальше', 'Next'], ['Готово', 'Done'], ['Отмена', 'Cancel'], ['Понятно', 'Got it'],
+           ['Цель дня выполнена! Серия продолжается', 'Daily goal reached! Your streak continues'], ['Цель дня выполнена ✓', 'Daily goal reached ✓'], ['Цель дня', 'Daily goal'],
+           ['Один короткий урок — и день засчитан', 'One short lesson and the day counts'], ['Все 7 дней пройдены!', 'All 7 days completed!'],
+           ['Играй в «Пары», «Блиц» и читай истории — так знаки останутся в памяти.', 'Play Pairs and Blitz and read stories — that keeps the characters in memory.'],
+           ['знаки, которые пора освежить · +5 очков', 'characters due for review · +5 points'], ['Повторить', 'Review'],
+           ['найди знак и смысл · 1 мин', 'match characters and meanings · 1 min'], ['откроется после 5 знаков', 'opens after 5 characters'], ['сколько успеешь?', 'how many can you get?'],
+           ['Блиц 60 с', 'Blitz 60 s'], ['Пары', 'Pairs'], ['рекорд', 'record'], ['Ты открыл все истории!', 'You have opened all the stories!'],
+           ['прочитана сегодня ✓ · завтра будет другая', 'read today ✓ · a new one tomorrow'], ['прочитай без перевода · +3 очка', 'read it without translation · +3 points'], ['прочитай · +5 очков', 'read it · +5 points'],
+           ['История дня', 'Story of the day'], ['Новая история!', 'New story!'], ['Ты уже читаешь', 'You can already read'], ['Все уроки по дням', 'All lessons by day'], ['Дней подряд', 'Days in a row'],
+           ['Задания дня', 'Daily quests'], ['новые каждый день', 'new every day'], ['Открыть сундук!', 'Open the chest!'], ['Сундук дня', 'Daily chest'], ['Мои печати', 'My seals'],
+           ['Пройди урок', 'Complete a lesson'], ['Повтори знаки', 'Review characters'], ['Сыграй в «Пары»', 'Play Pairs'], ['Блиц: набери 15 очков', 'Blitz: score 15 points'], ['Прочитай историю дня', 'Read the story of the day'],
+           ['Серия: 5 верных подряд', 'Streak: 5 correct in a row'], ['Выполни цель дня', 'Reach the daily goal'], ['Все задания дня выполнены — открой сундук!', 'All daily quests done — open the chest!'], ['Задание', 'Quest'],
+           ['Все печати собраны!', 'All seals collected!'], ['Печатей пока нет', 'No seals yet'], ['Сундук дал очки.', 'The chest gave you points.'], ['Выполни 3 задания дня — откроешь сундук с печатью.', 'Complete 3 daily quests to open a chest with a seal.'],
+           ['Новая печать · +15 очков', 'New seal · +15 points'], ['Печати из сундука', 'Seals from the chest'], ['Коллекция печатей', 'Seal collection'], ['Каждый день — 3 задания. Все выполнены — сундук с новой печатью.', 'Every day — 3 quests. Complete them all for a chest with a new seal.'],
+           ['Забрать', 'Collect'], ['Печати', 'Seals'], ['Все уроки', 'All lessons'], ['Пока нечего повторять', 'Nothing to review yet'], ['Тренировка', 'Practice'], ['Повторение', 'Review'],
+           ['новых знака · 3 минуты', 'new characters · 3 minutes'], ['Рисунок', 'Picture'], ['Медленно', 'Slowly'], ['Подсказка звука', 'Sound hint'],
+           ['Часть иероглифа подсказывает чтение — так устроено большинство иероглифов.', 'Part of the character hints at its reading — most characters work this way.'],
+           ['это настоящий древний рисунок.', 'this is a real ancient picture.'], ['На самом деле', 'Actually'], ['Ещё раз', 'Again'], ['Запомнил', 'Got it'], ['К списку', 'To the list'],
+           ['Превратить в иероглиф', 'Turn into a character'], ['Запоминалка', 'Memory aid'], ['Подсказка', 'Hint'], ['Встретишь в', 'You will see it in'], ['Нарисовать', 'Draw'],
+           ['Какой иероглиф значит', 'Which character means'], ['Собери смысл', 'Put the meaning together'], ['Что значит этот иероглиф?', 'What does this character mean?'], ['Верно!', 'Correct!'], ['Почти.', 'Almost.'],
+           ['Урок готов!', 'Lesson done!'], ['новых знаков', 'new characters'], ['ошибок', 'mistakes'], ['Новые слова, которые ты можешь прочитать:', 'New words you can read:'],
+           ['прочитай её прямо сейчас', 'read it right now'], ['Следующий урок · 3 мин', 'Next lesson · 3 min'], ['Тренировка готова', 'Practice done'], ['Повторение готово', 'Review done'],
+           ['вопросов', 'questions'], ['Знаки с ошибками вернутся завтра.', 'Characters you missed will come back tomorrow.'], ['Слова и фразы', 'Words and phrases'],
+           ['Слова открываются, когда выучены все их иероглифы.', 'Words open when you have learned all their characters.'], ['Открыто', 'Open:'], ['Пройди первый день — и появятся первые слова.', 'Finish the first day to unlock the first words.'],
+           ['ждут впереди', 'are waiting ahead'], ['Ещё', 'More:'], ['выучено', 'learned'], ['Повторить тему', 'Review topic'], ['Все иероглифы и темы', 'All characters and topics'], ['Все иероглифы', 'All characters'],
+           ['Зелёная рамка — выучено. Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.', 'Green frame — learned. Tap a character to open its card, or "Review topic" to practise without changing your review schedule.'],
+           ['Карточка', 'Card'], ['+5 очков за историю', '+5 points for the story'], ['+3 очка за историю дня', '+3 points for the story of the day'], ['Нужно хотя бы 5 выученных знаков', 'You need at least 5 learned characters'],
+           ['Нажми иероглиф, потом его значение.', 'Tap a character, then its meaning.'], ['Все пары за', 'All pairs in'], ['Новый рекорд!', 'New record!'], ['Время вышло', 'Time is up'], ['Правильно', 'Correct'], ['Счёт', 'Score'],
+           ['Серия ×3!', 'Streak ×3!'], ['Серия ×2!', 'Streak ×2!'], ['серия', 'streak'], ['Все знаки ты уже знаешь', 'You already know every character'], ['Нажми на слово — увидишь чтение и перевод', 'Tap a word to see its reading and translation'],
+           ['Сначала прочитай сам, потом проверь перевод.', 'Read it yourself first, then check the translation.'], ['Скрыть перевод', 'Hide translation'], ['Перевод', 'Translation'], ['Прочитал', 'I read it'],
+           ['прочитано ✓', 'read ✓'], ['новая', 'new'], ['Истории', 'Stories'], ['Каждая история — только из выученных знаков. Учишь новые — открываются новые истории.', 'Every story uses only characters you know. Learn new ones to open new stories.'],
+           ['Пиньинь (чтение латиницей)', 'Pinyin (reading in Latin letters)'], ['показывать', 'shown'], ['скрыт', 'hidden'], ['Звук и голос', 'Sound and voice'], ['Сохранить копию прогресса', 'Save a progress backup'],
+           ['Загрузить копию', 'Load a backup'], ['Начать заново', 'Start over'], ['О приложении', 'About'], ['Лицензии', 'Licenses'], ['Язык: Русский', 'Language: English'],
+           ['ещё впереди', 'is still ahead'], ['Лучше идти по порядку: каждый день опирается на предыдущий. Открыть всё равно?', 'It is better to go in order: each day builds on the previous one. Open anyway?'], ['Вернуться', 'Go back'], ['Открыть', 'Open'],
+           ['Начать заново?', 'Start over?'], ['Весь прогресс сотрётся. Сначала можно сохранить копию.', 'All progress will be erased. You can save a backup first.'], ['Стереть прогресс', 'Erase progress'], ['Прогресс сброшен', 'Progress reset'],
+           ['Рисунки и тексты — собственные. Порядок черт: данные Make Me a Hanzi (Shaunak Kishore) и hanzi-writer-data (David Chanin), получены из шрифтов Arphic Technology и распространяются по лицензии ARPHIC PUBLIC LICENSE:', 'Pictures and texts are our own. Stroke order: Make Me a Hanzi (Shaunak Kishore) and hanzi-writer-data (David Chanin), derived from Arphic Technology fonts and distributed under the ARPHIC PUBLIC LICENSE:'],
+           ['Нарисуй', 'Draw'], ['начни у цифры, веди по стрелке', 'start at the number, follow the arrow'], ['Обведи серый иероглиф', 'Trace the grey character'], ['Стереть', 'Erase'], ['Толщина кисти', 'Brush thickness'],
+           ['Тонкая', 'Thin'], ['Средняя', 'Medium'], ['Толстая', 'Thick'], ['Поле для рисования', 'Drawing area'], ['Хорошо! Можно дорисовать или нажать «Дальше»', 'Good! Keep drawing or tap "Next"'], ['Отлично! Иероглиф нарисован ✓', 'Great! Character drawn ✓'],
+           ['Не та черта. Нужна черта', 'Wrong stroke. You need stroke'], ['от цифры по стрелке', 'from the number along the arrow'], ['Другое направление: начни у цифры', 'Other direction: start at the number'], ['Черта', 'Stroke'],
+           ['Звук появится после обновления', 'Sound will come with the next update'], ['На телефоне нет синтеза речи', 'This phone has no text-to-speech'], ['Этот браузер не умеет читать вслух', 'This browser cannot read aloud'], ['Нужен китайский голос', 'A Chinese voice is needed'],
+           ['Приложение читает вслух голосом телефона. Китайский голос нужно один раз скачать: Настройки → Синтез речи (Text-to-speech) → Google → Установить голосовые данные → Китайский (Мандарин). Это бесплатно.', 'The app reads aloud with the phone\'s voice. Download a Chinese voice once: Settings → Text-to-speech → Google → Install voice data → Chinese (Mandarin). It is free.'],
+           ['Китайский голос нужно один раз скачать: на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → Китайский (Китай материковый). Это бесплатно.', 'Download a Chinese voice once: on iPhone — Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland). It is free.'],
+           ['Открыть настройки голоса', 'Open voice settings'], ['Послушать', 'Listen'], ['Произношение сразу', 'Pronounce right away'], ['иероглиф звучит при показе карточки', 'the character is spoken when a card opens'],
+           ['Верный ответ', 'Correct answer'], ['перебор гучжэна вверх', 'rising guzheng notes'], ['Ошибка', 'Mistake'], ['мягкий низкий тон', 'soft low tone'], ['Кисть', 'Brush'], ['тихий шорох, когда черта засчитана', 'quiet rustle when a stroke counts'],
+           ['Конец урока', 'End of lesson'], ['мелодия из пяти нот', 'a five-note melody'], ['Проверить голос', 'Test the voice'], ['Копия сохранена', 'Backup saved'], ['Не удалось сохранить', 'Could not save'],
+           ['Файл не прочитан', 'File not read'], ['Прогресс загружен', 'Progress loaded'], ['Это не копия прогресса этого приложения', 'This is not a progress backup of this app'],
+           ['1-й тон → ровный', '1st tone → level'], ['2-й тон ↗ вверх', '2nd tone ↗ rising'], ['3-й тон ↘↗ вниз-вверх', '3rd tone ↘↗ dip'], ['4-й тон ↘ резко вниз', '4th tone ↘ falling'], ['лёгкий тон', 'neutral tone'],
+           ['Угадай по детали', 'Guess by the part'], ['Найди отличие', 'Spot the difference'], ['Про что этот знак?', 'What is this character about?'], ['Какой из похожих знаков значит', 'Which of these look-alikes means'],
+           ['ключ подсказывает смысл', 'the part hints at the meaning'], ['незнакомый знак — угадай по ключу · 1 мин', 'unknown character — guess by its part · 1 min'], ['похожие знаки · 1 мин', 'look-alike characters · 1 min'],
+           ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
+           ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language']
+          ];
+          const EN_RX = [
+           [/Урок (\d+) из (\d+) · День (\d+) · /g, 'Lesson $1 of $2 · Day $3 · '], [/Урок (\d+) из (\d+)/g, 'Lesson $1 of $2'], [/День (\d+) из 7/g, 'Day $1 of 7'], [/День (\d+) пройден!/g, 'Day $1 completed!'],
+           [/Открыть день (\d+)/g, 'Open day $1'], [/День (\d+)/g, 'Day $1'], [/Ещё (\d+) очков — и серия продолжится/g, '$1 more points to keep your streak'],
+           [/Новая история «([^»]*)» откроется через (\d+) \S+/g, 'New story "$1" opens in $2 more characters'], [/Открыта история «([^»]*)»!/g, 'Story "$1" unlocked!'],
+           [/откроется через (\d+) \S+/g, 'opens in $1 more characters'], [/Цель дня: (\d+) из (\d+) очков/g, 'Daily goal: $1 of $2 points'], [/Цель дня: (\d+) очков/g, 'Daily goal: $1 points'],
+           [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons']
+          ];
+          const EN_RX2 = [[/ из /g, ' of '], [/«/g, '"'], [/»/g, '"'], [/(\d+) с(?![А-Яа-яЁё])/g, '$1 s']];
+          const EN_W = { 'день': 'day', 'дня': 'days', 'дней': 'days', 'знак': 'character', 'знака': 'characters', 'знаков': 'characters', 'иероглиф': 'character', 'иероглифа': 'characters', 'иероглифов': 'characters',
+           'слово': 'word', 'слова': 'words', 'слов': 'words', 'история': 'story', 'истории': 'stories', 'историй': 'stories', 'очко': 'point', 'очка': 'points', 'очков': 'points', 'из': 'of', 'уроков': 'lessons' };
+          const EN_SORTED = EN_UI.slice().sort((a, b) => b[0].length - a[0].length);
+          function L10(h) {
+            if (LANG !== 'en' || !h || !/[А-Яа-яЁё]/.test(h)) return h;
+            for (const [r, e] of EN_RX) h = h.replace(r, e);
+            for (const [r, e] of EN_SORTED) if (h.indexOf(r) >= 0) h = h.split(r).join(e);
+            for (const [r, e] of EN_RX2) h = h.replace(r, e);
+            return h.replace(/[А-Яа-яЁё]+/g, w => EN_W[w.toLowerCase()] || w);
+          }
 
           /* ---------- screens ---------- */
           let screen = 'home', L = null, sheetOpen = false;
           function go(s) { screen = s; closeSheet(); render(); window.scrollTo(0, 0); }
           function render() {
-            const f = { home: home, lesson: lessonView, words: wordsView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView, chest: chestView }[screen] || home;
-            $app.innerHTML = f();
+            const f = { home: home, lesson: lessonView, words: wordsView, game: gameView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView, chest: chestView }[screen] || home;
+            $app.innerHTML = L10(f());
             $app.firstElementChild && $app.firstElementChild.classList.add('fade');
             bind();
             pad = null;
@@ -1004,7 +1301,9 @@ jobs:
             const can = n >= 5;
             const tiles = `<div class="grid2">
               <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
-              <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button></div>`;
+              <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button>
+              <button class="tile" data-a="guess" ${can ? '' : 'disabled'}><b>Угадай по детали</b><span>${can ? 'незнакомый знак — угадай по ключу · 1 мин' : 'откроется после 5 знаков'}</span></button>
+              <button class="tile" data-a="look" ${lkGroups().length >= 2 ? '' : 'disabled'}><b>Найди отличие</b><span>${lkGroups().length >= 2 ? 'похожие знаки · 1 мин' : 'откроется после 2 пар похожих выученных знаков'}</span></button></div>`;
             const read = S.read || {}, open = STORIES.filter(storyOpen), sd = storyOfDay(), next = STORIES.find(t => !storyOpen(t));
             const nextTxt = next ? `Новая история «${next.title}» откроется через ${storyNeed(next)} ${plural(storyNeed(next), 'знак', 'знака', 'знаков')}` : 'Ты открыл все истории!';
             const story = sd
@@ -1208,6 +1507,12 @@ jobs:
               case 'path': go('path'); break;
               case 'pairs': startPairs(); break;
               case 'blitz': startBlitz(); break;
+              case 'guess': startGame('guess'); break;
+              case 'look': startGame('look'); break;
+              case 'gpick': gameAnswer(v); break;
+              case 'gnext': gameNext(); break;
+              case 'part': { const [c, of] = v.split('|'), y = BY[c], k = KEYPARTS[c], sn = SOUND[of] && SOUND[of][0] === c;
+                toast(c + ' — ' + (y ? y.ru : k ? (LANG === 'en' ? k[1] : k[0]) : '') + (sn ? (LANG === 'en' ? ' · hints at the sound' : ' · подсказывает звук') : (LANG === 'en' ? ' · hints at the meaning' : ' · подсказывает смысл'))); break; }
               case 'bz': blitzAnswer(v); break;
               case 'bzAgain': startBlitz(); break;
               case 'pr': pairsTap(v); break;
@@ -1370,11 +1675,63 @@ jobs:
               <div style="display:flex;flex-direction:column;gap:8px">${rows}</div></div>`;
           }
 
+          /* ---------- «Угадай по детали» and «Найди отличие»: 8 quick questions ---------- */
+          let GM = null;
+          function lkGroups() { return LOOKALIKE.filter(g => g.filter(isLearned).length >= 2); }
+          function gq(kind) {
+            if (kind === 'guess') {
+              const g = GUESS[Math.floor(Math.random() * GUESS.length)], key = g[4];
+              const others = shuffle(Object.keys(KEYPARTS).filter(k => k !== key)).slice(0, 2);
+              return { kind: kind, ch: g[0], py: g[1], mean: LANG === 'en' ? g[3] : g[2], key: key, opts: shuffle([key].concat(others)) };
+            }
+            const grp = lkGroups(), g = grp[Math.floor(Math.random() * grp.length)].filter(isLearned), x = BY[g[Math.floor(Math.random() * g.length)]];
+            return { kind: kind, ch: x.ch, py: x.py, mean: x.ru, opts: shuffle(g.slice()) };
+          }
+          function startGame(kind) {
+            if (kind === 'look' && lkGroups().length < 2) { toast('Нужно хотя бы 5 выученных знаков'); return; }
+            GM = { kind: kind, n: 0, total: 8, ok: 0, q: null, ans: null, xp: 0 }; GM.q = gq(kind); go('game');
+          }
+          function gameAnswer(v) {
+            if (!GM || GM.ans) return;
+            const right = GM.kind === 'guess' ? GM.q.key : GM.q.ch, ok = v === right;
+            GM.ans = { pick: v, ok: ok }; sfx(ok ? 'ok' : 'bad');
+            if (ok) { GM.ok++; GM.xp++; addXP(1); }
+            render();
+          }
+          function gameNext() {
+            GM.n++; GM.ans = null;
+            if (GM.n >= GM.total) { GM.over = true; GM.xp += 5; addXP(5); sfx('done'); }
+            else GM.q = gq(GM.kind);
+            render();
+          }
+          function gameView() {
+            const title = GM.kind === 'guess' ? 'Угадай по детали' : 'Найди отличие';
+            const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button><h2 class="grow">${title}</h2><b class="mut">${Math.min(GM.n + 1, GM.total)}/${GM.total}</b></div>`;
+            if (GM.over) return `<div style="display:contents">${head}<div class="card center" style="margin-top:24px"><div class="done-big">${GM.ok}/${GM.total}</div><h2>Игра готова</h2><div class="mut">+${GM.xp} очков</div></div>
+              <div class="bottom"><button class="btn" data-a="${GM.kind}">Ещё раз</button><button class="btn ghost" data-a="home">На главную</button></div></div>`;
+            const q = GM.q, a = GM.ans, right = GM.kind === 'guess' ? q.key : q.ch;
+            const cls = v => !a ? '' : (v === right ? 'ok' : (v === a.pick ? 'bad' : ''));
+            let prompt, opts;
+            if (GM.kind === 'guess') {
+              prompt = `<div class="q">Про что этот знак?</div><div class="card center">${hz(q.ch, 'big')}<div class="small mut">${a ? q.py : 'ключ подсказывает смысл'}</div></div>`;
+              opts = q.opts.map(k => `<button class="opt ${cls(k)}" data-a="gpick" data-v="${k}" ${a ? 'disabled' : ''}><span class="hz" lang="zh-Hans" style="font-size:30px">${k}</span><span>${LANG === 'en' ? KEYPARTS[k][1] : KEYPARTS[k][0]}</span></button>`).join('');
+            } else {
+              prompt = `<div class="q">Какой из похожих знаков значит «${q.mean}»?</div>`;
+              opts = q.opts.map(c => `<button class="opt hzopt ${cls(c)}" data-a="gpick" data-v="${c}" ${a ? 'disabled' : ''} lang="zh-Hans">${hz(c)}</button>`).join('');
+            }
+            let fb = '';
+            if (a) {
+              if (GM.kind === 'guess') { const k = KEYPARTS[q.key]; fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${q.mean}. ${hz(q.key)}${q.key !== k[2] ? ' = ' + hz(k[2]) : ''} — ${LANG === 'en' ? k[1] : k[0]}</div>`; }
+              else fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${q.opts.map(c => `${hz(c)} ${BY[c].ru}`).join(' · ')}</div>`;
+            }
+            return `<div style="display:contents">${head}${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${a ? '<button class="btn" data-a="gnext">Дальше</button>' : ''}</div></div>`;
+          }
+
           /* ---------- sheets ---------- */
           function sheet(html) {
             closeSheet();
             const s = document.createElement('div'); s.className = 'sheet'; s.id = 'sheet';
-            s.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`;
+            s.innerHTML = L10(`<div role="dialog" aria-modal="true">${html}</div>`);
             s.onclick = e => { if (e.target === s) closeSheet(); };
             document.body.appendChild(s); sheetOpen = true;
             s.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => sheetAct(b.dataset.s, b.dataset.v); });
@@ -1390,6 +1747,7 @@ jobs:
               <button class="menu-item" data-s="words">Слова и фразы</button>
               <button class="menu-item" data-s="seals">Печати из сундука</button>
               <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
+              <button class="menu-item" data-s="lang">${LANG === 'en' ? 'Language: English → Русский' : 'Язык: Русский → English'}</button>
               <button class="menu-item" data-s="sound">Звук и голос</button>
               <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
               <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
@@ -1420,6 +1778,7 @@ jobs:
               case 'resetYes': S = blank(); save(); go('home'); toast('Прогресс сброшен'); break;
               case 'about': closeSheet(); if (window.Engine) Engine.about(); break;
               case 'sound': soundSheet(); break;
+              case 'lang': S.opts.lang = LANG === 'en' ? 'ru' : 'en'; save(); location.reload(); break;
               case 'tg': if (v === 'snd') S.opts.snd = S.opts.snd === false; else { S.opts.sfx = S.opts.sfx || {}; S.opts.sfx[v] = S.opts.sfx[v] === false; if (S.opts.sfx[v] !== false) sfx(v); } save(); soundSheet(); break;
               case 'testVoice': closeSheet(); speak('你好'); break;
               case 'installVoice': closeSheet(); if (HAS && Android.installVoice) Android.installVoice(); break;
@@ -1478,7 +1837,7 @@ jobs:
             const grid = 'M0 512H1024M512 0V1024M0 0L1024 1024M1024 0L0 1024';
             box.innerHTML = `<svg class="guide" viewBox="0 0 1024 1024" aria-hidden="true"><path class="grid" d="${grid}"/>` +
               (D ? `<g transform="translate(0,900) scale(1,-1)">${D[0].map((p, i) => `<path class="gs" data-i="${i}" d="${p}"/>`).join('')}</g><g class="arrows"></g>` : '') +
-              `</svg>${D ? '' : `<div class="ghost hz" lang="zh-Hans">${ch}</div>`}<canvas aria-label="Поле для рисования"></canvas>`;
+              `</svg>${D ? '' : `<div class="ghost hz" lang="zh-Hans">${ch}</div>`}<canvas aria-label="${LANG === 'en' ? 'Drawing area' : 'Поле для рисования'}"></canvas>`;
             const svg = box.querySelector('svg'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
             const dpr = window.devicePixelRatio || 1;
             cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); ctx.scale(dpr, dpr);
@@ -1503,7 +1862,7 @@ jobs:
               g.innerHTML = `<polyline class="arr" points="${m.map(p => p.join(',')).join(' ')}"/><path class="arrh" d="${head}"/>` +
                 `<circle class="num" cx="${m[0][0]}" cy="${m[0][1]}" r="50"/><text class="numt" x="${m[0][0]}" y="${m[0][1] + 20}">${k + 1}</text>`;
             }
-            function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, msg); }
+            function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, L10(msg)); }
             /* ---- ink: width from pen pressure; for a finger, from speed (slow = wider, like a brush) ---- */
             function seg(a, b, c) { // quadratic from mid(a,b) to mid(b,c) through b
               ctx.lineWidth = Math.max(1, (a.w + b.w + c.w) / 3 * BASE);
@@ -1702,6 +2061,7 @@ jobs:
             return false;
           };
           window.onResumeApp = function () { if (screen === 'home') render(); };
+          document.documentElement.lang = LANG;
           render();
           </script>
           </body>

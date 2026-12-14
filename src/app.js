@@ -113,8 +113,9 @@ function toneSvg(py) {
 }
 function partsHtml(x, withResult) {
   if (!x.parts) return '';
-  const p = x.parts.map(c => `<div class="part">${hz(c)}</div>`).join('<div class="op">+</div>');
-  return `<div class="parts">${p}${withResult ? `<div class="op">=</div><div class="part res">${withResult === true ? hz(x.ch) : withResult}</div>` : ''}</div>`;
+  const snd = SOUND[x.ch] && SOUND[x.ch][0];
+  const p = x.parts.map(c => `<button class="part ${c === snd ? 'psnd' : 'pmean'}" data-a="part" data-v="${c}|${x.ch}" aria-label="${c === snd ? 'часть со звуком' : 'часть со смыслом'}">${hz(c)}</button>`).join('<div class="op">+</div>');
+  return `<div class="parts">${p}${withResult ? `<div class="op">=</div><div class="part res">${withResult === true ? hz(x.ch) : withResult}</div>` : ''}</div><div class="small mut">красный — смысл, синий — звук. Нажми на часть.</div>`;
 }
 function partsNames(x) {
   return x.parts.map(c => BY[c] ? `${c} ${BY[c].ru.split(',')[0]}` : c).join(' + ');
@@ -122,14 +123,86 @@ function partsNames(x) {
 function seenIn(ch) { return ALL.filter(y => y.parts && y.parts.indexOf(ch) >= 0).slice(0, 4); }
 function wordsWith(ch) { return WORDS.filter(w => w[0].indexOf(ch) >= 0); }
 function wordOpen(w) { return Array.from(w[0]).every(c => isLearned(c)); }
-function toast(t) { if (window.Engine) Engine.toast(t); }
+function toast(t) { if (window.Engine) Engine.toast(L10(t)); }
+/* ---------- English: phrases, then patterns with numbers, then single words (only when LANG === 'en') ---------- */
+const EN_UI = [
+ ['Сегодня', 'Today'], ['Меню', 'Menu'], ['Закрыть', 'Close'], ['Назад', 'Back'], ['На главную', 'Home'], ['Дальше', 'Next'], ['Готово', 'Done'], ['Отмена', 'Cancel'], ['Понятно', 'Got it'],
+ ['Цель дня выполнена! Серия продолжается', 'Daily goal reached! Your streak continues'], ['Цель дня выполнена ✓', 'Daily goal reached ✓'], ['Цель дня', 'Daily goal'],
+ ['Один короткий урок — и день засчитан', 'One short lesson and the day counts'], ['Все 7 дней пройдены!', 'All 7 days completed!'],
+ ['Играй в «Пары», «Блиц» и читай истории — так знаки останутся в памяти.', 'Play Pairs and Blitz and read stories — that keeps the characters in memory.'],
+ ['знаки, которые пора освежить · +5 очков', 'characters due for review · +5 points'], ['Повторить', 'Review'],
+ ['найди знак и смысл · 1 мин', 'match characters and meanings · 1 min'], ['откроется после 5 знаков', 'opens after 5 characters'], ['сколько успеешь?', 'how many can you get?'],
+ ['Блиц 60 с', 'Blitz 60 s'], ['Пары', 'Pairs'], ['рекорд', 'record'], ['Ты открыл все истории!', 'You have opened all the stories!'],
+ ['прочитана сегодня ✓ · завтра будет другая', 'read today ✓ · a new one tomorrow'], ['прочитай без перевода · +3 очка', 'read it without translation · +3 points'], ['прочитай · +5 очков', 'read it · +5 points'],
+ ['История дня', 'Story of the day'], ['Новая история!', 'New story!'], ['Ты уже читаешь', 'You can already read'], ['Все уроки по дням', 'All lessons by day'], ['Дней подряд', 'Days in a row'],
+ ['Задания дня', 'Daily quests'], ['новые каждый день', 'new every day'], ['Открыть сундук!', 'Open the chest!'], ['Сундук дня', 'Daily chest'], ['Мои печати', 'My seals'],
+ ['Пройди урок', 'Complete a lesson'], ['Повтори знаки', 'Review characters'], ['Сыграй в «Пары»', 'Play Pairs'], ['Блиц: набери 15 очков', 'Blitz: score 15 points'], ['Прочитай историю дня', 'Read the story of the day'],
+ ['Серия: 5 верных подряд', 'Streak: 5 correct in a row'], ['Выполни цель дня', 'Reach the daily goal'], ['Все задания дня выполнены — открой сундук!', 'All daily quests done — open the chest!'], ['Задание', 'Quest'],
+ ['Все печати собраны!', 'All seals collected!'], ['Печатей пока нет', 'No seals yet'], ['Сундук дал очки.', 'The chest gave you points.'], ['Выполни 3 задания дня — откроешь сундук с печатью.', 'Complete 3 daily quests to open a chest with a seal.'],
+ ['Новая печать · +15 очков', 'New seal · +15 points'], ['Печати из сундука', 'Seals from the chest'], ['Коллекция печатей', 'Seal collection'], ['Каждый день — 3 задания. Все выполнены — сундук с новой печатью.', 'Every day — 3 quests. Complete them all for a chest with a new seal.'],
+ ['Забрать', 'Collect'], ['Печати', 'Seals'], ['Все уроки', 'All lessons'], ['Пока нечего повторять', 'Nothing to review yet'], ['Тренировка', 'Practice'], ['Повторение', 'Review'],
+ ['новых знака · 3 минуты', 'new characters · 3 minutes'], ['Рисунок', 'Picture'], ['Медленно', 'Slowly'], ['Подсказка звука', 'Sound hint'],
+ ['Часть иероглифа подсказывает чтение — так устроено большинство иероглифов.', 'Part of the character hints at its reading — most characters work this way.'],
+ ['это настоящий древний рисунок.', 'this is a real ancient picture.'], ['На самом деле', 'Actually'], ['Ещё раз', 'Again'], ['Запомнил', 'Got it'], ['К списку', 'To the list'],
+ ['Превратить в иероглиф', 'Turn into a character'], ['Запоминалка', 'Memory aid'], ['Подсказка', 'Hint'], ['Встретишь в', 'You will see it in'], ['Нарисовать', 'Draw'],
+ ['Какой иероглиф значит', 'Which character means'], ['Собери смысл', 'Put the meaning together'], ['Что значит этот иероглиф?', 'What does this character mean?'], ['Верно!', 'Correct!'], ['Почти.', 'Almost.'],
+ ['Урок готов!', 'Lesson done!'], ['новых знаков', 'new characters'], ['ошибок', 'mistakes'], ['Новые слова, которые ты можешь прочитать:', 'New words you can read:'],
+ ['прочитай её прямо сейчас', 'read it right now'], ['Следующий урок · 3 мин', 'Next lesson · 3 min'], ['Тренировка готова', 'Practice done'], ['Повторение готово', 'Review done'],
+ ['вопросов', 'questions'], ['Знаки с ошибками вернутся завтра.', 'Characters you missed will come back tomorrow.'], ['Слова и фразы', 'Words and phrases'],
+ ['Слова открываются, когда выучены все их иероглифы.', 'Words open when you have learned all their characters.'], ['Открыто', 'Open:'], ['Пройди первый день — и появятся первые слова.', 'Finish the first day to unlock the first words.'],
+ ['ждут впереди', 'are waiting ahead'], ['Ещё', 'More:'], ['выучено', 'learned'], ['Повторить тему', 'Review topic'], ['Все иероглифы и темы', 'All characters and topics'], ['Все иероглифы', 'All characters'],
+ ['Зелёная рамка — выучено. Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.', 'Green frame — learned. Tap a character to open its card, or "Review topic" to practise without changing your review schedule.'],
+ ['Карточка', 'Card'], ['+5 очков за историю', '+5 points for the story'], ['+3 очка за историю дня', '+3 points for the story of the day'], ['Нужно хотя бы 5 выученных знаков', 'You need at least 5 learned characters'],
+ ['Нажми иероглиф, потом его значение.', 'Tap a character, then its meaning.'], ['Все пары за', 'All pairs in'], ['Новый рекорд!', 'New record!'], ['Время вышло', 'Time is up'], ['Правильно', 'Correct'], ['Счёт', 'Score'],
+ ['Серия ×3!', 'Streak ×3!'], ['Серия ×2!', 'Streak ×2!'], ['серия', 'streak'], ['Все знаки ты уже знаешь', 'You already know every character'], ['Нажми на слово — увидишь чтение и перевод', 'Tap a word to see its reading and translation'],
+ ['Сначала прочитай сам, потом проверь перевод.', 'Read it yourself first, then check the translation.'], ['Скрыть перевод', 'Hide translation'], ['Перевод', 'Translation'], ['Прочитал', 'I read it'],
+ ['прочитано ✓', 'read ✓'], ['новая', 'new'], ['Истории', 'Stories'], ['Каждая история — только из выученных знаков. Учишь новые — открываются новые истории.', 'Every story uses only characters you know. Learn new ones to open new stories.'],
+ ['Пиньинь (чтение латиницей)', 'Pinyin (reading in Latin letters)'], ['показывать', 'shown'], ['скрыт', 'hidden'], ['Звук и голос', 'Sound and voice'], ['Сохранить копию прогресса', 'Save a progress backup'],
+ ['Загрузить копию', 'Load a backup'], ['Начать заново', 'Start over'], ['О приложении', 'About'], ['Лицензии', 'Licenses'], ['Язык: Русский', 'Language: English'],
+ ['ещё впереди', 'is still ahead'], ['Лучше идти по порядку: каждый день опирается на предыдущий. Открыть всё равно?', 'It is better to go in order: each day builds on the previous one. Open anyway?'], ['Вернуться', 'Go back'], ['Открыть', 'Open'],
+ ['Начать заново?', 'Start over?'], ['Весь прогресс сотрётся. Сначала можно сохранить копию.', 'All progress will be erased. You can save a backup first.'], ['Стереть прогресс', 'Erase progress'], ['Прогресс сброшен', 'Progress reset'],
+ ['Рисунки и тексты — собственные. Порядок черт: данные Make Me a Hanzi (Shaunak Kishore) и hanzi-writer-data (David Chanin), получены из шрифтов Arphic Technology и распространяются по лицензии ARPHIC PUBLIC LICENSE:', 'Pictures and texts are our own. Stroke order: Make Me a Hanzi (Shaunak Kishore) and hanzi-writer-data (David Chanin), derived from Arphic Technology fonts and distributed under the ARPHIC PUBLIC LICENSE:'],
+ ['Нарисуй', 'Draw'], ['начни у цифры, веди по стрелке', 'start at the number, follow the arrow'], ['Обведи серый иероглиф', 'Trace the grey character'], ['Стереть', 'Erase'], ['Толщина кисти', 'Brush thickness'],
+ ['Тонкая', 'Thin'], ['Средняя', 'Medium'], ['Толстая', 'Thick'], ['Поле для рисования', 'Drawing area'], ['Хорошо! Можно дорисовать или нажать «Дальше»', 'Good! Keep drawing or tap "Next"'], ['Отлично! Иероглиф нарисован ✓', 'Great! Character drawn ✓'],
+ ['Не та черта. Нужна черта', 'Wrong stroke. You need stroke'], ['от цифры по стрелке', 'from the number along the arrow'], ['Другое направление: начни у цифры', 'Other direction: start at the number'], ['Черта', 'Stroke'],
+ ['Звук появится после обновления', 'Sound will come with the next update'], ['На телефоне нет синтеза речи', 'This phone has no text-to-speech'], ['Этот браузер не умеет читать вслух', 'This browser cannot read aloud'], ['Нужен китайский голос', 'A Chinese voice is needed'],
+ ['Приложение читает вслух голосом телефона. Китайский голос нужно один раз скачать: Настройки → Синтез речи (Text-to-speech) → Google → Установить голосовые данные → Китайский (Мандарин). Это бесплатно.', 'The app reads aloud with the phone\'s voice. Download a Chinese voice once: Settings → Text-to-speech → Google → Install voice data → Chinese (Mandarin). It is free.'],
+ ['Китайский голос нужно один раз скачать: на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → Китайский (Китай материковый). Это бесплатно.', 'Download a Chinese voice once: on iPhone — Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland). It is free.'],
+ ['Открыть настройки голоса', 'Open voice settings'], ['Послушать', 'Listen'], ['Произношение сразу', 'Pronounce right away'], ['иероглиф звучит при показе карточки', 'the character is spoken when a card opens'],
+ ['Верный ответ', 'Correct answer'], ['перебор гучжэна вверх', 'rising guzheng notes'], ['Ошибка', 'Mistake'], ['мягкий низкий тон', 'soft low tone'], ['Кисть', 'Brush'], ['тихий шорох, когда черта засчитана', 'quiet rustle when a stroke counts'],
+ ['Конец урока', 'End of lesson'], ['мелодия из пяти нот', 'a five-note melody'], ['Проверить голос', 'Test the voice'], ['Копия сохранена', 'Backup saved'], ['Не удалось сохранить', 'Could not save'],
+ ['Файл не прочитан', 'File not read'], ['Прогресс загружен', 'Progress loaded'], ['Это не копия прогресса этого приложения', 'This is not a progress backup of this app'],
+ ['1-й тон → ровный', '1st tone → level'], ['2-й тон ↗ вверх', '2nd tone ↗ rising'], ['3-й тон ↘↗ вниз-вверх', '3rd tone ↘↗ dip'], ['4-й тон ↘ резко вниз', '4th tone ↘ falling'], ['лёгкий тон', 'neutral tone'],
+ ['Угадай по детали', 'Guess by the part'], ['Найди отличие', 'Spot the difference'], ['Про что этот знак?', 'What is this character about?'], ['Какой из похожих знаков значит', 'Which of these look-alikes means'],
+ ['ключ подсказывает смысл', 'the part hints at the meaning'], ['незнакомый знак — угадай по ключу · 1 мин', 'unknown character — guess by its part · 1 min'], ['похожие знаки · 1 мин', 'look-alike characters · 1 min'],
+ ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
+ ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language']
+];
+const EN_RX = [
+ [/Урок (\d+) из (\d+) · День (\d+) · /g, 'Lesson $1 of $2 · Day $3 · '], [/Урок (\d+) из (\d+)/g, 'Lesson $1 of $2'], [/День (\d+) из 7/g, 'Day $1 of 7'], [/День (\d+) пройден!/g, 'Day $1 completed!'],
+ [/Открыть день (\d+)/g, 'Open day $1'], [/День (\d+)/g, 'Day $1'], [/Ещё (\d+) очков — и серия продолжится/g, '$1 more points to keep your streak'],
+ [/Новая история «([^»]*)» откроется через (\d+) \S+/g, 'New story "$1" opens in $2 more characters'], [/Открыта история «([^»]*)»!/g, 'Story "$1" unlocked!'],
+ [/откроется через (\d+) \S+/g, 'opens in $1 more characters'], [/Цель дня: (\d+) из (\d+) очков/g, 'Daily goal: $1 of $2 points'], [/Цель дня: (\d+) очков/g, 'Daily goal: $1 points'],
+ [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons']
+];
+const EN_RX2 = [[/ из /g, ' of '], [/«/g, '"'], [/»/g, '"'], [/(\d+) с(?![А-Яа-яЁё])/g, '$1 s']];
+const EN_W = { 'день': 'day', 'дня': 'days', 'дней': 'days', 'знак': 'character', 'знака': 'characters', 'знаков': 'characters', 'иероглиф': 'character', 'иероглифа': 'characters', 'иероглифов': 'characters',
+ 'слово': 'word', 'слова': 'words', 'слов': 'words', 'история': 'story', 'истории': 'stories', 'историй': 'stories', 'очко': 'point', 'очка': 'points', 'очков': 'points', 'из': 'of', 'уроков': 'lessons' };
+const EN_SORTED = EN_UI.slice().sort((a, b) => b[0].length - a[0].length);
+function L10(h) {
+  if (LANG !== 'en' || !h || !/[А-Яа-яЁё]/.test(h)) return h;
+  for (const [r, e] of EN_RX) h = h.replace(r, e);
+  for (const [r, e] of EN_SORTED) if (h.indexOf(r) >= 0) h = h.split(r).join(e);
+  for (const [r, e] of EN_RX2) h = h.replace(r, e);
+  return h.replace(/[А-Яа-яЁё]+/g, w => EN_W[w.toLowerCase()] || w);
+}
 
 /* ---------- screens ---------- */
 let screen = 'home', L = null, sheetOpen = false;
 function go(s) { screen = s; closeSheet(); render(); window.scrollTo(0, 0); }
 function render() {
-  const f = { home: home, lesson: lessonView, words: wordsView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView, chest: chestView }[screen] || home;
-  $app.innerHTML = f();
+  const f = { home: home, lesson: lessonView, words: wordsView, game: gameView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView, chest: chestView }[screen] || home;
+  $app.innerHTML = L10(f());
   $app.firstElementChild && $app.firstElementChild.classList.add('fade');
   bind();
   pad = null;
@@ -154,7 +227,9 @@ function home() {
   const can = n >= 5;
   const tiles = `<div class="grid2">
     <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
-    <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button></div>`;
+    <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="guess" ${can ? '' : 'disabled'}><b>Угадай по детали</b><span>${can ? 'незнакомый знак — угадай по ключу · 1 мин' : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="look" ${lkGroups().length >= 2 ? '' : 'disabled'}><b>Найди отличие</b><span>${lkGroups().length >= 2 ? 'похожие знаки · 1 мин' : 'откроется после 2 пар похожих выученных знаков'}</span></button></div>`;
   const read = S.read || {}, open = STORIES.filter(storyOpen), sd = storyOfDay(), next = STORIES.find(t => !storyOpen(t));
   const nextTxt = next ? `Новая история «${next.title}» откроется через ${storyNeed(next)} ${plural(storyNeed(next), 'знак', 'знака', 'знаков')}` : 'Ты открыл все истории!';
   const story = sd
@@ -358,6 +433,12 @@ function act(a, v, el) {
     case 'path': go('path'); break;
     case 'pairs': startPairs(); break;
     case 'blitz': startBlitz(); break;
+    case 'guess': startGame('guess'); break;
+    case 'look': startGame('look'); break;
+    case 'gpick': gameAnswer(v); break;
+    case 'gnext': gameNext(); break;
+    case 'part': { const [c, of] = v.split('|'), y = BY[c], k = KEYPARTS[c], sn = SOUND[of] && SOUND[of][0] === c;
+      toast(c + ' — ' + (y ? y.ru : k ? (LANG === 'en' ? k[1] : k[0]) : '') + (sn ? (LANG === 'en' ? ' · hints at the sound' : ' · подсказывает звук') : (LANG === 'en' ? ' · hints at the meaning' : ' · подсказывает смысл'))); break; }
     case 'bz': blitzAnswer(v); break;
     case 'bzAgain': startBlitz(); break;
     case 'pr': pairsTap(v); break;
@@ -520,11 +601,63 @@ function storiesView() {
     <div style="display:flex;flex-direction:column;gap:8px">${rows}</div></div>`;
 }
 
+/* ---------- «Угадай по детали» and «Найди отличие»: 8 quick questions ---------- */
+let GM = null;
+function lkGroups() { return LOOKALIKE.filter(g => g.filter(isLearned).length >= 2); }
+function gq(kind) {
+  if (kind === 'guess') {
+    const g = GUESS[Math.floor(Math.random() * GUESS.length)], key = g[4];
+    const others = shuffle(Object.keys(KEYPARTS).filter(k => k !== key)).slice(0, 2);
+    return { kind: kind, ch: g[0], py: g[1], mean: LANG === 'en' ? g[3] : g[2], key: key, opts: shuffle([key].concat(others)) };
+  }
+  const grp = lkGroups(), g = grp[Math.floor(Math.random() * grp.length)].filter(isLearned), x = BY[g[Math.floor(Math.random() * g.length)]];
+  return { kind: kind, ch: x.ch, py: x.py, mean: x.ru, opts: shuffle(g.slice()) };
+}
+function startGame(kind) {
+  if (kind === 'look' && lkGroups().length < 2) { toast('Нужно хотя бы 5 выученных знаков'); return; }
+  GM = { kind: kind, n: 0, total: 8, ok: 0, q: null, ans: null, xp: 0 }; GM.q = gq(kind); go('game');
+}
+function gameAnswer(v) {
+  if (!GM || GM.ans) return;
+  const right = GM.kind === 'guess' ? GM.q.key : GM.q.ch, ok = v === right;
+  GM.ans = { pick: v, ok: ok }; sfx(ok ? 'ok' : 'bad');
+  if (ok) { GM.ok++; GM.xp++; addXP(1); }
+  render();
+}
+function gameNext() {
+  GM.n++; GM.ans = null;
+  if (GM.n >= GM.total) { GM.over = true; GM.xp += 5; addXP(5); sfx('done'); }
+  else GM.q = gq(GM.kind);
+  render();
+}
+function gameView() {
+  const title = GM.kind === 'guess' ? 'Угадай по детали' : 'Найди отличие';
+  const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button><h2 class="grow">${title}</h2><b class="mut">${Math.min(GM.n + 1, GM.total)}/${GM.total}</b></div>`;
+  if (GM.over) return `<div style="display:contents">${head}<div class="card center" style="margin-top:24px"><div class="done-big">${GM.ok}/${GM.total}</div><h2>Игра готова</h2><div class="mut">+${GM.xp} очков</div></div>
+    <div class="bottom"><button class="btn" data-a="${GM.kind}">Ещё раз</button><button class="btn ghost" data-a="home">На главную</button></div></div>`;
+  const q = GM.q, a = GM.ans, right = GM.kind === 'guess' ? q.key : q.ch;
+  const cls = v => !a ? '' : (v === right ? 'ok' : (v === a.pick ? 'bad' : ''));
+  let prompt, opts;
+  if (GM.kind === 'guess') {
+    prompt = `<div class="q">Про что этот знак?</div><div class="card center">${hz(q.ch, 'big')}<div class="small mut">${a ? q.py : 'ключ подсказывает смысл'}</div></div>`;
+    opts = q.opts.map(k => `<button class="opt ${cls(k)}" data-a="gpick" data-v="${k}" ${a ? 'disabled' : ''}><span class="hz" lang="zh-Hans" style="font-size:30px">${k}</span><span>${LANG === 'en' ? KEYPARTS[k][1] : KEYPARTS[k][0]}</span></button>`).join('');
+  } else {
+    prompt = `<div class="q">Какой из похожих знаков значит «${q.mean}»?</div>`;
+    opts = q.opts.map(c => `<button class="opt hzopt ${cls(c)}" data-a="gpick" data-v="${c}" ${a ? 'disabled' : ''} lang="zh-Hans">${hz(c)}</button>`).join('');
+  }
+  let fb = '';
+  if (a) {
+    if (GM.kind === 'guess') { const k = KEYPARTS[q.key]; fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${q.mean}. ${hz(q.key)}${q.key !== k[2] ? ' = ' + hz(k[2]) : ''} — ${LANG === 'en' ? k[1] : k[0]}</div>`; }
+    else fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${q.opts.map(c => `${hz(c)} ${BY[c].ru}`).join(' · ')}</div>`;
+  }
+  return `<div style="display:contents">${head}${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${a ? '<button class="btn" data-a="gnext">Дальше</button>' : ''}</div></div>`;
+}
+
 /* ---------- sheets ---------- */
 function sheet(html) {
   closeSheet();
   const s = document.createElement('div'); s.className = 'sheet'; s.id = 'sheet';
-  s.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`;
+  s.innerHTML = L10(`<div role="dialog" aria-modal="true">${html}</div>`);
   s.onclick = e => { if (e.target === s) closeSheet(); };
   document.body.appendChild(s); sheetOpen = true;
   s.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => sheetAct(b.dataset.s, b.dataset.v); });
@@ -540,6 +673,7 @@ function openMenu() {
     <button class="menu-item" data-s="words">Слова и фразы</button>
     <button class="menu-item" data-s="seals">Печати из сундука</button>
     <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
+    <button class="menu-item" data-s="lang">${LANG === 'en' ? 'Language: English → Русский' : 'Язык: Русский → English'}</button>
     <button class="menu-item" data-s="sound">Звук и голос</button>
     <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
     <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
@@ -570,6 +704,7 @@ function sheetAct(a, v) {
     case 'resetYes': S = blank(); save(); go('home'); toast('Прогресс сброшен'); break;
     case 'about': closeSheet(); if (window.Engine) Engine.about(); break;
     case 'sound': soundSheet(); break;
+    case 'lang': S.opts.lang = LANG === 'en' ? 'ru' : 'en'; save(); location.reload(); break;
     case 'tg': if (v === 'snd') S.opts.snd = S.opts.snd === false; else { S.opts.sfx = S.opts.sfx || {}; S.opts.sfx[v] = S.opts.sfx[v] === false; if (S.opts.sfx[v] !== false) sfx(v); } save(); soundSheet(); break;
     case 'testVoice': closeSheet(); speak('你好'); break;
     case 'installVoice': closeSheet(); if (HAS && Android.installVoice) Android.installVoice(); break;
@@ -628,7 +763,7 @@ function makePad(box, ch, onStep) {
   const grid = 'M0 512H1024M512 0V1024M0 0L1024 1024M1024 0L0 1024';
   box.innerHTML = `<svg class="guide" viewBox="0 0 1024 1024" aria-hidden="true"><path class="grid" d="${grid}"/>` +
     (D ? `<g transform="translate(0,900) scale(1,-1)">${D[0].map((p, i) => `<path class="gs" data-i="${i}" d="${p}"/>`).join('')}</g><g class="arrows"></g>` : '') +
-    `</svg>${D ? '' : `<div class="ghost hz" lang="zh-Hans">${ch}</div>`}<canvas aria-label="Поле для рисования"></canvas>`;
+    `</svg>${D ? '' : `<div class="ghost hz" lang="zh-Hans">${ch}</div>`}<canvas aria-label="${LANG === 'en' ? 'Drawing area' : 'Поле для рисования'}"></canvas>`;
   const svg = box.querySelector('svg'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); ctx.scale(dpr, dpr);
@@ -653,7 +788,7 @@ function makePad(box, ch, onStep) {
     g.innerHTML = `<polyline class="arr" points="${m.map(p => p.join(',')).join(' ')}"/><path class="arrh" d="${head}"/>` +
       `<circle class="num" cx="${m[0][0]}" cy="${m[0][1]}" r="50"/><text class="numt" x="${m[0][0]}" y="${m[0][1] + 20}">${k + 1}</text>`;
   }
-  function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, msg); }
+  function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, L10(msg)); }
   /* ---- ink: width from pen pressure; for a finger, from speed (slow = wider, like a brush) ---- */
   function seg(a, b, c) { // quadratic from mid(a,b) to mid(b,c) through b
     ctx.lineWidth = Math.max(1, (a.w + b.w + c.w) / 3 * BASE);
@@ -852,4 +987,5 @@ window.handleBack = function () {
   return false;
 };
 window.onResumeApp = function () { if (screen === 'home') render(); };
+document.documentElement.lang = LANG;
 render();

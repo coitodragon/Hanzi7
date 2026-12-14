@@ -133,3 +133,6 @@ h2{margin:0;font-size:20px;font-weight:800}
 .seal.sm.cur{box-shadow:0 0 0 2px var(--red),0 0 0 5px #F2C14E}
 .seal.off{background:var(--soft);color:var(--mut);box-shadow:none;border:2px dashed var(--line)}
 .combo{display:inline-block;margin:0 4px;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px;animation:pop .4s}
+button.part{border:0;color:inherit;font-family:inherit;cursor:pointer}
+.part.pmean{background:#F6DCD8;box-shadow:inset 0 0 0 2px #B3261E}
+.part.psnd{background:#DCE8F6;box-shadow:inset 0 0 0 2px #1F5FA8}

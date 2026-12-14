@@ -1,4 +1,8 @@
 <script>
+/* Hanzi7: English UI if chosen in the menu (read before the engine starts) */
+try { var s7 = JSON.parse(localStorage.getItem('hanzi7.v1')); if (s7 && s7.opts && s7.opts.lang === 'en') { APP_CONFIG.lang = 'en'; APP_CONFIG.name = 'Chinese characters in a week'; APP_CONFIG.tagline = 'Chinese characters through pictures: a drawing turns into a character, characters build words. Works offline.'; APP_CONFIG.data = ['Learning progress — in the app memory on the phone.', 'Progress backups — in Download/Hanzi7, only when you tap "Save a progress backup".']; APP_CONFIG.permissions = [{ name: 'Internet', why: 'check for and download updates from GitHub', github: true }, { name: 'Install apps', why: 'install a downloaded update through the Android installer, only after you confirm', github: true }]; } } catch (e) { }
+</script>
+<script>
 /* app-engine web part: update bar, toast, "About" screen with principles and privacy policy.
    Needs window.APP_CONFIG (written by the generator from app.json). Public API: window.Engine */
 (function () {

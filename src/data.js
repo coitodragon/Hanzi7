@@ -250,15 +250,15 @@ const STORIES = [
     [[['明天见', 'míngtiān jiàn', 'до завтра'], ['！']], 'До завтра!']
   ]},
   {"id": "world", "title": "Картина мира", "lines": [[[["山", "shān", "гора"], ["，"], ["水", "shuǐ", "вода"], ["。"]], "Горы и вода."], [[["日", "rì", "солнце"], ["，"], ["月", "yuè", "луна"], ["。"]], "Солнце и луна."], [[["火", "huǒ", "огонь"], ["，"], ["木", "mù", "дерево"], ["，"], ["土", "tǔ", "земля"], ["，"], ["石", "shí", "камень"], ["。"]], "Огонь, дерево, земля, камень."]]},
-  {"id": "sky", "title": "Под небом", "lines": [[[["天上", "tiānshàng", "на"], ["небе"], ["，"], ["日月", "rìyuè", "солнце"], ["и"], ["луна"], ["。"]], "На небе — солнце и луна."], [[["天下", "tiānxià", "под"], ["небом"], ["，"], ["山水", "shānshuǐ", "горы"], ["и"], ["реки"], ["。"]], "Под небом — горы и реки."], [[["山中", "shānzhōng", "в"], ["горах"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В горах мало людей."], [[["山", "shān", "гора"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Гора большая, человек маленький."]]},
+  {"id": "sky", "title": "Под небом", "lines": [[[["天上", "tiānshàng", "на небе"], ["，"], ["日月", "rìyuè", "солнце и луна"], ["。"]], "На небе — солнце и луна."], [[["天下", "tiānxià", "под небом"], ["，"], ["山水", "shānshuǐ", "горы и реки"], ["。"]], "Под небом — горы и реки."], [[["山中", "shānzhōng", "в горах"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В горах мало людей."], [[["山", "shān", "гора"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Гора большая, человек маленький."]]},
   {"id": "forest", "title": "Утро в лесу", "lines": [[[["早上", "zǎoshang", "утро"], ["，"], ["天", "tiān", "небо"], ["明", "míng", "светлый"], ["。"]], "Утро, светает."], [[["森林", "sēnlín", "лес"], ["中", "zhōng", "в"], ["，"], ["人", "rén", "люди"], ["少", "shǎo", "мало"], ["。"]], "В лесу мало людей."], [[["木", "mù", "дерево"], ["大", "dà", "большой"], ["，"], ["人", "rén", "человек"], ["小", "xiǎo", "маленький"], ["。"]], "Деревья большие, человек маленький."]]},
-  {"id": "home", "title": "Одна семья", "lines": [[[["大家好", "dàjiā hǎo", "всем"], ["привет"], ["！"]], "Всем привет!"], [[["父母", "fùmǔ", "родители"], ["，"], ["子女", "zǐnǚ", "дети"], ["，"], ["一家人", "yì jiā rén", "одна"], ["семья"], ["。"]], "Родители и дети — одна семья."], [[["家人", "jiārén", "родные"], ["安好", "ānhǎo", "в"], ["порядке"], ["。"]], "Дома всё спокойно."]]},
-  {"id": "look", "title": "Смотри!", "lines": [[[["看", "kàn", "смотри"], ["，"], ["大", "dà", "большой"], ["山", "shān", "гора"], ["！"]], "Смотри, большая гора!"], [[["山上", "shānshàng", "на"], ["горе"], ["下雨", "xiàyǔ", "идёт"], ["дождь"], ["。"]], "На горе идёт дождь."], [[["小心", "xiǎoxīn", "осторожно"], ["！"]], "Осторожно!"]]},
+  {"id": "home", "title": "Одна семья", "lines": [[[["大家好", "dàjiā hǎo", "всем привет"], ["！"]], "Всем привет!"], [[["父母", "fùmǔ", "родители"], ["，"], ["子女", "zǐnǚ", "дети"], ["，"], ["一家人", "yì jiā rén", "одна семья"], ["。"]], "Родители и дети — одна семья."], [[["家人", "jiārén", "родные"], ["安好", "ānhǎo", "в порядке"], ["。"]], "Дома всё спокойно."]]},
+  {"id": "look", "title": "Смотри!", "lines": [[[["看", "kàn", "смотри"], ["，"], ["大", "dà", "большой"], ["山", "shān", "гора"], ["！"]], "Смотри, большая гора!"], [[["山上", "shānshàng", "на горе"], ["下雨", "xiàyǔ", "идёт дождь"], ["。"]], "На горе идёт дождь."], [[["小心", "xiǎoxīn", "осторожно"], ["！"]], "Осторожно!"]]},
   {"id": "miss", "title": "Скучаю", "lines": [[[["想", "xiǎng", "скучать"], ["家", "jiā", "дом"], ["。"]], "Скучаю по дому."], [[["想", "xiǎng", "скучать"], ["父母", "fùmǔ", "родители"], ["。"]], "Скучаю по родителям."], [[["明天", "míngtiān", "завтра"], ["见", "jiàn", "видеться"], ["！"]], "До завтра!"]]},
-  {"id": "farm", "title": "Под горой", "lines": [[[["山下", "shānxià", "под"], ["горой"], ["，"], ["一家人", "yì jiā rén", "одна"], ["семья"], ["。"]], "Под горой живёт семья."], [[["父", "fù", "отец"], ["去", "qù", "идти"], ["田", "tián", "поле"], ["，"], ["母", "mǔ", "мать"], ["去", "qù", "идти"], ["林", "lín", "лес"], ["。"]], "Отец идёт в поле, мать — в лес."], [[["子女", "zǐnǚ", "дети"], ["出门", "chūmén", "выйти"], ["из"], ["дома"], ["看", "kàn", "смотреть"], ["牛", "niú", "корова"], ["羊", "yáng", "овца"], ["。"]], "Дети выходят посмотреть на коров и овец."]]},
+  {"id": "farm", "title": "Под горой", "lines": [[[["山下", "shānxià", "под горой"], ["，"], ["一家人", "yì jiā rén", "одна семья"], ["。"]], "Под горой живёт семья."], [[["父", "fù", "отец"], ["去", "qù", "идти"], ["田", "tián", "поле"], ["，"], ["母", "mǔ", "мать"], ["去", "qù", "идти"], ["林", "lín", "лес"], ["。"]], "Отец идёт в поле, мать — в лес."], [[["子女", "zǐnǚ", "дети"], ["出门", "chūmén", "выйти из дома"], ["看", "kàn", "смотреть"], ["牛", "niú", "корова"], ["羊", "yáng", "овца"], ["。"]], "Дети выходят посмотреть на коров и овец."]]},
   {"id": "fishy", "title": "Рыбка", "lines": [[[["水", "shuǐ", "вода"], ["中", "zhōng", "в"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["。"]], "В воде — рыбка."], [[["小鱼", "xiǎoyú", "рыбка"], ["来", "lái", "приходить"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["去", "qù", "уходить"], ["。"]], "Рыбка туда, рыбка сюда."], [[["鸟", "niǎo", "птица"], ["看", "kàn", "смотреть"], ["鱼", "yú", "рыба"], ["。"]], "Птица смотрит на рыбу."], [[["小鱼", "xiǎoyú", "рыбка"], ["，"], ["小心", "xiǎoxīn", "осторожно"], ["！"]], "Рыбка, осторожно!"]]},
-  {"id": "breakfast", "title": "Завтрак", "lines": [[[["妈妈", "māma", "мама"], ["，"], ["早上好", "zǎoshang hǎo", "доброе"], ["утро"], ["！"]], "Мама, доброе утро!"], [[["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["吃", "chī", "есть"], ["鱼", "yú", "рыба"], ["吗", "ma", "вопрос"], ["«ли»"], ["？"]], "Хочешь рыбы?"], [[["不", "bù", "нет"], ["，"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["喝", "hē", "пить"], ["水", "shuǐ", "вода"], ["。"]], "Нет, я хочу пить."]]},
-  {"id": "family", "title": "Моя семья", "lines": [[[["我", "wǒ", "я"], ["家", "jiā", "семья"], ["有", "yǒu", "иметь"], ["三", "sān", "три"], ["口", "kǒu", "(счёт"], ["членов"], ["семьи)"], ["人", "rén", "человек"], ["。"]], "В моей семье три человека."], [[["我", "wǒ", "я"], ["爱", "ài", "любить"], ["我的", "wǒ de", "мой"], ["家", "jiā", "семья"], ["。"]], "Я люблю свою семью."], [[["我的", "wǒ de", "мой"], ["家", "jiā", "дом"], ["很", "hěn", "очень"], ["好", "hǎo", "хорошо"], ["。"]], "У меня хорошая семья."]]},
+  {"id": "breakfast", "title": "Завтрак", "lines": [[[["妈妈", "māma", "мама"], ["，"], ["早上好", "zǎoshang hǎo", "доброе утро"], ["！"]], "Мама, доброе утро!"], [[["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["吃", "chī", "есть"], ["鱼", "yú", "рыба"], ["吗", "ma", "вопрос «ли»"], ["？"]], "Хочешь рыбы?"], [[["不", "bù", "нет"], ["，"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["喝", "hē", "пить"], ["水", "shuǐ", "вода"], ["。"]], "Нет, я хочу пить."]]},
+  {"id": "family", "title": "Моя семья", "lines": [[[["我", "wǒ", "я"], ["家", "jiā", "семья"], ["有", "yǒu", "иметь"], ["三", "sān", "три"], ["口", "kǒu", "(счёт членов семьи)"], ["人", "rén", "человек"], ["。"]], "В моей семье три человека."], [[["我", "wǒ", "я"], ["爱", "ài", "любить"], ["我的", "wǒ de", "мой"], ["家", "jiā", "семья"], ["。"]], "Я люблю свою семью."], [[["我的", "wǒ de", "мой"], ["家", "jiā", "дом"], ["很", "hěn", "очень"], ["好", "hǎo", "хорошо"], ["。"]], "У меня хорошая семья."]]},
   {"id": "volcano", "title": "Вулкан", "lines": [[[["你", "nǐ", "ты"], ["看", "kàn", "смотри"], ["，"], ["火山", "huǒshān", "вулкан"], ["！"]], "Смотри, вулкан!"], [[["火山", "huǒshān", "вулкан"], ["很", "hěn", "очень"], ["大", "dà", "большой"], ["。"]], "Вулкан очень большой."], [[["人们", "rénmen", "люди"], ["不", "bù", "не"], ["去", "qù", "ходить"], ["火山口", "huǒshānkǒu", "кратер"], ["。"]], "Люди не ходят к кратеру."]]}
 ];
 /* Seals for the daily chest: a bonus character with a true short note. [char, pinyin, meaning, note] */
@@ -276,3 +276,220 @@ const SEALS = [
   ['梦', 'mèng', 'сон, мечта', 'Сверху 林 — лес, ты его знаешь, снизу 夕 — вечер.'],
   ['茶', 'chá', 'чай', 'Сверху 艹 — трава, внизу похоже на 人 и 木: человек и дерево.']
 ];
+
+/* English version. Language is chosen in the menu (S.opts.lang) and applied at start: content is swapped here, UI text in app.js (tr / L10). */
+const LANG = (() => { try { const s = JSON.parse(localStorage.getItem('hanzi7.v1')); return s && s.opts && s.opts.lang === 'en' ? 'en' : 'ru'; } catch (e) { return 'ru'; } })();
+const EN_DAYS = [
+  ['Nature', 'Characters began as pictures. Today: the 12 oldest pictures.'],
+  ['Numbers and size', 'Sticks, arrows and a person with arms spread wide.'],
+  ['Constructor', 'Put pictures together and get new words.'],
+  ['Family and home', 'A woman, a child, a roof — and words grow out of them.'],
+  ['Body', 'Eye, ear, hand — and what they do together.'],
+  ['Animals and motion', 'Horse, fish, bird — and how we walk.'],
+  ['First phrases', 'Words that already make phrases.']
+];
+const EN_ITEMS = {
+  '人': ['person', 'A person walking: two legs apart.'],
+  '口': ['mouth', 'An open mouth became a little square.'],
+  '日': ['sun, day', 'The sun with a dot in the middle. A circle is hard to paint with a brush, so it became a square.'],
+  '月': ['moon, month', 'A crescent standing upright, two little clouds inside.'],
+  '山': ['mountain', 'Three peaks, the middle one is the highest.'],
+  '水': ['water', 'A stream in the middle and splashes on both sides.'],
+  '火': ['fire', 'A campfire: flames and two sparks.'],
+  '木': ['tree', 'A trunk, branches to the sides and roots below.'],
+  '土': ['earth', 'A sprout above the ground: a short line over a long one.'],
+  '田': ['field', 'A field divided by paths into four beds.'],
+  '雨': ['rain', 'The sky like a roof on top, drops falling below.'],
+  '石': ['stone', 'A square stone lying under a cliff.'],
+  '一': ['one', 'One stick.'],
+  '二': ['two', 'Two sticks, the lower one is longer.'],
+  '三': ['three', 'Three sticks.'],
+  '十': ['ten', 'Two palms crossed — all ten fingers.'],
+  '大': ['big', 'A person spreads their arms: "this big!"'],
+  '小': ['small', 'Three crumbs — something tiny.'],
+  '中': ['middle', 'An arrow hit the exact centre of the target. 中国 — the Middle Kingdom, China.'],
+  '上': ['up, above', 'Something rises above the ground line.'],
+  '下': ['down, below', 'Something sinks below the line.'],
+  '天': ['sky, day', 'Above a big person 大 — the line of the sky.'],
+  '太': ['too (much)', 'Big 大 plus one more dot — that is too much.'],
+  '少': ['few, little', 'A piece cut off from small 小 — very little.'],
+  '林': ['woods', 'Two trees — already a little wood.'],
+  '森': ['forest', 'Three trees — a thick forest.'],
+  '明': ['bright', 'Sun and moon together — bright. 明天 — tomorrow.'],
+  '休': ['rest', 'A person leaning on a tree — resting.'],
+  '炎': ['heat', 'Fire on fire — scorching.'],
+  '从': ['follow', 'One person walks behind another.'],
+  '众': ['crowd', 'Three people — already a crowd.'],
+  '品': ['goods, taste', 'Many mouths tasting the goods.'],
+  '早': ['early, morning', 'The sun rose above a blade of grass — morning.'],
+  '旦': ['dawn', 'The sun above the horizon line.'],
+  '晶': ['sparkle', 'Three suns — everything sparkles.'],
+  '困': ['stuck, sleepy', 'A tree locked in a box — it is stuck.'],
+  '本': ['root, origin', 'A line marks the root of the tree. 日本 — "origin of the sun", Japan.'],
+  '体': ['body', 'The base 本 of a person 人 — the body.'],
+  '女': ['woman', 'A woman kneeling with crossed arms.'],
+  '子': ['child', 'A swaddled baby with little arms spread.'],
+  '好': ['good', 'A mother with a child — that is good. 你好 — hello.'],
+  '母': ['mother', 'A woman with two dots — a mother feeding her baby.'],
+  '父': ['father', 'Two crossed sticks — a father holding a tool.'],
+  '力': ['strength', 'A tense arm with a muscle.'],
+  '男': ['man', 'Strength 力 in the field 田 — a man.'],
+  '门': ['door', 'The two leaves of a door.'],
+  '宀': ['roof (part)', 'The roof of a house. Not a word on its own, but it lives in many characters.'],
+  '安': ['peace, calm', 'A woman under a roof — the home is calm.'],
+  '字': ['character, letter', 'A child under a roof learning characters.'],
+  '家': ['home, family', 'A pig 豕 lives under the roof — the home is prosperous.'],
+  '们': ['plural marker', 'People at the door — there are many of them. 我们 — we.'],
+  '目': ['eye', 'An eye turned upright.'],
+  '耳': ['ear', 'An ear with its curls.'],
+  '手': ['hand', 'A palm with fingers.'],
+  '足': ['foot, leg', 'A knee-square on top, a foot below.'],
+  '心': ['heart', 'A heart with drops around it.'],
+  '自': ['self', 'A nose. Saying "me myself", Chinese people point at their nose.'],
+  '牙': ['tooth', 'A fang with its root.'],
+  '看': ['look, watch', 'A hand shading the eye — looking far away.'],
+  '相': ['mutual', 'I look at the tree, and it looks at me.'],
+  '想': ['think, want', 'Looking 相 with the heart 心 — thinking.'],
+  '闻': ['smell, hear', 'An ear at the door — eavesdropping.'],
+  '见': ['see', 'An eye on little legs: it walks and sees. 再见 — goodbye.'],
+  '马': ['horse', 'A horse with a mane running on hooked legs.'],
+  '鱼': ['fish', 'Head, scaly body and tail.'],
+  '鸟': ['bird', 'A bird with a beak, a wing and a foot.'],
+  '牛': ['cow', 'A cow\'s head with horns.'],
+  '羊': ['sheep', 'A ram\'s head with curled horns.'],
+  '虫': ['insect', 'A bug with a head and legs.'],
+  '鲜': ['fresh', 'Fish and lamb — fresh food.'],
+  '走': ['walk', 'A person taking a big step: the foot is at the bottom.'],
+  '来': ['come', 'An ear of wheat — a gift that came from the sky.'],
+  '去': ['go, leave', 'A person on the earth 土 leaving a cave.'],
+  '出': ['go out', 'A sprout comes out of a hole, and again.'],
+  '入': ['enter', 'An arrow-roof: going inside. 入口 — entrance.'],
+  '我': ['I, me', 'A hand 手 holding a spear 戈 — "I defend myself".'],
+  '你': ['you', 'A person 人 next to you.'],
+  '他': ['he', 'A person 人 and "also" 也 — he.'],
+  '她': ['she', 'A woman 女 and "also" 也 — she.'],
+  '是': ['to be', 'Under the sun 日 — the right path. It is true.'],
+  '不': ['not, no', 'A bird flew into the sky and did not come back.'],
+  '有': ['have', 'A hand holding a piece of meat 月 — I have it.'],
+  '很': ['very', 'A step 彳 and a stubborn look 艮 — very insistent.'],
+  '爱': ['love', 'A hand on top, a roof, and a friend 友 below — love protects a friend.'],
+  '吃': ['eat', 'A mouth 口 asking for food.'],
+  '喝': ['drink', 'A mouth 口 and the sound "he".'],
+  '妈': ['mom', 'A woman 女 + the sound "ma" from horse 马.'],
+  '吗': ['question particle', 'Mouth 口 + "ma" 马: put it at the end of a question.'],
+  '的': ['of (particle)', 'White 白 and a spoon 勺. 我的 — my.']
+};
+const EN_REAL = {
+  '土': 'in ancient times — a lump of earth on its surface.',
+  '十': 'in ancient times just a vertical line, later with a dot in the middle.',
+  '中': 'by a common theory — a pole with flags in the middle of a camp.',
+  '天': 'a person with a big highlighted head; later the head became a line.',
+  '早': 'the exact origin is disputed; "sun above grass" is a memory aid.',
+  '体': 'a simplified form. The full form 體 has "bone" 骨 and a sound part.',
+  '力': 'probably an ancient plough, not an arm.',
+  '们': 'person 亻 + the sound of 门 mén. Doors have nothing to do with it.',
+  '来': 'a picture of an ear of wheat. The meaning "come" was borrowed by sound.',
+  '去': 'the origin is disputed; the cave story is a memory aid.',
+  '出': 'a foot leaving a pit-dwelling.',
+  '入': 'the origin is disputed: an arrowhead or an entrance.',
+  '我': 'a picture of an ancient toothed weapon. The meaning "I" was borrowed by sound.',
+  '她': 'invented in the 1920s to tell "she" from "he" in writing.',
+  '是': 'what the top part showed is not known for sure.',
+  '不': 'by one theory, a flower\'s calyx. The meaning "not" was borrowed by sound.',
+  '爱': 'the full form 愛 had a heart 心 in the middle; simplification removed it.',
+  '很': 'step 彳 + the sound part 艮.',
+  '你': 'person 亻 + the sound part 尔.',
+  '的': 'white 白 + the sound part 勺.',
+  '吃': 'mouth 口 + the sound part 乞 qǐ.',
+  '喝': 'mouth 口 + the sound part 曷 hé.',
+  '妈': 'woman 女 + the sound of 马 mǎ.',
+  '吗': 'mouth 口 + the sound of 马 mǎ.',
+  '闻': 'ear 耳 + the sound of 门 mén.',
+  '想': 'heart 心 + the sound of 相 xiāng.',
+  '字': 'roof 宀 + child 子, which also hints at the sound zǐ.'
+};
+const EN_WORDS = {
+  '人口': 'population', '火山': 'volcano', '山水': 'landscape', '木马': 'wooden horse', '大人': 'adult', '大山': 'big mountain',
+  '上山': 'go up the mountain', '下雨': 'it is raining', '天天': 'every day', '明天': 'tomorrow', '日本': 'Japan', '森林': 'forest',
+  '好人': 'good person', '女人': 'woman', '男人': 'man', '父母': 'parents', '大家': 'everybody', '女子': 'girl', '人们': 'people',
+  '出口': 'exit', '入口': 'entrance', '出来': 'come out', '小心': 'careful!', '小鸟': 'little bird', '手心': 'palm',
+  '你好': 'hello', '我们': 'we', '你们': 'you (plural)', '他们': 'they', '妈妈': 'mom', '我爱你': 'I love you',
+  '你好吗': 'how are you?', '我很好': 'I am fine', '我是人': 'I am a person', '我爱妈妈': 'I love mom', '我的家': 'my home',
+  '她是我妈妈': 'she is my mom', '他不吃鱼': 'he does not eat fish', '你有马吗': 'do you have a horse?',
+  '我想喝水': 'I want to drink water', '明天见': 'see you tomorrow', '大家好': 'hello everyone'
+};
+const EN_SEALS = {
+  '福': ['luck', 'At New Year 福 is hung upside down: "upside down" (倒 dào) sounds like "arrived" (到 dào) — luck has arrived.'],
+  '春': ['spring', 'Chinese New Year is called 春节 — "the Spring Festival".'],
+  '龙': ['dragon', 'In China the dragon is kind: it brings rain to the fields.'],
+  '喜': ['joy', 'At weddings people hang the double sign 囍 — "double happiness".'],
+  '和': ['peace, and', 'On the right is 口 "mouth", which you know. 和平 — "peace".'],
+  '光': ['light', 'Looks like fire above a person: light from a campfire.'],
+  '风': ['wind', '风水 — feng shui, literally "wind and water". You already know 水.'],
+  '花': ['flower', 'On top is 艹 — grass. The lower part 化 (huà) hints at the sound.'],
+  '雪': ['snow', 'On top is 雨 — rain, which you know: snow also falls from the sky.'],
+  '星': ['star', 'On top is 日 — the sun you know. The lower part 生 (shēng) hints at the sound.'],
+  '梦': ['dream', 'On top is 林 — woods, which you know; below is 夕 — evening.'],
+  '茶': ['tea', 'On top is 艹 — grass; below looks like 人 and 木: a person and a tree.']
+};
+/* story token meanings: by word, with per-story overrides "storyId:word" */
+const EN_TOK = {
+  '大': 'big', '山': 'mountain', '小': 'small', '山上': 'on the mountain', '下雨': 'it rains', '雨水': 'rainwater', '下': 'go down',
+  '马': 'horse', '上': 'go up', '小鸟': 'little bird', '出来': 'come out', '我': 'I', '是': 'to be', '人': 'person', '有': 'have',
+  '很': 'very', '爱': 'love', '我的': 'my', '她': 'she', '妈妈': 'mom', '你好': 'hello', '你': 'you', '好': 'good', '吗': 'question particle',
+  '吃': 'eat', '鱼': 'fish', '不': 'not', '想': 'want', '喝': 'drink', '水': 'water', '明天见': 'see you tomorrow', '日': 'sun', '月': 'moon',
+  '火': 'fire', '木': 'tree', '土': 'earth', '石': 'stone', '天上': 'in the sky', '日月': 'sun and moon', '天下': 'under heaven',
+  '山水': 'mountains and rivers', '山中': 'in the mountains', '少': 'few', '早上': 'morning', '天': 'sky', '明': 'bright', '森林': 'forest',
+  '中': 'in', '大家好': 'hello everyone', '父母': 'parents', '子女': 'children', '一家人': 'one family', '家人': 'family members',
+  '安好': 'safe and well', '看': 'look', '小心': 'careful', '家': 'home', '明天': 'tomorrow', '见': 'see', '山下': 'below the mountain',
+  '父': 'father', '去': 'go', '田': 'field', '母': 'mother', '林': 'woods', '出门': 'go out', '牛': 'cow', '羊': 'sheep', '小鱼': 'little fish',
+  '来': 'come', '鸟': 'bird', '早上好': 'good morning', '三': 'three', '口': '(measure word for family members)', '火山': 'volcano',
+  '人们': 'people', '火山口': 'crater',
+  'miss:想': 'miss', 'family:家': 'family', 'fishy:中': 'in', 'fishy:来': 'come', 'fishy:去': 'go', 'volcano:去': 'go to'
+};
+const EN_STORIES = {
+  rain: ['Rain in the mountains', ['A big mountain, a small mountain.', 'It is raining on the mountain.', 'Rainwater runs down the mountain.']],
+  horse: ['Little horse', ['A big horse, a small horse.', 'The little horse climbs the mountain.', 'A little bird flies out!']],
+  myhorse: ['My horse', ['I am a person.', 'I have a horse.', 'The horse is very big.', 'I love my horse.']],
+  mama: ['Mom', ['She is my mom.', 'Mom, hello!', 'How are you?', 'I am fine. I love you!']],
+  fish: ['Fish', ['Do you eat fish?', 'I do not eat fish.', 'I want to drink water.', 'See you tomorrow!']],
+  world: ['Picture of the world', ['Mountains and water.', 'Sun and moon.', 'Fire, tree, earth, stone.']],
+  sky: ['Under the sky', ['In the sky — the sun and the moon.', 'Under the sky — mountains and rivers.', 'There are few people in the mountains.', 'The mountain is big, the person is small.']],
+  forest: ['Morning in the woods', ['Morning, it is getting light.', 'There are few people in the forest.', 'The trees are big, the person is small.']],
+  home: ['One family', ['Hello everyone!', 'Parents and children — one family.', 'All is calm at home.']],
+  look: ['Look!', ['Look, a big mountain!', 'It is raining on the mountain.', 'Careful!']],
+  miss: ['Missing home', ['I miss home.', 'I miss my parents.', 'See you tomorrow!']],
+  farm: ['Below the mountain', ['A family lives below the mountain.', 'Father goes to the field, mother goes to the woods.', 'The children go out to look at the cows and sheep.']],
+  fishy: ['Little fish', ['In the water — a little fish.', 'The little fish swims here and there.', 'A bird watches the fish.', 'Little fish, careful!']],
+  breakfast: ['Breakfast', ['Mom, good morning!', 'Do you want some fish?', 'No, I want to drink water.']],
+  family: ['My family', ['There are three people in my family.', 'I love my family.', 'My family is very good.']],
+  volcano: ['Volcano', ['Look, a volcano!', 'The volcano is very big.', 'People do not go to the crater.']]
+};
+if (LANG === 'en') {
+  DAYS.forEach((d, i) => { if (EN_DAYS[i]) { d.title = EN_DAYS[i][0]; d.intro = EN_DAYS[i][1]; } d.items.forEach(a => { const e = EN_ITEMS[a[0]]; if (e) { a[2] = e[0]; a[3] = e[1]; } }); });
+  Object.keys(REAL).forEach(k => { if (EN_REAL[k]) REAL[k] = EN_REAL[k]; });
+  WORDS.forEach(w => { if (EN_WORDS[w[0]]) w[2] = EN_WORDS[w[0]]; });
+  if (typeof SEALS !== 'undefined') SEALS.forEach(s => { const e = EN_SEALS[s[0]]; if (e) { s[2] = e[0]; s[3] = e[1]; } });
+  STORIES.forEach(st => {
+    const e = EN_STORIES[st.id]; if (e) st.title = e[0];
+    st.lines.forEach((l, i) => { if (e && e[1][i]) l[1] = e[1][i]; l[0].forEach(t => { if (t.length > 2) { const m = EN_TOK[st.id + ':' + t[0]] || EN_TOK[t[0]]; if (m) t[2] = m; } }); });
+  });
+}
+
+/* «Угадай по детали»: new characters whose meaning part (key) the learner can already read. [char, pinyin, ru, en, key] */
+const KEYPARTS = {
+  '氵': ['вода', 'water', '水'], '扌': ['рука', 'hand', '手'], '忄': ['сердце, чувства', 'heart, feelings', '心'], '亻': ['человек', 'person', '人'],
+  '口': ['рот, речь', 'mouth, speech', '口'], '木': ['дерево', 'tree, wood', '木'], '女': ['женщина', 'woman', '女'], '火': ['огонь', 'fire', '火'],
+  '日': ['солнце, время', 'sun, time', '日'], '目': ['глаз', 'eye', '目'], '土': ['земля', 'earth', '土'], '鸟': ['птица', 'bird', '鸟']
+};
+const GUESS = [
+  ['河', 'hé', 'река', 'river', '氵'], ['海', 'hǎi', 'море', 'sea', '氵'], ['洗', 'xǐ', 'мыть', 'wash', '氵'], ['汤', 'tāng', 'суп', 'soup', '氵'],
+  ['打', 'dǎ', 'бить', 'hit', '扌'], ['找', 'zhǎo', 'искать', 'look for', '扌'], ['拍', 'pāi', 'хлопать', 'clap', '扌'],
+  ['快', 'kuài', 'радостный, быстрый', 'happy, fast', '忄'], ['忙', 'máng', 'занятой', 'busy', '忄'], ['情', 'qíng', 'чувство', 'feeling', '忄'],
+  ['住', 'zhù', 'жить', 'live', '亻'], ['信', 'xìn', 'письмо, верить', 'letter, trust', '亻'], ['叫', 'jiào', 'звать', 'call', '口'], ['吹', 'chuī', 'дуть', 'blow', '口'],
+  ['树', 'shù', 'дерево', 'tree', '木'], ['村', 'cūn', 'деревня', 'village', '木'], ['妹', 'mèi', 'младшая сестра', 'younger sister', '女'], ['姐', 'jiě', 'старшая сестра', 'elder sister', '女'],
+  ['灯', 'dēng', 'лампа', 'lamp', '火'], ['烧', 'shāo', 'жечь', 'burn', '火'], ['时', 'shí', 'время', 'time', '日'], ['晚', 'wǎn', 'вечер', 'evening', '日'],
+  ['眼', 'yǎn', 'глаз', 'eye', '目'], ['睡', 'shuì', 'спать', 'sleep', '目'], ['地', 'dì', 'земля', 'ground', '土'], ['场', 'chǎng', 'площадь', 'square, field', '土'], ['鸡', 'jī', 'курица', 'chicken', '鸟']
+];
+/* «Найди отличие»: groups of look-alike course characters */
+const LOOKALIKE = [['人', '入'], ['日', '目', '田'], ['大', '太', '天'], ['木', '本', '林'], ['口', '日'], ['土', '上'], ['子', '字'], ['小', '少'], ['自', '目'], ['牛', '手'], ['鸟', '马']];
