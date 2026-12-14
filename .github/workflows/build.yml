@@ -212,8 +212,8 @@ jobs:
           <title>Иероглифы за неделю</title>
           <script>/* app-engine 1.0.0 */window.APP_CONFIG={"name": "Иероглифы за неделю", "lang": "ru", "tagline": "Китайские иероглифы через картинки: рисунок превращается в знак, знаки складываются в слова. Без интернета.", "data": ["Прогресс обучения — в памяти приложения на телефоне.", "Копии прогресса — в папке Download/Hanzi7, только если вы сами нажмёте «Сохранить копию»."], "permissions": [{"name": "Интернет", "why": "проверить и скачать обновление с GitHub", "github": true}, {"name": "Установка приложений", "why": "поставить скачанное обновление через установщик Android, только после вашего подтверждения", "github": true}], "author": "coitodragon", "color": "#B3261E"};</script>
           <script>
-          /* Hanzi7: English UI if chosen in the menu (read before the engine starts) */
-          try { var s7 = JSON.parse(localStorage.getItem('hanzi7.v1')); if (s7 && s7.opts && s7.opts.lang === 'en') { APP_CONFIG.lang = 'en'; APP_CONFIG.name = 'Chinese characters in a week'; APP_CONFIG.tagline = 'Chinese characters through pictures: a drawing turns into a character, characters build words. Works offline.'; APP_CONFIG.data = ['Learning progress — in the app memory on the phone.', 'Progress backups — in Download/Hanzi7, only when you tap "Save a progress backup".']; APP_CONFIG.permissions = [{ name: 'Internet', why: 'check for and download updates from GitHub', github: true }, { name: 'Install apps', why: 'install a downloaded update through the Android installer, only after you confirm', github: true }]; } } catch (e) { }
+          /* Hanzi7: English UI by default, Russian if chosen in Settings (read before the engine starts) */
+          try { var s7 = JSON.parse(localStorage.getItem('hanzi7.v1')); if (!(s7 && s7.opts && s7.opts.lang === 'ru')) { APP_CONFIG.lang = 'en'; APP_CONFIG.name = 'Chinese characters in a week'; APP_CONFIG.tagline = 'Chinese characters through pictures: a drawing turns into a character, characters build words. Works offline.'; APP_CONFIG.data = ['Learning progress — in the app memory on the phone.', 'Progress backups — in Download/Hanzi7, only when you tap "Save a progress backup".']; APP_CONFIG.permissions = [{ name: 'Internet', why: 'check for and download updates from GitHub', github: true }, { name: 'Install apps', why: 'install a downloaded update through the Android installer, only after you confirm', github: true }]; } } catch (e) { }
           </script>
           <script>
           /* app-engine web part: update bar, toast, "About" screen with principles and privacy policy.
@@ -850,8 +850,8 @@ jobs:
             ['茶', 'chá', 'чай', 'Сверху 艹 — трава, внизу похоже на 人 и 木: человек и дерево.']
           ];
 
-          /* English version. Language is chosen in the menu (S.opts.lang) and applied at start: content is swapped here, UI text in app.js (tr / L10). */
-          const LANG = (() => { try { const s = JSON.parse(localStorage.getItem('hanzi7.v1')); return s && s.opts && s.opts.lang === 'en' ? 'en' : 'ru'; } catch (e) { return 'ru'; } })();
+          /* English version (default; Russian only if S.opts.lang === 'ru', switch in Menu → Settings). Applied at start: content is swapped here, UI text in app.js (tr / L10). */
+          const LANG = (() => { try { const s = JSON.parse(localStorage.getItem('hanzi7.v1')); return s && s.opts && s.opts.lang === 'ru' ? 'ru' : 'en'; } catch (e) { return 'en'; } })();
           const EN_DAYS = [
             ['Nature', 'Characters began as pictures. Today: the 12 oldest pictures.'],
             ['Numbers and size', 'Sticks, arrows and a person with arms spread wide.'],
@@ -1250,7 +1250,7 @@ jobs:
            ['Угадай по детали', 'Guess by the part'], ['Найди отличие', 'Spot the difference'], ['Про что этот знак?', 'What is this character about?'], ['Какой из похожих знаков значит', 'Which of these look-alikes means'],
            ['ключ подсказывает смысл', 'the part hints at the meaning'], ['незнакомый знак — угадай по ключу · 1 мин', 'unknown character — guess by its part · 1 min'], ['похожие знаки · 1 мин', 'look-alike characters · 1 min'],
            ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
-           ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language']
+           ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language'], ['Настройки', 'Settings']
           ];
           const EN_RX = [
            [/Урок (\d+) из (\d+) · День (\d+) · /g, 'Lesson $1 of $2 · Day $3 · '], [/Урок (\d+) из (\d+)/g, 'Lesson $1 of $2'], [/День (\d+) из 7/g, 'Day $1 of 7'], [/День (\d+) пройден!/g, 'Day $1 completed!'],
@@ -1739,6 +1739,13 @@ jobs:
             return s;
           }
           function closeSheet() { const s = document.getElementById('sheet'); if (s) s.remove(); sheetOpen = false; }
+          function openSettings() {
+            sheet(`<div class="row"><h2 class="grow">Настройки</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+              <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
+              <button class="menu-item" data-s="sound">Звук и голос</button>
+              <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
+              <button class="menu-item" data-s="lang" style="min-height:44px;font-size:14px;font-weight:600;color:var(--mut)">${LANG === 'en' ? 'Language: English → Русский' : 'Язык: Русский → English'}</button>`);
+          }
           function openMenu() {
             sheet(`<h2>Меню</h2>
               <button class="menu-item" data-s="path">Все уроки по дням</button>
@@ -1746,10 +1753,7 @@ jobs:
               <button class="menu-item" data-s="stories">Истории</button>
               <button class="menu-item" data-s="words">Слова и фразы</button>
               <button class="menu-item" data-s="seals">Печати из сундука</button>
-              <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
-              <button class="menu-item" data-s="lang">${LANG === 'en' ? 'Language: English → Русский' : 'Язык: Русский → English'}</button>
-              <button class="menu-item" data-s="sound">Звук и голос</button>
-              <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
+              <button class="menu-item" data-s="settings">Настройки</button>
               <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
               <button class="menu-item" data-s="restore">Загрузить копию</button>
               <button class="menu-item" data-s="reset">Начать заново</button>
@@ -1764,13 +1768,14 @@ jobs:
             switch (a) {
               case 'close': closeSheet(); break;
               case 'force': closeSheet(); startLesson(+v); break;
-              case 'goal': S.opts.goal = +v; save(); openMenu(); break;
+              case 'goal': S.opts.goal = +v; save(); openSettings(); break;
+              case 'settings': openSettings(); break;
               case 'list': go('list'); break;
               case 'words': go('words'); break;
               case 'path': go('path'); break;
               case 'stories': go('stories'); break;
               case 'seals': CH = null; CHnew = false; go('chest'); break;
-              case 'py': S.opts.py = S.opts.py === false; save(); closeSheet(); render(); break;
+              case 'py': S.opts.py = S.opts.py === false; save(); render(); openSettings(); break;
               case 'backup': closeSheet(); backup(); break;
               case 'restore': closeSheet(); restore(); break;
               case 'reset': sheet(`<h2>Начать заново?</h2><div class="mut">Весь прогресс сотрётся. Сначала можно сохранить копию.</div>

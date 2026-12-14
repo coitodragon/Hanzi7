@@ -176,7 +176,7 @@ const EN_UI = [
  ['Угадай по детали', 'Guess by the part'], ['Найди отличие', 'Spot the difference'], ['Про что этот знак?', 'What is this character about?'], ['Какой из похожих знаков значит', 'Which of these look-alikes means'],
  ['ключ подсказывает смысл', 'the part hints at the meaning'], ['незнакомый знак — угадай по ключу · 1 мин', 'unknown character — guess by its part · 1 min'], ['похожие знаки · 1 мин', 'look-alike characters · 1 min'],
  ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
- ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language']
+ ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language'], ['Настройки', 'Settings']
 ];
 const EN_RX = [
  [/Урок (\d+) из (\d+) · День (\d+) · /g, 'Lesson $1 of $2 · Day $3 · '], [/Урок (\d+) из (\d+)/g, 'Lesson $1 of $2'], [/День (\d+) из 7/g, 'Day $1 of 7'], [/День (\d+) пройден!/g, 'Day $1 completed!'],
@@ -665,6 +665,13 @@ function sheet(html) {
   return s;
 }
 function closeSheet() { const s = document.getElementById('sheet'); if (s) s.remove(); sheetOpen = false; }
+function openSettings() {
+  sheet(`<div class="row"><h2 class="grow">Настройки</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+    <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
+    <button class="menu-item" data-s="sound">Звук и голос</button>
+    <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
+    <button class="menu-item" data-s="lang" style="min-height:44px;font-size:14px;font-weight:600;color:var(--mut)">${LANG === 'en' ? 'Language: English → Русский' : 'Язык: Русский → English'}</button>`);
+}
 function openMenu() {
   sheet(`<h2>Меню</h2>
     <button class="menu-item" data-s="path">Все уроки по дням</button>
@@ -672,10 +679,7 @@ function openMenu() {
     <button class="menu-item" data-s="stories">Истории</button>
     <button class="menu-item" data-s="words">Слова и фразы</button>
     <button class="menu-item" data-s="seals">Печати из сундука</button>
-    <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
-    <button class="menu-item" data-s="lang">${LANG === 'en' ? 'Language: English → Русский' : 'Язык: Русский → English'}</button>
-    <button class="menu-item" data-s="sound">Звук и голос</button>
-    <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
+    <button class="menu-item" data-s="settings">Настройки</button>
     <button class="menu-item" data-s="backup">Сохранить копию прогресса</button>
     <button class="menu-item" data-s="restore">Загрузить копию</button>
     <button class="menu-item" data-s="reset">Начать заново</button>
@@ -690,13 +694,14 @@ function sheetAct(a, v) {
   switch (a) {
     case 'close': closeSheet(); break;
     case 'force': closeSheet(); startLesson(+v); break;
-    case 'goal': S.opts.goal = +v; save(); openMenu(); break;
+    case 'goal': S.opts.goal = +v; save(); openSettings(); break;
+    case 'settings': openSettings(); break;
     case 'list': go('list'); break;
     case 'words': go('words'); break;
     case 'path': go('path'); break;
     case 'stories': go('stories'); break;
     case 'seals': CH = null; CHnew = false; go('chest'); break;
-    case 'py': S.opts.py = S.opts.py === false; save(); closeSheet(); render(); break;
+    case 'py': S.opts.py = S.opts.py === false; save(); render(); openSettings(); break;
     case 'backup': closeSheet(); backup(); break;
     case 'restore': closeSheet(); restore(); break;
     case 'reset': sheet(`<h2>Начать заново?</h2><div class="mut">Весь прогресс сотрётся. Сначала можно сохранить копию.</div>

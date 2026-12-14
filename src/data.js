@@ -277,8 +277,8 @@ const SEALS = [
   ['茶', 'chá', 'чай', 'Сверху 艹 — трава, внизу похоже на 人 и 木: человек и дерево.']
 ];
 
-/* English version. Language is chosen in the menu (S.opts.lang) and applied at start: content is swapped here, UI text in app.js (tr / L10). */
-const LANG = (() => { try { const s = JSON.parse(localStorage.getItem('hanzi7.v1')); return s && s.opts && s.opts.lang === 'en' ? 'en' : 'ru'; } catch (e) { return 'ru'; } })();
+/* English version (default; Russian only if S.opts.lang === 'ru', switch in Menu → Settings). Applied at start: content is swapped here, UI text in app.js (tr / L10). */
+const LANG = (() => { try { const s = JSON.parse(localStorage.getItem('hanzi7.v1')); return s && s.opts && s.opts.lang === 'ru' ? 'ru' : 'en'; } catch (e) { return 'en'; } })();
 const EN_DAYS = [
   ['Nature', 'Characters began as pictures. Today: the 12 oldest pictures.'],
   ['Numbers and size', 'Sticks, arrows and a person with arms spread wide.'],
