@@ -169,7 +169,7 @@ const EN_UI = [
  ['Приложение читает вслух голосом телефона. Китайский голос нужно один раз скачать: Настройки → Синтез речи (Text-to-speech) → Google → Установить голосовые данные → Китайский (Мандарин). Это бесплатно.', 'The app reads aloud with the phone\'s voice. Download a Chinese voice once: Settings → Text-to-speech → Google → Install voice data → Chinese (Mandarin). It is free.'],
  ['Китайский голос нужно один раз скачать: на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → Китайский (Китай материковый). Это бесплатно.', 'Download a Chinese voice once: on iPhone — Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland). It is free.'],
  ['Открыть настройки голоса', 'Open voice settings'], ['Голос для иероглифов', 'Voice for characters'], ['Женский', 'Female'], ['Мужской', 'Male'], ['Разные', 'Mixed'], ['Голос телефона', 'Phone voice'],
- ['Живые записи носителей (Tone Perfect, Университет штата Мичиган). Слова и фразы читает голос телефона.', 'Real recordings of native speakers (Tone Perfect, Michigan State University). Words and phrases are read by the phone\'s voice.'],
+ ['Живые записи носителей: иероглифы — Tone Perfect (Университет штата Мичиган), слова и фразы — Audio-CMN (Yue Tan). Истории читает голос телефона.', 'Real recordings of native speakers: characters — Tone Perfect (Michigan State University), words and phrases — Audio-CMN (Yue Tan). Stories are read by the phone\'s voice.'],
  ['Записи голосов:', 'Voice recordings:'],
  ['Записи распространяются по лицензии', 'The recordings are distributed under the'], ['используются с разрешения авторов в бесплатном некоммерческом приложении. Для приложения записи переведены в моно MP3 48 кбит/с, голоса FV1, FV2, MV1, MV2.', 'used with the authors\' permission in a free non-commercial app. For the app the recordings were converted to mono MP3 48 kbit/s, voices FV1, FV2, MV1, MV2.'], ['Послушать', 'Listen'], ['Произношение сразу', 'Pronounce right away'], ['иероглиф звучит при показе карточки', 'the character is spoken when a card opens'],
  ['Верный ответ', 'Correct answer'], ['перебор гучжэна вверх', 'rising guzheng notes'], ['Ошибка', 'Mistake'], ['мягкий низкий тон', 'soft low tone'], ['Кисть', 'Brush'], ['тихий шорох, когда черта засчитана', 'quiet rustle when a stroke counts'],
@@ -721,7 +721,8 @@ function sheetAct(a, v) {
       <div class="small">Рисунки и тексты — собственные. Порядок черт: данные Make Me a Hanzi (Shaunak Kishore) и hanzi-writer-data (David Chanin), получены из шрифтов Arphic Technology и распространяются по лицензии ARPHIC PUBLIC LICENSE:</div>
       <pre style="white-space:pre-wrap;font-size:11px;max-height:45vh;overflow:auto;background:#fff;border-radius:12px;padding:10px;margin:0">${ARPHIC_LICENSE.replace(/</g, '&lt;')}</pre>
       <div class="small">Записи голосов: Catherine Ryu, Mandarin Tone Perception &amp; Production Team, and Michigan State University Libraries. Tone Perfect: Multimodal Database for Mandarin Chinese. https://tone.lib.msu.edu/ — Tone Perfect MP3 Dataset. Michigan State University Libraries. East Lansing, MI. https://listings.lib.msu.edu/toneperfect/ (accessed December 15, 2026).</div>
-      <div class="small">Записи распространяются по лицензии Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/ — используются с разрешения авторов в бесплатном некоммерческом приложении. Для приложения записи переведены в моно MP3 48 кбит/с, голоса FV1, FV2, MV1, MV2.</div>`); break;
+      <div class="small">Записи распространяются по лицензии Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/ — используются с разрешения авторов в бесплатном некоммерческом приложении. Для приложения записи переведены в моно MP3 48 кбит/с, голоса FV1, FV2, MV1, MV2.</div>
+      <div class="small">Записи слов и фраз: Audio-CMN (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez — https://github.com/hugolpz/audio-cmn. Лицензия Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ — переведены в моно MP3 48 кбит/с; фразы, которых нет целиком, составлены из записей отдельных слов подряд.</div>`); break;
   }
 }
 
@@ -893,17 +894,23 @@ function webVoices() {
 }
 if (!HAS && ttsState === 0) { webVoices(); try { speechSynthesis.onvoiceschanged = webVoices; } catch (e) { } }
 window.onTts = function (st) { ttsState = +st; };
-/* Recorded voices (Tone Perfect, MSU): one syllable per character, played from audio/. Words and phrases use the phone's voice. */
+/* Recorded voices: single characters — Tone Perfect (MSU); words and phrases — Audio-CMN (Yue Tan). Played from audio/. Anything else uses the phone's voice. */
 const VOX = { f: ['FV1'], m: ['MV1'], mix: ['FV1', 'FV2', 'MV1', 'MV2'] };
 function voxMode() { return S.opts.vox || 'f'; }
 function hasRec(t) { return voxMode() !== 'tts' && typeof SYL !== 'undefined' && !!SYL[t]; }
 let recAudio = null, recLast = '';
+function wordFile(t) { return 'w_' + Array.from(t).map(c => c.codePointAt(0).toString(16)).join('-'); }
+function hasWordRec(t) { return voxMode() !== 'tts' && typeof WREC !== 'undefined' && WREC.has(t); }
 function playRec(t, slow) {
-  const vs = VOX[voxMode()] || VOX.f;
-  let v = vs[Math.floor(Math.random() * vs.length)];
-  if (vs.length > 1 && v === recLast) v = vs[(vs.indexOf(v) + 1) % vs.length];
-  recLast = v;
-  const name = SYL[t] + '_' + v;
+  let name;
+  if (hasWordRec(t)) name = wordFile(t);
+  else {
+    const vs = VOX[voxMode()] || VOX.f;
+    let v = vs[Math.floor(Math.random() * vs.length)];
+    if (vs.length > 1 && v === recLast) v = vs[(vs.indexOf(v) + 1) % vs.length];
+    recLast = v;
+    name = SYL[t] + '_' + v;
+  }
   if (HAS) { try { return !!(Android.playSyl && Android.playSyl(name, !!slow)); } catch (e) { return false; } }
   try {
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { }
@@ -916,7 +923,7 @@ function playRec(t, slow) {
   } catch (e) { return false; }
 }
 function speak(t, auto, slow) {
-  if (hasRec(t) && playRec(t, slow)) return;
+  if ((hasRec(t) || hasWordRec(t)) && playRec(t, slow)) return;
   if (HAS) {
     if (!Android.speak) { if (!auto) toast('Звук появится после обновления'); return; }
     try { ttsState = +Android.ttsState(); } catch (e) { }
@@ -982,7 +989,7 @@ function soundSheet() {
   sheet(`<div class="row"><h2 class="grow">Звук и голос</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
     <div class="small mut" style="margin:4px 2px">Голос для иероглифов</div>
     <div class="row" style="flex-wrap:wrap;gap:6px">${[['f', 'Женский'], ['m', 'Мужской'], ['mix', 'Разные'], ['tts', 'Голос телефона']].map(([k, t]) => `<button class="btn${voxMode() === k ? '' : ' ghost'}" style="flex:1 1 40%;margin:0" data-s="vox" data-v="${k}">${t}</button>`).join('')}</div>
-    <div class="small mut" style="margin:2px 2px 8px">Живые записи носителей (Tone Perfect, Университет штата Мичиган). Слова и фразы читает голос телефона.</div>
+    <div class="small mut" style="margin:2px 2px 8px">Живые записи носителей: иероглифы — Tone Perfect (Университет штата Мичиган), слова и фразы — Audio-CMN (Yue Tan). Истории читает голос телефона.</div>
     ${row('snd', 'Произношение сразу', 'иероглиф звучит при показе карточки', S.opts.snd !== false)}
     ${row('ok', 'Верный ответ', 'перебор гучжэна вверх', o.ok !== false)}
     ${row('bad', 'Ошибка', 'мягкий низкий тон', o.bad !== false)}
