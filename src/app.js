@@ -168,7 +168,10 @@ const EN_UI = [
  ['Звук появится после обновления', 'Sound will come with the next update'], ['На телефоне нет синтеза речи', 'This phone has no text-to-speech'], ['Этот браузер не умеет читать вслух', 'This browser cannot read aloud'], ['Нужен китайский голос', 'A Chinese voice is needed'],
  ['Приложение читает вслух голосом телефона. Китайский голос нужно один раз скачать: Настройки → Синтез речи (Text-to-speech) → Google → Установить голосовые данные → Китайский (Мандарин). Это бесплатно.', 'The app reads aloud with the phone\'s voice. Download a Chinese voice once: Settings → Text-to-speech → Google → Install voice data → Chinese (Mandarin). It is free.'],
  ['Китайский голос нужно один раз скачать: на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → Китайский (Китай материковый). Это бесплатно.', 'Download a Chinese voice once: on iPhone — Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland). It is free.'],
- ['Открыть настройки голоса', 'Open voice settings'], ['Послушать', 'Listen'], ['Произношение сразу', 'Pronounce right away'], ['иероглиф звучит при показе карточки', 'the character is spoken when a card opens'],
+ ['Открыть настройки голоса', 'Open voice settings'], ['Голос для иероглифов', 'Voice for characters'], ['Женский', 'Female'], ['Мужской', 'Male'], ['Разные', 'Mixed'], ['Голос телефона', 'Phone voice'],
+ ['Живые записи носителей (Tone Perfect, Университет штата Мичиган). Слова и фразы читает голос телефона.', 'Real recordings of native speakers (Tone Perfect, Michigan State University). Words and phrases are read by the phone\'s voice.'],
+ ['Записи голосов:', 'Voice recordings:'],
+ ['Записи распространяются по лицензии', 'The recordings are distributed under the'], ['используются с разрешения авторов в бесплатном некоммерческом приложении. Для приложения записи переведены в моно MP3 48 кбит/с, голоса FV1, FV2, MV1, MV2.', 'used with the authors\' permission in a free non-commercial app. For the app the recordings were converted to mono MP3 48 kbit/s, voices FV1, FV2, MV1, MV2.'], ['Послушать', 'Listen'], ['Произношение сразу', 'Pronounce right away'], ['иероглиф звучит при показе карточки', 'the character is spoken when a card opens'],
  ['Верный ответ', 'Correct answer'], ['перебор гучжэна вверх', 'rising guzheng notes'], ['Ошибка', 'Mistake'], ['мягкий низкий тон', 'soft low tone'], ['Кисть', 'Brush'], ['тихий шорох, когда черта засчитана', 'quiet rustle when a stroke counts'],
  ['Конец урока', 'End of lesson'], ['мелодия из пяти нот', 'a five-note melody'], ['Проверить голос', 'Test the voice'], ['Копия сохранена', 'Backup saved'], ['Не удалось сохранить', 'Could not save'],
  ['Файл не прочитан', 'File not read'], ['Прогресс загружен', 'Progress loaded'], ['Это не копия прогресса этого приложения', 'This is not a progress backup of this app'],
@@ -293,7 +296,7 @@ function pathView() {
 }
 
 /* ---------- lesson & review sessions ---------- */
-function soundOn() { return S.opts.snd !== false && ttsState !== 3 && ttsState !== 2; }
+function soundOn() { return S.opts.snd !== false; } // speak() itself stays silent when there is no voice
 function pickKind(x) {
   return x.parts ? (Math.random() < .6 ? 'build' : 'char') : (Math.random() < .5 ? 'meaning' : 'char');
 }
@@ -712,10 +715,13 @@ function sheetAct(a, v) {
     case 'lang': S.opts.lang = LANG === 'en' ? 'ru' : 'en'; save(); location.reload(); break;
     case 'tg': if (v === 'snd') S.opts.snd = S.opts.snd === false; else { S.opts.sfx = S.opts.sfx || {}; S.opts.sfx[v] = S.opts.sfx[v] === false; if (S.opts.sfx[v] !== false) sfx(v); } save(); soundSheet(); break;
     case 'testVoice': closeSheet(); speak('你好'); break;
+    case 'vox': S.opts.vox = v; save(); soundSheet(); if (v !== 'tts') speak('好'); break;
     case 'installVoice': closeSheet(); if (HAS && Android.installVoice) Android.installVoice(); break;
     case 'lic': sheet(`<div class="row"><h2 class="grow">Лицензии</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
       <div class="small">Рисунки и тексты — собственные. Порядок черт: данные Make Me a Hanzi (Shaunak Kishore) и hanzi-writer-data (David Chanin), получены из шрифтов Arphic Technology и распространяются по лицензии ARPHIC PUBLIC LICENSE:</div>
-      <pre style="white-space:pre-wrap;font-size:11px;max-height:45vh;overflow:auto;background:#fff;border-radius:12px;padding:10px;margin:0">${ARPHIC_LICENSE.replace(/</g, '&lt;')}</pre>`); break;
+      <pre style="white-space:pre-wrap;font-size:11px;max-height:45vh;overflow:auto;background:#fff;border-radius:12px;padding:10px;margin:0">${ARPHIC_LICENSE.replace(/</g, '&lt;')}</pre>
+      <div class="small">Записи голосов: Catherine Ryu, Mandarin Tone Perception &amp; Production Team, and Michigan State University Libraries. Tone Perfect: Multimodal Database for Mandarin Chinese. https://tone.lib.msu.edu/ — Tone Perfect MP3 Dataset. Michigan State University Libraries. East Lansing, MI. https://listings.lib.msu.edu/toneperfect/ (accessed December 15, 2026).</div>
+      <div class="small">Записи распространяются по лицензии Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/ — используются с разрешения авторов в бесплатном некоммерческом приложении. Для приложения записи переведены в моно MP3 48 кбит/с, голоса FV1, FV2, MV1, MV2.</div>`); break;
   }
 }
 
@@ -887,7 +893,30 @@ function webVoices() {
 }
 if (!HAS && ttsState === 0) { webVoices(); try { speechSynthesis.onvoiceschanged = webVoices; } catch (e) { } }
 window.onTts = function (st) { ttsState = +st; };
+/* Recorded voices (Tone Perfect, MSU): one syllable per character, played from audio/. Words and phrases use the phone's voice. */
+const VOX = { f: ['FV1'], m: ['MV1'], mix: ['FV1', 'FV2', 'MV1', 'MV2'] };
+function voxMode() { return S.opts.vox || 'f'; }
+function hasRec(t) { return voxMode() !== 'tts' && typeof SYL !== 'undefined' && !!SYL[t]; }
+let recAudio = null, recLast = '';
+function playRec(t, slow) {
+  const vs = VOX[voxMode()] || VOX.f;
+  let v = vs[Math.floor(Math.random() * vs.length)];
+  if (vs.length > 1 && v === recLast) v = vs[(vs.indexOf(v) + 1) % vs.length];
+  recLast = v;
+  const name = SYL[t] + '_' + v;
+  if (HAS) { try { return !!(Android.playSyl && Android.playSyl(name, !!slow)); } catch (e) { return false; } }
+  try {
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { }
+    if (recAudio) recAudio.pause();
+    recAudio = new Audio('audio/' + name + '.mp3');
+    recAudio.preservesPitch = true; recAudio.webkitPreservesPitch = true;
+    recAudio.playbackRate = slow ? .6 : 1;
+    const p = recAudio.play(); if (p && p.catch) p.catch(() => { });
+    return true;
+  } catch (e) { return false; }
+}
 function speak(t, auto, slow) {
+  if (hasRec(t) && playRec(t, slow)) return;
   if (HAS) {
     if (!Android.speak) { if (!auto) toast('Звук появится после обновления'); return; }
     try { ttsState = +Android.ttsState(); } catch (e) { }
@@ -910,7 +939,7 @@ function spk(t, inline) {
   return `<button class="spk${inline ? ' inl' : ''}" data-a="say" data-v="${t}" aria-label="Послушать">${ICON.sound}</button>`;
 }
 function autoSay() {
-  if (S.opts.snd === false || ttsState === 2 || ttsState === 3) return;
+  if (S.opts.snd === false) return;
   if (screen === 'lesson' && L && L.i < L.q.length) {
     const st = L.q[L.i];
     if (st.t === 'card' || (st.t === 'q' && L.ans)) speak(st.ch, true);
@@ -951,6 +980,9 @@ function soundSheet() {
   const o = S.opts.sfx || {};
   const row = (k, t, d, on) => `<button class="menu-item toggle" data-s="tg" data-v="${k}" role="switch" aria-checked="${on}"><span class="grow"><b>${t}</b><br><span class="small mut">${d}</span></span><span class="sw${on ? ' on' : ''}"><i></i></span></button>`;
   sheet(`<div class="row"><h2 class="grow">Звук и голос</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+    <div class="small mut" style="margin:4px 2px">Голос для иероглифов</div>
+    <div class="row" style="flex-wrap:wrap;gap:6px">${[['f', 'Женский'], ['m', 'Мужской'], ['mix', 'Разные'], ['tts', 'Голос телефона']].map(([k, t]) => `<button class="btn${voxMode() === k ? '' : ' ghost'}" style="flex:1 1 40%;margin:0" data-s="vox" data-v="${k}">${t}</button>`).join('')}</div>
+    <div class="small mut" style="margin:2px 2px 8px">Живые записи носителей (Tone Perfect, Университет штата Мичиган). Слова и фразы читает голос телефона.</div>
     ${row('snd', 'Произношение сразу', 'иероглиф звучит при показе карточки', S.opts.snd !== false)}
     ${row('ok', 'Верный ответ', 'перебор гучжэна вверх', o.ok !== false)}
     ${row('bad', 'Ошибка', 'мягкий низкий тон', o.bad !== false)}
