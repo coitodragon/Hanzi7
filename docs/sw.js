@@ -1,5 +1,5 @@
 // Офлайн-режим: приложение кешируется при первом открытии.
-const CACHE = 'hanzi7-v9';
+const CACHE = 'hanzi7-v10';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
