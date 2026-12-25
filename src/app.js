@@ -15,6 +15,8 @@ function blank() { return { v: 1, items: {}, days: {}, streak: { last: 0, n: 0 }
 function valid(s) { return s && s.v === 1 && typeof s.items === 'object' && typeof s.days === 'object'; }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) return Object.assign(blank(), s); } catch (e) { } return blank(); }
 let S = load();
+/* 25.12: five seals became course characters — swap them for new ones, keeping what was collected */
+if (S.seals && !S.sealsV2) { const sw = { '喜': '竹', '和': '梅', '花': '兰', '星': '菊', '茶': '虎' }; S.seals = S.seals.map(c => sw[c] || c); S.sealsV2 = 1; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 function today() { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); }
 function rec(ch) { return S.items[ch] || (S.items[ch] = { box: 0, due: 0, r: 0, w: 0 }); }
@@ -172,7 +174,10 @@ const EN_UI = [
  ['Новая печать · +15 очков', 'New seal · +15 points'], ['Печати из сундука', 'Seals from the chest'], ['Коллекция печатей', 'Seal collection'], ['Каждый день — 3 задания. Все выполнены — сундук с новой печатью.', 'Every day — 3 quests. Complete them all for a chest with a new seal.'],
  ['Забрать', 'Collect'], ['Печати', 'Seals'], ['Все уроки', 'All lessons'], ['Пока нечего повторять', 'Nothing to review yet'], ['Тренировка', 'Practice'], ['Повторение', 'Review'],
  ['новых знака · 3 минуты', 'new characters · 3 minutes'], ['новых знаков · 3 минуты', 'new characters · 3 minutes'], ['новый знак · 3 минуты', 'new character · 3 minutes'],
- ['Уже знаю этот знак', 'I already know this one'], ['ты узнаёшь', 'you recognise'], ['Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.', 'Tap a character to open its card, or "Review topic" to practise without changing your schedule.'], ['Отлично — этот знак пропускаем', 'Great — skipping this one'], ['Исправь ошибки', 'Fix your mistakes'], ['знаки, где ты ошибся · быстрый урок', 'characters you got wrong · a quick round'],
+ ['Уже знаю этот знак', 'I already know this one'], ['Лестница пройдена', 'Ladder finished'], ['Лестница', 'Ladder'], ['всё сложнее · 3 жизни', 'harder and harder · 3 lives'], ['Тоны', 'Tones'], ['проведи линию тона пальцем', 'swipe the tone line'],
+ ['Вставь знак', 'Fill the gap'], ['пропуск в слове · 1 мин', 'missing character in a word · 1 min'], ['откроется после 3 слов', 'opens after 3 words'], ['Нужно хотя бы 3 открытых слова', 'You need at least 3 open words'],
+ ['Какой тон? Проведи линию пальцем', 'Which tone? Swipe the line'], ['Какой знак пропущен?', 'Which character is missing?'], ['Что значит этот знак?', 'What does this character mean?'], ['Новый рекорд!', 'New record!'],
+ ['верных ответов', 'right answers'], ['рекорд', 'record'], ['Ступень', 'Step'], ['ступень', 'step'], ['Жизни', 'Lives'], ['ты узнаёшь', 'you recognise'], ['Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.', 'Tap a character to open its card, or "Review topic" to practise without changing your schedule.'], ['Отлично — этот знак пропускаем', 'Great — skipping this one'], ['Исправь ошибки', 'Fix your mistakes'], ['знаки, где ты ошибся · быстрый урок', 'characters you got wrong · a quick round'],
  ['подсказывает звук', 'hints at the sound'], ['подсказывает смысл', 'hints at the meaning'], ['Семья', 'Family'], ['знаешь', 'you know'],
  ['знаков в обычном тексте', 'of the characters in everyday text'], ['Ты узнаёшь', 'You recognise'], ['после всех наборов будет', 'after all sets'], ['заморозка серии', 'streak freeze'], ['заморозки серии', 'streak freezes'],
  ['Пропущенный день закрыла заморозка — серия цела!', 'A streak freeze covered the missed day — your streak is safe!'], ['Неделя серии — держи заморозку: один пропуск не сбросит серию', 'A week in a row — here is a streak freeze: one missed day will not break your streak'],
@@ -224,7 +229,7 @@ const EN_RX = [
  [/Ещё (\d+) \S+ впереди · (\d+) \S+/g, '$1 more sets ahead · $2 characters'], [/Ещё (\d+) очков — и серия продолжится/g, '$1 more points to keep your streak'],
  [/Новая история «([^»]*)» откроется через (\d+) \S+/g, 'New story "$1" opens in $2 more characters'], [/Открыта история «([^»]*)»!/g, 'Story "$1" unlocked!'],
  [/откроется через (\d+) \S+/g, 'opens in $1 more characters'], [/Цель дня: (\d+) из (\d+) очков/g, 'Daily goal: $1 of $2 points'], [/Цель дня: (\d+) очков/g, 'Daily goal: $1 points'],
- [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons']
+ [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons'], [/(\d)-й тон/g, 'tone $1'], [/Какой знак значит «([^»]*)»\?/g, 'Which character means "$1"?']
 ];
 const EN_RX2 = [[/ из /g, ' of '], [/«/g, '"'], [/»/g, '"'], [/(\d+) с(?![А-Яа-яЁё])/g, '$1 s']];
 const EN_W = { 'день': 'day', 'дня': 'days', 'дней': 'days', 'знак': 'character', 'знака': 'characters', 'знаков': 'characters', 'иероглиф': 'character', 'иероглифа': 'characters', 'иероглифов': 'characters',
@@ -247,6 +252,7 @@ function render() {
   $app.firstElementChild && $app.firstElementChild.classList.add('fade');
   bind();
   pad = null;
+  if (screen === 'game' && GM && GM.q && (GM.q.sub || GM.kind) === 'tone') initTonePad();
   if (screen !== 'blitz' && BZ && BZ.timer) { clearInterval(BZ.timer); BZ.timer = null; }
   autoSay();
 }
@@ -276,7 +282,10 @@ function home() {
     <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
     <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button>
     <button class="tile" data-a="guess" ${can ? '' : 'disabled'}><b>Угадай по детали</b><span>${can ? 'незнакомый знак — угадай по ключу · 1 мин' : 'откроется после 5 знаков'}</span></button>
-    <button class="tile" data-a="look" ${lkGroups().length >= 2 ? '' : 'disabled'}><b>Найди отличие</b><span>${lkGroups().length >= 2 ? 'похожие знаки · 1 мин' : 'откроется после 2 пар похожих выученных знаков'}</span></button></div>`;
+    <button class="tile" data-a="look" ${lkGroups().length >= 2 ? '' : 'disabled'}><b>Найди отличие</b><span>${lkGroups().length >= 2 ? 'похожие знаки · 1 мин' : 'откроется после 2 пар похожих выученных знаков'}</span></button>
+    <button class="tile" data-a="ladder" ${can ? '' : 'disabled'}><b>Лестница</b><span>${can ? (S.best && S.best.ladder ? 'рекорд: ' + S.best.ladder : 'всё сложнее · 3 жизни') : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="tone" ${can ? '' : 'disabled'}><b>Тоны</b><span>${can ? 'проведи линию тона пальцем' : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="cloze" ${clozeWords().length >= 3 ? '' : 'disabled'}><b>Вставь знак</b><span>${clozeWords().length >= 3 ? 'пропуск в слове · 1 мин' : 'откроется после 3 слов'}</span></button></div>`;
   const read = S.read || {}, open = STORIES.filter(storyOpen), sd = storyOfDay(), next = STORIES.find(t => !storyOpen(t));
   const nextTxt = next ? `Новая история «${next.title}» откроется через ${storyNeed(next)} ${plural(storyNeed(next), 'знак', 'знака', 'знаков')}` : 'Ты открыл все истории!';
   const story = sd
@@ -500,6 +509,9 @@ function act(a, v, el) {
     case 'blitz': startBlitz(); break;
     case 'guess': startGame('guess'); break;
     case 'look': startGame('look'); break;
+    case 'cloze': startGame('cloze'); break;
+    case 'tone': startGame('tone'); break;
+    case 'ladder': startGame('ladder'); break;
     case 'gpick': gameAnswer(v); break;
     case 'gnext': gameNext(); break;
     case 'part': { const [c, of] = v.split('|'), y = BY[c], k = KEYPARTS[c], sn = SOUND[of] && SOUND[of][0] === c;
@@ -675,7 +687,38 @@ function storiesView() {
 /* ---------- «Угадай по детали» and «Найди отличие»: 8 quick questions ---------- */
 let GM = null;
 function lkGroups() { return LOOKALIKE.filter(g => g.filter(isLearned).length >= 2); }
+const NO_TONE = new Set(['的', '吗', '们', '了', '呢', '吧', '么', '着']);
+function toneable() { return ALL.filter(x => isLearned(x.ch) && !NO_TONE.has(x.ch) && toneNum(x.py) >= 1 && toneNum(x.py) <= 4 && Array.from(x.py).filter(c => /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(c)).length === 1); }
+/* «Вставь знак»: open words (all characters learned) with a missing character */
+function clozeWords() { return WORDS.filter(w => Array.from(w[0]).length >= 2 && wordOpen(w) && Array.from(w[0]).some(c => BY[c])); }
+function clozeQ() {
+  const ws = clozeWords(); if (!ws.length) return null;
+  const w = ws[Math.floor(Math.random() * ws.length)], cs = Array.from(w[0]);
+  const idx = shuffle(cs.map((c, i) => i).filter(i => BY[cs[i]]))[0], ch = cs[idx];
+  const makes = c => WORDS.some(v => v[0] === cs.map((d, i) => i === idx ? c : d).join(''));
+  const look = (LOOKALIKE.find(g => g.indexOf(ch) >= 0) || []).filter(c => c !== ch && isLearned(c));
+  const rest = shuffle(ALL.filter(y => y.ch !== ch && isLearned(y.ch)).map(y => y.ch));
+  const opts = [];
+  for (const c of look.concat(rest)) { if (opts.length >= 3) break; if (opts.indexOf(c) < 0 && !makes(c)) opts.push(c); }
+  return { kind: 'cloze', ch: ch, word: w, idx: idx, opts: shuffle(opts.concat([ch])) };
+}
+function toneQ() { const xs = toneable(); if (!xs.length) return null; const x = xs[Math.floor(Math.random() * xs.length)]; return { kind: 'tone', ch: x.ch, py: x.py, tone: toneNum(x.py), opts: ['1', '2', '3', '4'] }; }
+function ladderQ() {
+  /* every 5 right answers the step gets harder: meaning → character → look-alikes → missing character → tone → mix */
+  const lv = Math.floor(GM.ok / 5), order = ['meaning', 'char', 'look', 'cloze', 'tone'];
+  let k = lv < order.length ? order[lv] : order[Math.floor(Math.random() * order.length)];
+  if (k === 'look' && !lkGroups().length) k = 'char';
+  if (k === 'cloze' && clozeWords().length < 3) k = 'char';
+  if (k === 'cloze') { const q = clozeQ(); if (q) return Object.assign(q, { sub: 'cloze' }); k = 'char'; }
+  if (k === 'tone') { const q = toneQ(); if (q) return Object.assign(q, { sub: 'tone' }); k = 'char'; }
+  if (k === 'look') return Object.assign(gq('look'), { sub: 'look' });
+  const pool = ALL.filter(x => isLearned(x.ch)), x = pool[Math.floor(Math.random() * pool.length)];
+  return { sub: k, ch: x.ch, py: x.py, mean: x.ru, opts: optionsFor(x, 4).map(y => y.ch) };
+}
 function gq(kind) {
+  if (kind === 'cloze') return clozeQ();
+  if (kind === 'tone') return toneQ();
+  if (kind === 'ladder') return ladderQ();
   if (kind === 'guess') {
     const pool = GUESS.filter(g => !BY[g[0]]), src = pool.length >= 3 ? pool : GUESS, g = src[Math.floor(Math.random() * src.length)], key = g[4];
     const others = shuffle(Object.keys(KEYPARTS).filter(k => k !== key)).slice(0, 2);
@@ -686,30 +729,73 @@ function gq(kind) {
 }
 function startGame(kind) {
   if (kind === 'look' && lkGroups().length < 2) { toast('Нужно хотя бы 5 выученных знаков'); return; }
-  GM = { kind: kind, n: 0, total: 8, ok: 0, q: null, ans: null, xp: 0 }; GM.q = gq(kind); go('game');
+  if (kind === 'cloze' && clozeWords().length < 3) { toast('Нужно хотя бы 3 открытых слова'); return; }
+  if ((kind === 'tone' || kind === 'ladder') && learnedCount() < 5) { toast('Нужно хотя бы 5 выученных знаков'); return; }
+  GM = { kind: kind, n: 0, total: kind === 'ladder' ? Infinity : 8, ok: 0, q: null, ans: null, xp: 0, lives: 3 }; GM.q = gq(kind); go('game');
 }
+function gmRight() { const q = GM.q, k = q.sub || GM.kind; return GM.kind === 'guess' ? q.key : k === 'tone' ? String(q.tone) : q.ch; }
 function gameAnswer(v) {
   if (!GM || GM.ans) return;
-  const right = GM.kind === 'guess' ? GM.q.key : GM.q.ch, ok = v === right;
+  const right = gmRight(), ok = v === right;
   GM.ans = { pick: v, ok: ok }; sfx(ok ? 'ok' : 'bad');
-  if (ok) { GM.ok++; GM.xp++; addXP(1); }
+  if (ok) { GM.ok++; GM.xp++; addXP(1); } else if (GM.kind === 'ladder') GM.lives--;
+  if (!ok && BY[GM.q.ch]) missAdd(GM.q.ch);
+  if (GM.kind === 'tone' || (GM.q.sub === 'tone')) speak(GM.q.ch, true);
   render();
 }
 function gameNext() {
   GM.n++; GM.ans = null;
-  if (GM.n >= GM.total) { GM.over = true; GM.xp += 5; addXP(5); sfx('done'); }
+  if (GM.kind === 'ladder' && GM.lives <= 0) {
+    GM.over = true; GM.step = Math.floor(GM.ok / 5) + 1; S.best = S.best || {}; GM.rec = GM.ok > (S.best.ladder || 0); if (GM.rec) S.best.ladder = GM.ok;
+    GM.xp += 5; addXP(5); sfx('done'); save();
+  } else if (GM.n >= GM.total) { GM.over = true; GM.xp += 5; addXP(5); sfx('done'); }
   else GM.q = gq(GM.kind);
   render();
 }
+const TONE_D = ['', 'M5 8H35', 'M5 27L35 6', 'M5 13Q14 30 22 28Q30 26 35 7', 'M5 6L35 28'];
+function toneIcon(t) { return `<svg viewBox="0 0 40 34" width="54" height="44" aria-hidden="true"><path d="${TONE_D[t]}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`; }
+/* tone by sight: swipe the tone line with a finger (or tap a button) */
+function initTonePad() {
+  const el = document.getElementById('tonePad'); if (!el || GM.ans) return;
+  let pts = null;
+  const xy = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  el.onpointerdown = e => { pts = [xy(e)]; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => { if (pts) { pts.push(xy(e)); const c = el.querySelector('path'); if (c) c.setAttribute('d', 'M' + pts.map(p => p[0].toFixed(0) + ' ' + p[1].toFixed(0)).join(' L')); } };
+  el.onpointerup = () => {
+    if (!pts || pts.length < 4) { pts = null; return; }
+    const a = pts[0], b = pts[pts.length - 1], h = el.clientHeight, low = Math.max(...pts.map(p => p[1]));
+    const rise = (a[1] - b[1]) / h, dip = (low - Math.max(a[1], b[1])) / h;
+    const t = dip > 0.12 && rise > -0.15 ? 3 : Math.abs(rise) < 0.15 ? 1 : rise > 0 ? 2 : 4;
+    pts = null; gameAnswer(String(t));
+  };
+}
 function gameView() {
-  const title = GM.kind === 'guess' ? 'Угадай по детали' : 'Найди отличие';
-  const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button><h2 class="grow">${title}</h2><b class="mut">${Math.min(GM.n + 1, GM.total)}/${GM.total}</b></div>`;
+  const title = { guess: 'Угадай по детали', look: 'Найди отличие', cloze: 'Вставь знак', tone: 'Тоны', ladder: 'Лестница' }[GM.kind];
+  const hearts = GM.kind === 'ladder' ? `<b class="mut" aria-label="Жизни: ${GM.lives}">${'♥'.repeat(Math.max(0, GM.lives))}${'♡'.repeat(3 - Math.max(0, GM.lives))} · ступень ${Math.floor(GM.ok / 5) + 1}</b>` : `<b class="mut">${Math.min(GM.n + 1, GM.total)}/${GM.total}</b>`;
+  const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button><h2 class="grow">${title}</h2>${hearts}</div>`;
+  if (GM.over && GM.kind === 'ladder') return `<div style="display:contents">${head}<div class="card center" style="margin-top:24px"><div class="done-big">${GM.ok}</div><h2>${GM.rec ? 'Новый рекорд!' : 'Лестница пройдена'}</h2>
+    <div class="mut">Ступень ${GM.step} · верных ответов: ${GM.ok} · рекорд: ${S.best.ladder || GM.ok} · +${GM.xp} очков</div></div>
+    <div class="bottom"><button class="btn" data-a="ladder">Ещё раз</button><button class="btn ghost" data-a="home">На главную</button></div></div>`;
   if (GM.over) return `<div style="display:contents">${head}<div class="card center" style="margin-top:24px"><div class="done-big">${GM.ok}/${GM.total}</div><h2>Игра готова</h2><div class="mut">+${GM.xp} очков</div></div>
     <div class="bottom"><button class="btn" data-a="${GM.kind}">Ещё раз</button><button class="btn ghost" data-a="home">На главную</button></div></div>`;
-  const q = GM.q, a = GM.ans, right = GM.kind === 'guess' ? q.key : q.ch;
+  const q = GM.q, a = GM.ans, right = gmRight(), k = q.sub || GM.kind, x = BY[q.ch];
   const cls = v => !a ? '' : (v === right ? 'ok' : (v === a.pick ? 'bad' : ''));
   let prompt, opts;
-  if (GM.kind === 'guess') {
+  if (k === 'tone') {
+    prompt = `<div class="q">Какой тон? Проведи линию пальцем</div><div class="card center">${hz(q.ch, 'big')}<div class="small mut">${a ? q.py + ' · ' + x.ru : x.ru}</div>
+      <div id="tonePad" style="width:100%;height:120px;border-radius:14px;background:#FBF6EC;touch-action:none;position:relative"><svg width="100%" height="100%" style="position:absolute;inset:0"><path d="" fill="none" stroke="#B3261E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`;
+    opts = q.opts.map(t => `<button class="opt ${cls(t)}" data-a="gpick" data-v="${t}" ${a ? 'disabled' : ''} aria-label="${t}-й тон">${toneIcon(+t)}<span>${t}-й тон</span></button>`).join('');
+  } else if (k === 'cloze') {
+    const cs = Array.from(q.word[0]);
+    prompt = `<div class="q">Какой знак пропущен?</div><div class="card center"><div class="hz" lang="zh-Hans" style="font-size:56px;letter-spacing:6px">${cs.map((c, i) => i === q.idx ? (a ? `<span style="color:#B3261E">${c}</span>` : '<span style="color:#C9B9A0">＿</span>') : c).join('')}</div><div class="mut">${q.word[2]}${a ? ' · ' + q.word[1] : ''}</div></div>`;
+    opts = q.opts.map(c => `<button class="opt hzopt ${cls(c)}" data-a="gpick" data-v="${c}" ${a ? 'disabled' : ''} lang="zh-Hans">${hz(c)}</button>`).join('');
+  } else if (k === 'meaning') {
+    prompt = `<div class="q">Что значит этот знак?</div><div class="card center">${hz(q.ch, 'big')}</div>`;
+    opts = q.opts.map(c => `<button class="opt ${cls(c)}" data-a="gpick" data-v="${c}" ${a ? 'disabled' : ''}>${BY[c].ru}</button>`).join('');
+  } else if (k === 'char') {
+    prompt = `<div class="q">Какой знак значит «${q.mean}»?</div>`;
+    opts = q.opts.map(c => `<button class="opt hzopt ${cls(c)}" data-a="gpick" data-v="${c}" ${a ? 'disabled' : ''} lang="zh-Hans">${hz(c)}</button>`).join('');
+  } else if (GM.kind === 'guess') {
     prompt = `<div class="q">Про что этот знак?</div><div class="card center">${hz(q.ch, 'big')}<div class="small mut">${a ? q.py : 'ключ подсказывает смысл'}</div></div>`;
     opts = q.opts.map(k => `<button class="opt ${cls(k)}" data-a="gpick" data-v="${k}" ${a ? 'disabled' : ''}><span class="hz" lang="zh-Hans" style="font-size:30px">${k}</span><span>${LANG === 'en' ? KEYPARTS[k][1] : KEYPARTS[k][0]}</span></button>`).join('');
   } else {
@@ -718,7 +804,10 @@ function gameView() {
   }
   let fb = '';
   if (a) {
-    if (GM.kind === 'guess') { const k = KEYPARTS[q.key]; fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${q.mean}. ${hz(q.key)}${q.key !== k[2] ? ' = ' + hz(k[2]) : ''} — ${LANG === 'en' ? k[1] : k[0]}</div>`; }
+    if (k === 'tone') fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${q.tone}-й тон ${spk(q.ch, 'inline')}</div>`;
+    else if (k === 'cloze') fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.word[0])} ${q.word[1]} — ${q.word[2]} ${spk(q.word[0], 'inline')}</div>`;
+    else if (k === 'meaning' || k === 'char') fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${BY[q.ch].ru} ${spk(q.ch, 'inline')}</div>`;
+    else if (GM.kind === 'guess') { const k = KEYPARTS[q.key]; fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${q.mean}. ${hz(q.key)}${q.key !== k[2] ? ' = ' + hz(k[2]) : ''} — ${LANG === 'en' ? k[1] : k[0]}</div>`; }
     else fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${q.opts.map(c => `${hz(c)} ${BY[c].ru}`).join(' · ')}</div>`;
   }
   return `<div style="display:contents">${head}${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${a ? '<button class="btn" data-a="gnext">Дальше</button>' : ''}</div></div>`;

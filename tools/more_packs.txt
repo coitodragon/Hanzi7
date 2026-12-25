@@ -19,12 +19,12 @@
 哥|старший брат|elder brother|Два одинаковых 可 друг на друге — старший над младшим.|Two 可 stacked: the elder one on top.
 姐|старшая сестра|elder sister|Женщина 女 + 且 — та, что старше.|Woman 女 + 且: the older one.
 奶|молоко, бабушка|milk, grandma|Женщина 女 и 乃: бабушка с молоком.|Woman 女 and 乃: grandma with milk.
-儿|ребёнок, сын|child, son|Две ножки малыша, который только учится ходить.|Two little legs of a toddler learning to walk.
+儿|сын; суффикс -р (哪儿)|son; -r suffix|Две ножки малыша, который только учится ходить.|Two little legs of a toddler learning to walk.
 孩|ребёнок|child|Ребёнок 子 и 亥 hài — звук подсказывает hái.|Child 子 and 亥 hài, which gives the sound hái.
-朋|друг|friend|Две луны 月 рядом — двое идут вместе.|Two moons 月 side by side: two walking together.
-友|друг, дружба|friend, friendship|Две руки, сцепленные вместе.|Two hands joined together.
+朋|товарищ (в 朋友)|pal (in 朋友)|Две луны 月 рядом — двое идут вместе.|Two moons 月 side by side: two walking together.
+友|дружба, друг|friendship, friend|Две руки, сцепленные вместе.|Two hands joined together.
 您|Вы (вежливо)|you (polite)|Ты 你 сверху, сердце 心 снизу — «ты» с уважением.|You 你 above the heart 心: "you", said with respect.
-师|учитель|teacher|Нож 刂 и 帀: мастер, который владеет делом.|A knife 刂 and 帀: a master of the craft.
+师|учитель|teacher|Слева две черты, справа 帀: учитель перед рядами учеников.|Two strokes on the left, 帀 on the right: a teacher before rows of pupils.
 老|старый|old|Старик с длинными волосами опирается на палку.|An old man with long hair leaning on a stick.
 同|одинаковый, вместе|same, together|Один рот 口 под общей крышей — все говорят одно.|One mouth 口 under a shared roof: everyone says the same.
 @WORD|爸爸|bàba|папа|dad
@@ -41,21 +41,21 @@
 样|вид, образ|kind, way|Дерево 木 и баран 羊 yáng — звук yàng.|Tree 木 and sheep 羊 yáng, which gives yàng.
 吧|частица «давай, ведь»|particle "let's, right?"|Рот 口 + 巴 bā: «ба» в конце фразы — давай!|Mouth 口 + 巴 bā: "ba" at the end of a sentence — let's!
 呢|частица «а?»|particle "and…?"|Рот 口 + 尼 ní: «а ты?» — 你呢?|Mouth 口 + 尼 ní: "and you?" — 你呢?
-了|уже (частица)|done (particle)|Ребёнок в пелёнках — дело сделано.|A swaddled baby: the job is done.
+了|частица: сделано, изменилось|particle: done / change|Ребёнок в пелёнках — дело сделано.|A swaddled baby: the job is done.
 也|тоже|also, too|Змейка с хвостом: «и я тоже».|A little snake with a tail: "me too".
 @WORD|什么|shénme|что|what
 @WORD|怎么样|zěnmeyàng|как? как дела?|how is it?
 @WORD|这样|zhèyàng|так, вот так|like this
 #PACK|Время|Time|Сегодня, год, вечер, до и после.|Today, year, evening, before and after.
-今|сейчас, сегодня|now, today|Крыша 人 над чертой: то, что прямо сейчас.|A roof 人 over a line: what is happening right now.
+今|нынешний, сегодня|present, today|Крыша 人 над чертой: то, что прямо сейчас.|A roof 人 over a line: what is happening right now.
 年|год|year|Человек несёт сноп зерна — урожай раз в году.|A man carrying a sheaf of grain: one harvest a year.
 时|время, час|time, hour|Солнце 日 и 寸: тень от солнца показывает время.|Sun 日 and 寸: the sun's shadow tells the time.
-候|ждать, время|wait, time|Человек 亻 ждёт у ворот.|A person 亻 waiting by the gate.
+候|момент (в 时候); ждать|moment (in 时候); wait|Человек 亻 ждёт у ворот.|A person 亻 waiting by the gate.
 期|период, срок|period, date|Луна 月 и 其 qí — звук qī: месяц как срок.|Moon 月 and 其 qí for the sound qī: a month as a period.
 昨|вчера|yesterday|Солнце 日 + 乍 zhà: день, что уже прошёл.|Sun 日 + 乍 zhà: a day that has already gone.
 晚|вечер, поздно|evening, late|Солнце 日 + 免 miǎn: солнце ушло — вечер.|Sun 日 + 免 miǎn: the sun has gone — evening.
 午|полдень|noon|Пест в ступке торчит прямо — как солнце в полдень.|A pestle standing straight up, like the noon sun.
-现|сейчас, появляться|now, appear|Нефрит 王 и видеть 见 jiàn: блеснул — и появился.|Jade 王 and see 见 jiàn: a flash, and it appears.
+现|появляться; сейчас (现在)|appear; now (现在)|Нефрит 王 и видеть 见 jiàn: блеснул — и появился.|Jade 王 and see 见 jiàn: a flash, and it appears.
 在|находиться, в|be at, in|Земля 土 внизу: стоять на месте.|Earth 土 below: staying in place.
 前|перед, раньше|front, before|Лодка 月 и нож 刂 под «рожками»: нос корабля впереди.|A boat 月 and a knife 刂 under the "horns": the bow in front.
 后|после, сзади|after, behind|Рот 口 под навесом — тот, кто говорит последним.|A mouth 口 under a shelter: the one who speaks last.
@@ -84,7 +84,7 @@
 南|юг|south|Подвешенный колокол — юг на старых картах сверху.|A hanging bell: south was at the top of old maps.
 北|север|north|Двое сидят спиной к спине — отвернулись от холодного севера.|Two people back to back, turning from the cold north.
 边|край, сторона|side, edge|Движение 辶 + сила 力: дошёл до края.|Moving 辶 + strength 力: you've walked to the edge.
-里|внутри, деревня|inside, village|Поле 田 на земле 土 — деревня, а в ней «внутри».|A field 田 on the earth 土: a village, with an inside.
+里|внутри, в|inside, in|Поле 田 на земле 土: внутри деревни.|A field 田 on the earth 土: inside the village.
 外|снаружи|outside|Вечер 夕 + 卜: гадание под открытым небом.|Evening 夕 + 卜: telling fortunes outdoors.
 旁|рядом, сбоку|beside|Стоять 立 + сторона 方 fāng — звук páng.|Stand 立 + side 方 fāng for the sound páng.
 方|сторона, квадрат|side, square|Лодка с флажком плывёт в разные стороны.|A boat with a flag sailing in all directions.
@@ -109,9 +109,9 @@
 记|записывать, помнить|note, remember|Речь 讠 + 己 jǐ — звук jì: запиши для себя.|Speech 讠 + self 己 jǐ for the sound jì: note it for yourself.
 @WORD|谢谢|xièxie|спасибо|thank you
 @WORD|认识|rènshi|быть знакомым|know (someone)
-@WORD|上课|shàngkè|идти на урок|go to class
+@WORD|上课|shàngkè|начинать урок, заниматься|start class, have class
 #PACK|Слушать и писать|Listening and writing|Спросить, позвать, спеть — и написать ответ.|Ask, call, sing — and write the answer.
-诉|рассказывать|tell|Речь 讠 + 斥 chì: высказать всё.|Speech 讠 + 斥 chì: say it all.
+诉|рассказывать, жаловаться|relate, complain|Речь 讠 + 斥 chì: высказать всё.|Speech 讠 + 斥 chì: say it all.
 告|сообщать|tell, inform|Бык 牛 над ртом 口: сказать громко, как бык мычит.|An ox 牛 over a mouth 口: say it loud like a bellowing ox.
 问|спрашивать|ask|Рот 口 в двери 门 mén — звук wèn: спроси у двери.|A mouth 口 in a door 门 mén for the sound wèn: ask at the door.
 叫|звать, называться|call, be called|Рот 口 и 丩: громко звать.|Mouth 口 and 丩: call out loud.
@@ -132,10 +132,10 @@
 店|магазин|shop|Навес 广 + 占 zhàn — звук diàn: лавка под крышей.|A shelter 广 + 占 zhàn for the sound diàn: a stall under a roof.
 院|двор|yard|Холм 阝 + 完 wán — звук yuàn: двор за стеной.|A hill 阝 + 完 wán for the sound yuàn: a yard behind a wall.
 国|страна|country|Нефрит 玉 внутри границы 囗 — сокровище страны.|Jade 玉 inside a border 囗: the treasure of a country.
-机|машина, механизм|machine|Дерево 木 + столик 几 jī — тот же звук.|Wood 木 + little table 几 jī — the same sound.
+机|механизм, устройство|machine, device|Дерево 木 + столик 几 jī — тот же звук.|Wood 木 + little table 几 jī — the same sound.
 车|машина, повозка|car, cart|Телега сверху: два колеса и ось.|A cart seen from above: two wheels and an axle.
 站|стоять, станция|stand, station|Стоять 立 + 占 zhàn — звук тот же.|Stand 立 + 占 zhàn — the same sound.
-场|площадь, поле|square, field|Земля 土 + солнце над полем: открытое место.|Earth 土 + sun over a field: an open place.
+场|площадь, поле|square, field|Земля 土 + упрощённое 昜 «солнечный»: открытое место.|Earth 土 + a simplified 昜 "sunny": an open place.
 网|сеть, интернет|net, internet|Рыбацкая сеть с узлами.|A fishing net with knots.
 电|электричество|electricity|Молния бьёт из тучи.|Lightning striking from a cloud.
 视|смотреть|look at|Алтарь 礻 + видеть 见: смотреть внимательно.|Altar 礻 + see 见: look closely.
@@ -144,7 +144,7 @@
 @WORD|火车|huǒchē|поезд|train
 #PACK|Движение|Movement|Прийти, вернуться, войти, бежать и сесть.|Come, return, enter, run and sit.
 过|проходить|pass|Движение 辶 + 寸: пройти мимо.|Moving 辶 + 寸: walk past.
-还|ещё, возвращать|still, return|Движение 辶 + нет 不: не ушёл — ещё здесь.|Moving 辶 + not 不: didn't leave, still here.
+还|ещё, всё ещё|still, yet|Движение 辶 + нет 不: не ушёл — всё ещё здесь.|Moving 辶 + not 不: didn't leave, still here.
 进|входить|enter|Движение 辶 + колодец 井 jǐng — звук jìn.|Moving 辶 + well 井 jǐng for the sound jìn.
 送|провожать, дарить|see off, give|Движение 辶 + 关: машешь рукой уходящему.|Moving 辶 + 关: waving to someone leaving.
 道|путь, дорога|way, road|Движение 辶 + голова 首: голова ведёт по пути.|Moving 辶 + head 首: the head leads the way.
@@ -159,12 +159,12 @@
 @WORD|回来|huílai|вернуться|come back
 @WORD|起来|qǐlai|вставать|get up
 #PACK|Руки (扌)|Hands (扌)|Слева «рука» 扌: бить, искать, держать, помогать.|"Hand" 扌 on the left: hit, look for, hold, help.
-把|брать, держать|hold|Рука 扌 + 巴 bā — звук bǎ.|Hand 扌 + 巴 bā for the sound bǎ.
+把|держать; частица 把|hold; object marker|Рука 扌 + 巴 bā — звук bǎ.|Hand 扌 + 巴 bā for the sound bǎ.
 打|бить, звонить|hit, call|Рука 扌 + гвоздь 丁: стучать молотком.|Hand 扌 + nail 丁: knocking with a hammer.
 找|искать|look for|Рука 扌 + копьё 戈: идти на поиски с копьём.|Hand 扌 + spear 戈: go searching spear in hand.
 拿|брать в руки|take, hold|Соединить 合 + рука 手: взять в руку.|Join 合 + hand 手: take it in your hand.
-帮|помогать|help|Флаг 巾 под 邦 bāng: помогать своим.|A banner 巾 under 邦 bāng: help your own people.
-助|помогать|help|Сила 力 + 且: подставить плечо.|Strength 力 + 且: lend a shoulder.
+帮|помогать, выручать|help out|Флаг 巾 под 邦 bāng: помогать своим.|A banner 巾 under 邦 bāng: help your own people.
+助|помощь, содействие|assistance|Сила 力 + 且: подставить плечо.|Strength 力 + 且: lend a shoulder.
 放|класть, отпускать|put, let go|Рука с палкой 攵 + 方 fāng — звук fàng.|A hand with a stick 攵 + 方 fāng for the sound fàng.
 给|давать|give|Нить 纟 + соединить 合: передать из рук в руки.|Thread 纟 + join 合: pass from hand to hand.
 用|использовать|use|Ведро с ручкой — им пользуются каждый день.|A bucket with a handle: you use it every day.
@@ -173,16 +173,16 @@
 贵|дорогой|expensive|Внизу ракушка 贝 — древние деньги.|A shell 贝 at the bottom: ancient money.
 @WORD|帮助|bāngzhù|помогать, помощь|help
 @WORD|不用|búyòng|не нужно|no need
-@WORD|放心|fàngxīn|не волнуйся|don't worry
+@WORD|放心|fàngxīn|быть спокойным, не волнуйся|feel at ease, don't worry
 #PACK|Чувства (心)|Feelings (心)|Сердце 心 и 忄 — занят, рад, боюсь, устал.|Heart 心 and 忄: busy, glad, afraid, tired.
-忙|занятой|busy|Сердце 忄 + пропасть 亡 wáng — звук máng.|Heart 忄 + lose 亡 wáng for the sound máng.
-快|быстрый, радостный|fast, happy|Сердце 忄 + 夬 guài: решительное сердце.|Heart 忄 + 夬 guài: a decisive heart.
+忙|занятой|busy|Сердце 忄 + исчезать 亡 wáng — звук máng.|Heart 忄 + vanish 亡 wáng for the sound máng.
+快|быстрый, скоро|fast, quick|Сердце 忄 + 夬 guài: решительное сердце.|Heart 忄 + 夬 guài: a decisive heart.
 怕|бояться|be afraid|Сердце 忄 + белый 白 bái — звук pà: побелел от страха.|Heart 忄 + white 白 bái for the sound pà: white with fear.
-忘|забывать|forget|Пропасть 亡 над сердцем 心: из сердца пропало.|Lost 亡 over the heart 心: gone from the heart.
+忘|забывать|forget|Исчезать 亡 над сердцем 心: исчезло из сердца.|Vanish 亡 over the heart 心: gone from the heart.
 意|мысль, смысл|idea, meaning|Звук 音 над сердцем 心: то, что звучит внутри.|Sound 音 over the heart 心: what sounds inside you.
 息|отдыхать, дыхание|rest, breath|Нос 自 над сердцем 心: спокойно дышать.|Nose 自 over the heart 心: breathe calmly.
-喜|радость|joy|Барабан и рот 口 — поют и бьют в барабан.|A drum and a mouth 口: singing and drumming.
-欢|радостный|happy|Рука 又 + зевок 欠: открытый рот — смех.|Hand 又 + yawn 欠: an open mouth laughing.
+喜|радость, любить|joy, like|Барабан и рот 口 — поют и бьют в барабан.|A drum and a mouth 口: singing and drumming.
+欢|весёлый, ликовать|merry, cheerful|Рука 又 + зевок 欠: открытый рот — смех.|Hand 又 + yawn 欠: an open mouth laughing.
 笑|смеяться|laugh|Бамбук сверху — как прищуренные от смеха глаза.|Bamboo on top, like eyes squinting with laughter.
 累|усталый|tired|Поле 田 над нитками 糸: весь день работы.|A field 田 over threads 糸: a whole day of work.
 病|болезнь|illness|Кровать 疒 + 丙 bǐng — звук bìng.|Sickbed 疒 + 丙 bǐng for the sound bìng.
@@ -196,7 +196,7 @@
 教|учить кого-то|teach|Почтение 孝 + рука с палкой 攵: учитель.|Respect 孝 + a hand with a stick 攵: a teacher.
 考|экзамен|test|Старик 耂 сверху: экзамен у мудреца.|An old man 耂 on top: an exam before a sage.
 知|знать|know|Стрела 矢 + рот 口: знание бьёт точно в цель.|Arrow 矢 + mouth 口: knowledge hits the target.
-介|посредник|between|Человек 人 между двумя чертами — стоит посередине.|A person 人 between two lines, standing in the middle.
+介|между, посредник (介绍)|go-between|Человек 人 между двумя чертами — стоит посередине.|A person 人 between two lines, standing in the middle.
 绍|знакомить|introduce|Нить 纟 + 召 zhào — звук shào: связать людей.|Thread 纟 + 召 zhào for the sound shào: tie people together.
 汉|китайский (ханьский)|Chinese (Han)|Вода 氵 + рука 又: река Хань дала имя народу.|Water 氵 + hand 又: the Han river named a people.
 名|имя|name|Вечер 夕 + рот 口: в темноте зовут по имени.|Evening 夕 + mouth 口: in the dark you call out a name.
@@ -208,14 +208,14 @@
 @WORD|名字|míngzi|имя|name
 #PACK|Одежда и день|Clothes and the day|Одеться, умыться, поспать — и жить.|Get dressed, wash, sleep — and live.
 衣|одежда|clothes|Халат с запахом и рукавами.|A robe with a crossover collar and sleeves.
-服|одежда, служить|clothes, serve|Луна 月 + 卩又: человек надевает одежду.|Moon 月 + 卩又: a person putting on clothes.
+服|служить; 衣服 — одежда|serve; 衣服 = clothes|Луна 月 + 卩又: человек надевает одежду.|Moon 月 + 卩又: a person putting on clothes.
 穿|носить, надевать|wear|Пещера 穴 + зуб 牙: продеть сквозь.|Cave 穴 + tooth 牙: pass through.
 洗|мыть|wash|Вода 氵 + 先 xiān — звук xǐ.|Water 氵 + 先 xiān for the sound xǐ.
 净|чистый|clean|Лёд 冫 + 争 zhēng — звук jìng: чисто, как лёд.|Ice 冫 + 争 zhēng for the sound jìng: clean as ice.
 身|тело|body|Человек с большим животом — всё тело.|A person with a big belly: the whole body.
 面|лицо, лапша|face, noodles|Лицо с глазом в рамке.|A face with an eye inside a frame.
 睡|спать|sleep|Глаз 目 + опускаться 垂: веки опустились.|Eye 目 + droop 垂: the eyelids drop.
-觉|сон, чувствовать|sleep, feel|Видеть 见 внизу: даже во сне видишь.|See 见 at the bottom: you see even in dreams.
+觉|чувствовать (觉得)|feel, sense|Видеть 见 внизу: даже во сне видишь.|See 见 at the bottom: you see even in dreams.
 生|жизнь, рождаться|life, be born|Росток пробивается из земли 土.|A sprout breaking out of the earth 土.
 住|жить (где-то)|live (somewhere)|Человек 亻 + хозяин 主 zhǔ — звук zhù.|Person 亻 + host 主 zhǔ for the sound zhù.
 坏|плохой, сломанный|bad, broken|Земля 土 + нет 不: земля, на которой ничего не растёт.|Earth 土 + not 不: ground where nothing grows.
@@ -223,17 +223,17 @@
 @WORD|睡觉|shuìjiào|спать|sleep
 @WORD|生日|shēngrì|день рождения|birthday
 #PACK|Делать и уметь|Doing and being able|Работать, уметь, мочь, хотеть, играть.|Work, know how, can, want, play.
-作|делать, работа|do, work|Человек 亻 + 乍 zhà — звук zuò.|Person 亻 + 乍 zhà for the sound zuò.
-做|делать|make, do|Человек 亻 + причина 故 gù: тот, кто делает дело.|Person 亻 + cause 故 gù: the one who gets things done.
+作|работа, творить (工作)|work, create|Человек 亻 + 乍 zhà — звук zuò.|Person 亻 + 乍 zhà for the sound zuò.
+做|делать, готовить|do, make|Человек 亻 + причина 故 gù: тот, кто делает дело.|Person 亻 + cause 故 gù: the one who gets things done.
 工|работа|work|Инструмент мастера — линейка.|A craftsman's tool: a ruler.
 干|делать, сухой|do, dry|Палка с перекладиной — рабочий инструмент.|A stick with a crossbar: a working tool.
-会|уметь, встреча|can, meeting|Люди 人 собрались и говорят 云.|People 人 gathered and talking 云.
+会|уметь (научившись), встреча|know how to, meeting|Люди 人 собрались и говорят 云.|People 人 gathered and talking 云.
 能|мочь|be able|Медведь: голова, тело и лапы — он может всё.|A bear: head, body and paws — it can do anything.
 可|можно|may, can|Рот 口 под крышей 丁: «да, можно».|A mouth 口 under 丁: "yes, you may".
 要|хотеть, нужно|want, need|Женщина 女 упёрла руки в бока: «мне нужно!»|A woman 女 with hands on her hips: "I need it!"
 完|закончить|finish|Крыша 宀 + 元 yuán — звук wán: дом достроен.|Roof 宀 + 元 yuán for the sound wán: the house is finished.
 玩|играть|play|Нефрит 王 + 元 yuán — звук wán: играть с камешками.|Jade 王 + 元 yuán for the sound wán: playing with pebbles.
-行|идти, можно|go, OK|Перекрёсток: шаг левой, шаг правой.|A crossroads: a step left, a step right.
+行|ладно, годится; идти|OK, will do; go|Перекрёсток: шаг левой, шаг правой.|A crossroads: a step left, a step right.
 动|двигаться|move|Облако 云 + сила 力: сила, что двигает.|Cloud 云 + strength 力: the force that moves.
 @WORD|工作|gōngzuò|работа|work
 @WORD|一会儿|yíhuìr|немного погодя|in a moment
@@ -244,7 +244,7 @@
 球|мяч|ball|Нефрит 王 + 求 qiú — звук тот же: круглый камень.|Jade 王 + 求 qiú, the same sound: a round stone.
 星|звезда|star|Солнце 日 + рождаться 生 shēng — звук xīng.|Sun 日 + be born 生 shēng for the sound xīng.
 气|воздух, пар|air, steam|Пар поднимается слоями.|Steam rising in layers.
-汽|пар (машины)|steam (engine)|Вода 氵 + воздух 气 qì: пар.|Water 氵 + air 气 qì: steam.
+汽|пар, газ (汽车)|steam, gas (in 汽车)|Вода 氵 + воздух 气 qì: пар.|Water 氵 + air 气 qì: steam.
 黑|чёрный|black|Лицо в саже над огнём 灬.|A face black with soot over a fire 灬.
 高|высокий|tall, high|Высокая башня с крышей и окнами.|A tall tower with a roof and windows.
 长|длинный|long|Старик с длинными развевающимися волосами.|An old man with long flowing hair.
@@ -258,15 +258,15 @@
 多|много|many|Два вечера 夕 подряд — много.|Two evenings 夕 in a row: many.
 比|сравнивать|compare|Две ложки 匕 рядом — какая больше?|Two spoons 匕 side by side: which is bigger?
 更|ещё более|even more|Солнце внутри — ещё ярче.|A sun inside: even brighter.
-真|настоящий, правда|real, true|Прямой 直 стол 几 — всё честно и ровно.|A straight 直 table 几: all honest and level.
-正|прямой, правильный|straight, correct|Нога 止 остановилась у черты 一 — точно на месте.|A foot 止 stopping at the line 一: exactly in place.
+真|настоящий, правда|real, true|Прямой 直 на двух ножках 八 — всё честно и ровно.|Straight 直 on two legs 八: honest and level.
+正|прямой, ровно; как раз|straight, exactly|Нога 止 остановилась у черты 一 — точно на месте.|A foot 止 stopping at the line 一: exactly in place.
 对|правильно, напротив|right, facing|Рука 又 + рука 寸: две руки напротив.|Hand 又 + hand 寸: two hands facing each other.
 差|разница, плохой|difference, poor|Баран 羊 делает работу 工 — получается плохо.|A sheep 羊 doing work 工: it comes out poorly.
 别|не надо, другой|don't, other|Отделить 另 ножом 刂.|Separate 另 with a knife 刂.
 新|новый|new|Топор 斤 рубит свежее дерево.|An axe 斤 chopping fresh wood.
 先|сначала|first|Ступня впереди человека 儿 — идёт первым.|A foot in front of a person 儿: walking first.
-再|снова|again|Две рыбы на одной леске — и ещё раз.|Two fish on one line: and once again.
-又|снова, и|again, also|Правая рука — снова и снова берёт.|A right hand taking again and again.
+再|ещё раз (в будущем)|again (next time)|Две рыбы на одной леске — и ещё раз.|Two fish on one line: and once again.
+又|снова (уже было), и|again (already), also|Правая рука — снова и снова берёт.|A right hand taking again and again.
 @WORD|对不起|duìbuqǐ|извините|sorry
 @WORD|再见|zàijiàn|до свидания|goodbye
 @WORD|多少|duōshao|сколько|how many
@@ -279,7 +279,7 @@
 然|так, конечно|so, of course|Огонь 灬 снизу — так и есть, горит.|Fire 灬 below: so it is, it burns.
 而|и, а|and, but|Борода свисает — связка между словами.|A hanging beard: a link between words.
 就|сразу, именно|right away|Столица 京 + 尤: сразу в столицу!|Capital 京 + 尤: straight to the capital!
-才|только, лишь|only just|Росток только-только вылез из земли.|A sprout that has only just come up.
+才|только тогда, только что|only then, just|Росток только-только вылез из земли.|A sprout that has only just come up.
 都|все, всё|all|Город 阝 + 者 zhě: все жители города.|Town 阝 + 者 zhě: everyone in town.
 每|каждый|every|Мать 母 под шапкой: каждая мама.|Mother 母 under a hat: every mother.
 些|несколько|some|Этот 此 cǐ + два 二: пара-тройка.|This 此 cǐ + two 二: a few.
@@ -293,20 +293,20 @@
 间|между, комната|between, room|Солнце 日 светит в дверь 门.|The sun 日 shining through a door 门.
 点|точка, час|dot, o'clock|Огонь 灬 + 占 zhàn — звук diǎn: искорки-точки.|Fire 灬 + 占 zhàn for the sound diǎn: sparks like dots.
 分|делить, минута|divide, minute|Нож 刀 делит восемь 八 пополам.|A knife 刀 dividing eight 八 in half.
-假|отпуск, ложный|holiday, fake|Человек 亻 + 叚 jiǎ — звук jià.|Person 亻 + 叚 jiǎ for the sound jià.
+假|отпуск, каникулы|holiday, vacation|Человек 亻 + 叚 jiǎ — звук jià.|Person 亻 + 叚 jiǎ for the sound jià.
 准|точный, разрешать|exact, allow|Лёд 冫 + птица 隹 zhuī — звук zhǔn: ровно как лёд.|Ice 冫 + bird 隹 zhuī for the sound zhǔn: level as ice.
 备|готовить|prepare|Идти 夂 на поле 田 — готовиться к урожаю.|Going 夂 to the field 田 to prepare for harvest.
 岁|год (возраста)|years old|Гора 山 + вечер 夕: сколько лет прошло.|Mountain 山 + evening 夕: how many years have passed.
 事|дело|matter, thing|Рука держит кисть: делать дела.|A hand holding a brush: doing business.
-着|частица «-ясь»|particle "-ing"|Баран 羊 над глазом 目: смотрит не отрываясь.|A sheep 羊 over an eye 目: keeps on looking.
+着|частица длительности (делая)|particle: ongoing (-ing)|Баран 羊 над глазом 目: смотрит не отрываясь.|A sheep 羊 over an eye 目: keeps on looking.
 @WORD|时间|shíjiān|время|time
 @WORD|一点儿|yìdiǎnr|немного|a little
 @WORD|准备|zhǔnbèi|готовиться|prepare
 #PACK|Последние нужные|The last essentials|Сумка, получить, нет, трудно, и — финал курса.|A bag, get, don't have, hard, and — the end of the course.
 包|сумка, заворачивать|bag, wrap|Ребёнок 巳 завёрнут в пелёнку 勹.|A baby 巳 wrapped in a cloth 勹.
-得|получить|get|Шаг 彳 + рука 寸 берёт ракушку: получил.|A step 彳 + a hand 寸 taking a shell: got it.
+得|получить|get|Шаг 彳 + рука 寸 под 日 (раньше там была ракушка 贝): получил.|Step 彳 + hand 寸 under 日 (once a shell 贝): got it.
 地|земля|ground|Земля 土 + 也 yě — звук dì.|Earth 土 + 也 yě for the sound dì.
-非|не, очень|not, very|Два крыла в разные стороны — «нет».|Two wings pointing apart: "no".
+非|не-; очень (в 非常)|not; very (in 非常)|Два крыла в разные стороны — «нет».|Two wings pointing apart: "no".
 关|закрывать|close|Засов на двери — закрыто.|A bolt on a door: closed.
 和|и, мир|and, peace|Колос 禾 hé + рот 口 — звук тот же: еда для всех — мир.|Grain 禾 hé + mouth 口, the same sound: food for all means peace.
 难|трудный|hard|Рука 又 ловит птицу 隹 — трудно!|A hand 又 grabbing a bird 隹: hard!

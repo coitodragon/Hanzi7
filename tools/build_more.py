@@ -21,6 +21,9 @@ READ = {'长': 'cháng', '得': 'dé', '地': 'dì', '了': 'le', '呢': 'ne', '
         '都': 'dōu', '干': 'gàn', '吧': 'ba', '么': 'me', '谁': 'shéi', '和': 'hé', '为': 'wèi', '应': 'yīng', '教': 'jiāo',
         '假': 'jià', '几': 'jǐ', '兴': 'xìng', '场': 'chǎng', '差': 'chà', '分': 'fēn', '当': 'dāng', '要': 'yào', '系': 'xì'}
 NEUTRAL = {'吧', '了', '么', '呢', '着'}   # light tone only: the phone voice reads them
+NO_SOUND = {'教', '在'}                     # the sound part is not visible today or is not the real phonetic (checked by a Chinese teacher)
+PARTS = {'真': ['直', '八']}                # decomposition fixed by hand
+PY_PART = {'艮': 'gèn'}                     # main reading of a sound part
 
 # Names of parts that are not course characters: [ru, en]. A part with no name here and no sound role is not shown.
 PARTN = {
@@ -36,7 +39,7 @@ PARTN = {
  '冖': ['крышка', 'cover'], '覀': ['крышка', 'cover'], '刀': ['нож', 'knife'], '示': ['алтарь', 'altar'],
  '戈': ['копьё', 'spear'], '首': ['голова', 'head'], '音': ['звук', 'sound'], '至': ['дойти', 'reach'],
  '京': ['столица', 'capital'], '舌': ['язык', 'tongue'], '合': ['соединить', 'join'], '元': ['начало', 'origin'],
- '亡': ['пропасть', 'lose'], '云': ['облако', 'cloud'], '直': ['прямой', 'straight'], '止': ['нога, стоп', 'foot, stop'],
+ '亡': ['исчезать', 'vanish'], '云': ['облако', 'cloud'], '直': ['прямой', 'straight'], '止': ['нога, стоп', 'foot, stop'],
  '主': ['хозяин', 'host'], '求': ['просить', 'ask for'], '化': ['превращаться', 'change'], '井': ['колодец', 'well'],
  '青': ['зелёный', 'green'], '只': ['только', 'only'], '此': ['это', 'this'], '者': ['тот, кто', 'one who'],
  '寺': ['храм', 'temple'], '采': ['срывать', 'pick'], '反': ['обратно', 'reverse'], '免': ['избежать', 'avoid'],
@@ -107,14 +110,15 @@ def main():
                 a, b = m.groups()
                 ok = all(c in allc or c in PARTN or c == ph for c in (a, b)) and not any(0x2E80 <= ord(c) <= 0x2FFF for c in (a, b))
                 if ok: parts = [a, b]
-            if parts and ph in parts and ph in D:
-                pp = D[ph]['pinyin'][0]
+            if ch in PARTS: parts = PARTS[ch]
+            if parts and ph in parts and ph in D and ch not in NO_SOUND:
+                pp = PY_PART.get(ph, D[ph]['pinyin'][0])
                 if bare(pp) == bare(py) or (final(bare(pp)) == final(bare(py)) and len(final(bare(py))) > 1):
                     sound[ch] = [ph, pp]
             if parts:
                 for c in parts:
                     if c not in allc and c not in partn:
-                        partn[c] = PARTN.get(c) or [D[c]['pinyin'][0], D[c]['pinyin'][0]]
+                        partn[c] = PARTN.get(c) or [PY_PART.get(c, D[c]['pinyin'][0])] * 2
             items.append([ch, py, ru, hru, None, parts])
             en_items[ch] = [en, hen]
             if ch not in NEUTRAL: syl[ch] = num(py).replace('ü', 'v')
