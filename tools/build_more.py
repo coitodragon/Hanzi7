@@ -125,6 +125,8 @@ def main():
             bad = [c for c in w if c not in allc]
             if bad: sys.exit(f'слово {w}: знаков нет в курсе: {"".join(bad)}')
             words.append([w, py, ru]); en_words[w] = en
+    # How often each course character appears in everyday text (parts per million, mean of SUBTLEX-CH films and BCC blogs/news/books).
+    freq = json.load(open(os.path.join(ROOT, 'tools/freq_ppm.json'), encoding='utf8'))
     J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     out = f"""/* More sets after the first week: {len(new)} characters of the HSK 3.0 elementary list in {len(days)} sets of 12.
    Built by tools/build_more.py from tools/more_packs.txt and Make Me a Hanzi (parts, sound hints, strokes: Arphic Public License).
@@ -144,6 +146,7 @@ def main():
   Object.assign(SOUND, {J(sound)});
   window.PARTN = {J(partn)};
   Object.assign(STROKES, {J(strokes)});
+  window.FREQ = {J(freq)};   // share of everyday text, ppm (SUBTLEX-CH + BCC): "you can read X% of text"
 }})();
 """
     os.makedirs(os.path.join(ROOT, 'docs/data'), exist_ok=True)

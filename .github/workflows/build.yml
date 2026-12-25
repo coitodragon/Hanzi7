@@ -844,7 +844,12 @@ jobs:
             {"id": "fishy", "title": "Рыбка", "lines": [[[["水", "shuǐ", "вода"], ["中", "zhōng", "в"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["。"]], "В воде — рыбка."], [[["小鱼", "xiǎoyú", "рыбка"], ["来", "lái", "приходить"], ["，"], ["小鱼", "xiǎoyú", "рыбка"], ["去", "qù", "уходить"], ["。"]], "Рыбка туда, рыбка сюда."], [[["鸟", "niǎo", "птица"], ["看", "kàn", "смотреть"], ["鱼", "yú", "рыба"], ["。"]], "Птица смотрит на рыбу."], [[["小鱼", "xiǎoyú", "рыбка"], ["，"], ["小心", "xiǎoxīn", "осторожно"], ["！"]], "Рыбка, осторожно!"]]},
             {"id": "breakfast", "title": "Завтрак", "lines": [[[["妈妈", "māma", "мама"], ["，"], ["早上好", "zǎoshang hǎo", "доброе утро"], ["！"]], "Мама, доброе утро!"], [[["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["吃", "chī", "есть"], ["鱼", "yú", "рыба"], ["吗", "ma", "вопрос «ли»"], ["？"]], "Хочешь рыбы?"], [[["不", "bù", "нет"], ["，"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["喝", "hē", "пить"], ["水", "shuǐ", "вода"], ["。"]], "Нет, я хочу пить."]]},
             {"id": "family", "title": "Моя семья", "lines": [[[["我", "wǒ", "я"], ["家", "jiā", "семья"], ["有", "yǒu", "иметь"], ["三", "sān", "три"], ["口", "kǒu", "(счёт членов семьи)"], ["人", "rén", "человек"], ["。"]], "В моей семье три человека."], [[["我", "wǒ", "я"], ["爱", "ài", "любить"], ["我的", "wǒ de", "мой"], ["家", "jiā", "семья"], ["。"]], "Я люблю свою семью."], [[["我的", "wǒ de", "мой"], ["家", "jiā", "дом"], ["很", "hěn", "очень"], ["好", "hǎo", "хорошо"], ["。"]], "У меня хорошая семья."]]},
-            {"id": "volcano", "title": "Вулкан", "lines": [[[["你", "nǐ", "ты"], ["看", "kàn", "смотри"], ["，"], ["火山", "huǒshān", "вулкан"], ["！"]], "Смотри, вулкан!"], [[["火山", "huǒshān", "вулкан"], ["很", "hěn", "очень"], ["大", "dà", "большой"], ["。"]], "Вулкан очень большой."], [[["人们", "rénmen", "люди"], ["不", "bù", "не"], ["去", "qù", "ходить"], ["火山口", "huǒshānkǒu", "кратер"], ["。"]], "Люди не ходят к кратеру."]]}
+            {"id": "volcano", "title": "Вулкан", "lines": [[[["你", "nǐ", "ты"], ["看", "kàn", "смотри"], ["，"], ["火山", "huǒshān", "вулкан"], ["！"]], "Смотри, вулкан!"], [[["火山", "huǒshān", "вулкан"], ["很", "hěn", "очень"], ["大", "dà", "большой"], ["。"]], "Вулкан очень большой."], [[["人们", "rénmen", "люди"], ["不", "bù", "не"], ["去", "qù", "ходить"], ["火山口", "huǒshānkǒu", "кратер"], ["。"]], "Люди не ходят к кратеру."]]},
+            {"id": "shop", "title": "В книжном", "lines": [[[["我", "wǒ", "я"], ["去", "qù", "идти"], ["书店", "shūdiàn", "книжный магазин"], ["买", "mǎi", "покупать"], ["书", "shū", "книга"], ["。"]], "Я иду в книжный купить книгу."], [[["这", "zhè", "этот"], ["书", "shū", "книга"], ["很", "hěn", "очень"], ["贵", "guì", "дорогой"], ["。"]], "Эта книга очень дорогая."], [[["我", "wǒ", "я"], ["没有", "méiyǒu", "не иметь"], ["钱", "qián", "деньги"], ["！"]], "У меня нет денег!"]]},
+            {"id": "hungry", "title": "Что на обед?", "lines": [[[["妈妈", "māma", "мама"], ["，"], ["我", "wǒ", "я"], ["饿", "è", "голодный"], ["了", "le", "(уже)"], ["！"]], "Мама, я проголодался!"], [[["今天", "jīntiān", "сегодня"], ["吃", "chī", "есть"], ["什么", "shénme", "что"], ["？"]], "Что сегодня едим?"], [[["鸡蛋", "jīdàn", "яйцо"], ["和", "hé", "и"], ["水果", "shuǐguǒ", "фрукты"], ["。"]], "Яйца и фрукты."], [[["太", "tài", "слишком, очень"], ["好", "hǎo", "хорошо"], ["了", "le", "(уже)"], ["！"]], "Отлично!"]]},
+            {"id": "phone", "title": "Звонок", "lines": [[[["你好", "nǐ hǎo", "привет"], ["！"], ["你", "nǐ", "ты"], ["在", "zài", "находиться"], ["哪里", "nǎli", "где"], ["？"]], "Привет! Ты где?"], [[["我", "wǒ", "я"], ["在", "zài", "находиться"], ["火车", "huǒchē", "поезд"], ["站", "zhàn", "станция"], ["。"]], "Я на вокзале."], [[["我", "wǒ", "я"], ["晚上", "wǎnshang", "вечером"], ["回家", "huíjiā", "вернуться домой"], ["。"]], "Вечером вернусь домой."]]},
+            {"id": "teacher", "title": "Моя учительница", "lines": [[[["这", "zhè", "это"], ["是", "shì", "быть"], ["我的", "wǒ de", "мой"], ["老师", "lǎoshī", "учитель"], ["。"]], "Это моя учительница."], [[["她", "tā", "она"], ["很", "hěn", "очень"], ["高兴", "gāoxìng", "рад"], ["。"]], "Она очень весёлая."], [[["我们", "wǒmen", "мы"], ["一起", "yìqǐ", "вместе"], ["学习", "xuéxí", "учиться"], ["汉语", "Hànyǔ", "китайский язык"], ["。"]], "Мы вместе учим китайский."]]},
+            {"id": "weekend", "title": "Выходной", "lines": [[[["今天", "jīntiān", "сегодня"], ["天气", "tiānqì", "погода"], ["很", "hěn", "очень"], ["好", "hǎo", "хороший"], ["。"]], "Сегодня хорошая погода."], [[["我们", "wǒmen", "мы"], ["去", "qù", "идти"], ["外边", "wàibian", "на улицу"], ["玩儿", "wánr", "гулять, играть"], ["吧", "ba", "давай"], ["！"]], "Пойдём гулять!"], [[["对不起", "duìbuqǐ", "извини"], ["，"], ["我", "wǒ", "я"], ["很", "hěn", "очень"], ["忙", "máng", "занят"], ["。"]], "Извини, я очень занят."], [[["没关系", "méi guānxi", "ничего"], ["，"], ["明天见", "míngtiān jiàn", "до завтра"], ["！"]], "Ничего, до завтра!"]]}
           ];
           /* Seals for the daily chest: a bonus character with a true short note. [char, pinyin, meaning, note] */
           const SEALS = [
@@ -1030,7 +1035,8 @@ jobs:
             '父': 'father', '去': 'go', '田': 'field', '母': 'mother', '林': 'woods', '出门': 'go out', '牛': 'cow', '羊': 'sheep', '小鱼': 'little fish',
             '来': 'come', '鸟': 'bird', '早上好': 'good morning', '三': 'three', '口': '(measure word for family members)', '火山': 'volcano',
             '人们': 'people', '火山口': 'crater',
-            'miss:想': 'miss', 'family:家': 'family', 'fishy:中': 'in', 'fishy:来': 'come', 'fishy:去': 'go', 'volcano:去': 'go to'
+            'miss:想': 'miss', 'family:家': 'family', 'fishy:中': 'in', 'fishy:来': 'come', 'fishy:去': 'go', 'volcano:去': 'go to',
+            '书店': "bookshop", '买': "buy", '书': "book", '这': "this", '贵': "expensive", '没有': "not have", '钱': "money", '饿': "hungry", '了': "(done)", '今天': "today", '什么': "what", '鸡蛋': "egg", '和': "and", '水果': "fruit", '太': "too, very", '在': "be at", '哪里': "where", '火车': "train", '站': "station", '晚上': "in the evening", '回家': "go home", '老师': "teacher", '高兴': "glad", '我们': "we", '一起': "together", '学习': "study", '汉语': "Chinese", '天气': "weather", '外边': "outside", '玩儿': "play", '吧': "let's", '对不起': "sorry", '忙': "busy", '没关系': "no problem"
           };
           const EN_STORIES = {
             rain: ['Rain in the mountains', ['A big mountain, a small mountain.', 'It is raining on the mountain.', 'Rainwater runs down the mountain.']],
@@ -1048,7 +1054,12 @@ jobs:
             fishy: ['Little fish', ['In the water — a little fish.', 'The little fish swims here and there.', 'A bird watches the fish.', 'Little fish, careful!']],
             breakfast: ['Breakfast', ['Mom, good morning!', 'Do you want some fish?', 'No, I want to drink water.']],
             family: ['My family', ['There are three people in my family.', 'I love my family.', 'My family is very good.']],
-            volcano: ['Volcano', ['Look, a volcano!', 'The volcano is very big.', 'People do not go to the crater.']]
+            volcano: ['Volcano', ['Look, a volcano!', 'The volcano is very big.', 'People do not go to the crater.']],
+            shop: ["At the bookshop", ["I'm going to the bookshop to buy a book.", "This book is very expensive.", "I have no money!"]],
+            hungry: ["What's for lunch?", ["Mom, I'm hungry!", "What are we eating today?", "Eggs and fruit.", "Great!"]],
+            phone: ["A phone call", ["Hi! Where are you?", "I'm at the train station.", "I'll be home in the evening."]],
+            teacher: ["My teacher", ["This is my teacher.", "She is very cheerful.", "We study Chinese together."]],
+            weekend: ["A day off", ["The weather is nice today.", "Let's go out and play!", "Sorry, I'm very busy.", "No problem, see you tomorrow!"]]
           };
           if (LANG === 'en') {
             DAYS.forEach((d, i) => { if (EN_DAYS[i]) { d.title = EN_DAYS[i][0]; d.intro = EN_DAYS[i][1]; } d.items.forEach(a => { const e = EN_ITEMS[a[0]]; if (e) { a[2] = e[0]; a[3] = e[1]; } }); });
@@ -1077,15 +1088,15 @@ jobs:
             ['眼', 'yǎn', 'глаз', 'eye', '目'], ['睡', 'shuì', 'спать', 'sleep', '目'], ['地', 'dì', 'земля', 'ground', '土'], ['场', 'chǎng', 'площадь', 'square, field', '土'], ['鸡', 'jī', 'курица', 'chicken', '鸟']
           ];
           /* «Найди отличие»: groups of look-alike course characters */
-          const LOOKALIKE = [['人', '入'], ['日', '目', '田'], ['大', '太', '天'], ['木', '本', '林'], ['口', '日'], ['土', '上'], ['子', '字'], ['小', '少'], ['自', '目'], ['牛', '手'], ['鸟', '马']];
+          const LOOKALIKE = [['人', '入'], ['日', '目', '田'], ['大', '太', '天'], ['木', '本', '林'], ['口', '日'], ['土', '上'], ['子', '字'], ['小', '少'], ['自', '目'], ['牛', '手'], ['鸟', '马'], ['问', '间'], ['午', '牛'], ['几', '九', '儿'], ['东', '车'], ['用', '月'], ['找', '我'], ['认', '让'], ['八', '入']];
 
           /* Recorded syllables (Tone Perfect, MSU Libraries, CC BY-NC-SA 4.0): character -> file name in audio/ (pinyin + tone, ü = v). */
           const SYL = {"人":"ren2","口":"kou3","日":"ri4","月":"yue4","山":"shan1","水":"shui3","火":"huo3","木":"mu4","土":"tu3","田":"tian2","雨":"yu3","石":"shi2","一":"yi1","二":"er4","三":"san1","十":"shi2","大":"da4","小":"xiao3","中":"zhong1","上":"shang4","下":"xia4","天":"tian1","太":"tai4","少":"shao3","林":"lin2","森":"sen1","明":"ming2","休":"xiu1","炎":"yan2","从":"cong2","众":"zhong4","品":"pin3","早":"zao3","旦":"dan4","晶":"jing1","困":"kun4","本":"ben3","体":"ti3","女":"nv3","子":"zi3","好":"hao3","母":"mu3","父":"fu4","力":"li4","男":"nan2","门":"men2","宀":"mian2","安":"an1","字":"zi4","家":"jia1","目":"mu4","耳":"er3","手":"shou3","足":"zu2","心":"xin1","自":"zi4","牙":"ya2","看":"kan4","相":"xiang1","想":"xiang3","闻":"wen2","见":"jian4","马":"ma3","鱼":"yu2","鸟":"niao3","牛":"niu2","羊":"yang2","虫":"chong2","鲜":"xian1","走":"zou3","来":"lai2","去":"qu4","出":"chu1","入":"ru4","我":"wo3","你":"ni3","他":"ta1","她":"ta1","是":"shi4","不":"bu4","有":"you3","很":"hen3","爱":"ai4","吃":"chi1","喝":"he1","妈":"ma1","曷":"he2","乞":"qi3","福":"fu2","春":"chun1","龙":"long2","喜":"xi3","和":"he2","光":"guang1","风":"feng1","花":"hua1","雪":"xue3","星":"xing1","梦":"meng4","茶":"cha2","河":"he2","海":"hai3","洗":"xi3","汤":"tang1","打":"da3","找":"zhao3","拍":"pai1","快":"kuai4","忙":"mang2","情":"qing2","住":"zhu4","信":"xin4","叫":"jiao4","吹":"chui1","树":"shu4","村":"cun1","妹":"mei4","姐":"jie3","灯":"deng1","烧":"shao1","时":"shi2","晚":"wan3","眼":"yan3","睡":"shui4","地":"di4","场":"chang3","鸡":"ji1"};
 
           /* Recorded words and phrases (Audio-CMN, Yue Tan, CC BY-SA 4.0): played from audio/w_<hex codepoints>.mp3. */
-          const WREC = new Set(["人口", "火山", "山水", "木马", "大人", "大山", "上山", "下雨", "天天", "明天", "日本", "森林", "好人", "女人", "男人", "父母", "大家", "女子", "人们", "出口", "入口", "出来", "小心", "小鸟", "手心", "你好", "我们", "你们", "他们", "妈妈", "我爱你", "你好吗", "我很好", "我是人", "我爱妈妈", "我的家", "她是我妈妈", "他不吃鱼", "你有马吗", "我想喝水", "明天见", "大家好", "一半", "半天", "个子", "爸爸", "朋友", "老师", "什么", "怎么样", "这样", "今天", "晚上", "现在", "鸡蛋", "水果", "午饭", "东西", "旁边", "马路", "谢谢", "认识", "上课", "告诉", "请问", "中文", "电话", "电视", "火车", "一起", "回来", "起来", "帮助", "不用", "放心", "喜欢", "休息", "医院", "学习", "汉字", "名字", "衣服", "睡觉", "生日", "工作", "一会儿", "不行", "飞机", "天气", "星期", "对不起", "再见", "多少", "因为", "所以", "可以", "时间", "一点儿", "准备", "没有", "没关系", "高兴", "山上", "雨水", "我的", "天上", "日月", "天下", "山中", "早上", "子女", "一家人", "家人", "安好", "山下", "出门", "小鱼", "早上好", "火山口"]);
+          const WREC = new Set(["人口", "火山", "山水", "木马", "大人", "大山", "上山", "下雨", "天天", "明天", "日本", "森林", "好人", "女人", "男人", "父母", "大家", "女子", "人们", "出口", "入口", "出来", "小心", "小鸟", "手心", "你好", "我们", "你们", "他们", "妈妈", "我爱你", "你好吗", "我很好", "我是人", "我爱妈妈", "我的家", "她是我妈妈", "他不吃鱼", "你有马吗", "我想喝水", "明天见", "大家好", "一半", "半天", "个子", "爸爸", "朋友", "老师", "什么", "怎么样", "这样", "今天", "晚上", "现在", "鸡蛋", "水果", "午饭", "东西", "旁边", "马路", "谢谢", "认识", "上课", "告诉", "请问", "中文", "电话", "电视", "火车", "一起", "回来", "起来", "帮助", "不用", "放心", "喜欢", "休息", "医院", "学习", "汉字", "名字", "衣服", "睡觉", "生日", "工作", "一会儿", "不行", "飞机", "天气", "星期", "对不起", "再见", "多少", "因为", "所以", "可以", "时间", "一点儿", "准备", "没有", "没关系", "高兴", "山上", "雨水", "我的", "天上", "日月", "天下", "山中", "早上", "子女", "一家人", "家人", "安好", "山下", "出门", "小鱼", "早上好", "火山口", "书店", "哪里", "回家", "汉语", "外边", "玩儿"]);
           /* Recorded stories (Audio-CMN, Yue Tan, CC BY-SA 4.0): whole story read from audio/s_<id>.mp3, word recordings in a row. */
-          const SREC = new Set(["rain", "horse", "myhorse", "mama", "fish", "world", "sky", "forest", "home", "look", "miss", "farm", "fishy", "breakfast", "family", "volcano"]);
+          const SREC = new Set(["rain", "horse", "myhorse", "mama", "fish", "world", "sky", "forest", "home", "look", "miss", "farm", "fishy", "breakfast", "family", "volcano", "shop", "hungry", "phone", "teacher", "weekend"]);
           </script>
           <script src="data/more.js"></script>
           <script>
@@ -1119,10 +1130,20 @@ jobs:
           function markActive() {
             const t = today();
             if (S.streak.last === t) return;
-            S.streak.n = S.streak.last === t - 1 ? S.streak.n + 1 : 1;
+            const fz = S.freeze || 0, gap = t - S.streak.last;
+            if (gap === 1) S.streak.n++;
+            else if (gap === 2 && fz > 0 && S.streak.n > 0) { S.freeze = fz - 1; S.streak.n++; S.frozeNote = 1; }   // one missed day is covered
+            else S.streak.n = 1;
             S.streak.last = t;
+            if (S.streak.n % 7 === 0 && (S.freeze || 0) < 2) { S.freeze = (S.freeze || 0) + 1; S.freezeNew = 1; }
           }
-          function streakNow() { const t = today(); return (S.streak.last === t || S.streak.last === t - 1) ? S.streak.n : 0; }
+          function streakNow() { const t = today(), g = t - S.streak.last; return (g <= 1 || (g === 2 && (S.freeze || 0) > 0)) ? S.streak.n : 0; }
+          /* characters answered wrong recently: "Fix mistakes" */
+          function missAdd(ch) { const m = S.miss || (S.miss = []); const i = m.indexOf(ch); if (i >= 0) m.splice(i, 1); m.push(ch); if (m.length > 30) m.shift(); }
+          function missDel(ch) { if (S.miss) { const i = S.miss.indexOf(ch); if (i >= 0) S.miss.splice(i, 1); } }
+          /* "you recognise X% of the characters in everyday text" (FREQ: ppm of text, SUBTLEX-CH + BCC) */
+          function readPct() { if (typeof FREQ === 'undefined') return 0; let n = 0; for (const c in FREQ) if (isLearned(c)) n += FREQ[c]; return Math.round(n / 1e4); }
+          function readPctAll() { if (typeof FREQ === 'undefined') return 0; let n = 0; for (const c in FREQ) n += FREQ[c]; return Math.round(n / 1e4); }
           function learn(ch) { const r = rec(ch); if (r.box === 0) { r.box = 1; r.due = today() + 1; } markActive(); save(); }
           function grade(ch, ok) {
             const r = rec(ch);
@@ -1218,7 +1239,19 @@ jobs:
             const p = x.parts.map(c => `<button class="part ${c === snd ? 'psnd' : 'pmean'}" data-a="part" data-v="${c}|${x.ch}" aria-label="${c === snd ? 'часть со звуком' : 'часть со смыслом'}">${hz(c)}</button>`).join('<div class="op">+</div>');
             return `<div class="parts">${p}${withResult ? `<div class="op">=</div><div class="part res">${withResult === true ? hz(x.ch) : withResult}</div>` : ''}</div><div class="small mut">красный — смысл, синий — звук. Нажми на часть.</div>`;
           }
-          function partName(c) { const k = typeof PARTN !== 'undefined' && PARTN[c]; return BY[c] ? BY[c].ru.split(',')[0] : KEYPARTS[c] ? KEYPARTS[c][LANG === 'en' ? 1 : 0] : k ? k[LANG === 'en' ? 1 : 0] : ''; }
+          function partName(c) {
+            const k = typeof PARTN !== 'undefined' && PARTN[c], e = LANG === 'en' ? 1 : 0;
+            if (BY[c] && (isLearned(c) || !(KEYPARTS[c] || k))) return BY[c].ru.split(',')[0];
+            return KEYPARTS[c] ? KEYPARTS[c][e] : k ? k[e] : '';
+          }
+          /* every course character that has this part, learned ones bright */
+          function familyOf(c) { return ALL.filter(y => y.ch !== c && ((y.parts && y.parts.indexOf(c) >= 0) || (SOUND[y.ch] && SOUND[y.ch][0] === c))); }
+          function openFamily(c) {
+            const fam = familyOf(c), known = fam.filter(y => isLearned(y.ch)).length, snd = fam.filter(y => SOUND[y.ch] && SOUND[y.ch][0] === c).length;
+            sheet(`<h2>Семья ${hz(c)}</h2><div class="mut">${partName(c) ? partName(c) + ' · ' : ''}${snd >= 2 ? 'подсказывает звук' : 'подсказывает смысл'} · знаешь ${known} из ${fam.length}</div>
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${fam.map(y => `<div class="opt hzopt" style="min-height:76px;font-size:30px;${isLearned(y.ch) ? 'border-color:#2E6B4F' : 'opacity:.4'}"><span class="hz" lang="zh-Hans">${y.ch}</span><span class="small" style="font-size:12px">${isLearned(y.ch) ? y.py : '?'}</span></div>`).join('')}</div>
+              <button class="btn" data-s="close">Понятно</button>`);
+          }
           function partsNames(x) {
             return x.parts.map(c => partName(c) ? `${c} ${partName(c)}` : c).join(' + ');
           }
@@ -1244,7 +1277,12 @@ jobs:
            ['Все печати собраны!', 'All seals collected!'], ['Печатей пока нет', 'No seals yet'], ['Сундук дал очки.', 'The chest gave you points.'], ['Выполни 3 задания дня — откроешь сундук с печатью.', 'Complete 3 daily quests to open a chest with a seal.'],
            ['Новая печать · +15 очков', 'New seal · +15 points'], ['Печати из сундука', 'Seals from the chest'], ['Коллекция печатей', 'Seal collection'], ['Каждый день — 3 задания. Все выполнены — сундук с новой печатью.', 'Every day — 3 quests. Complete them all for a chest with a new seal.'],
            ['Забрать', 'Collect'], ['Печати', 'Seals'], ['Все уроки', 'All lessons'], ['Пока нечего повторять', 'Nothing to review yet'], ['Тренировка', 'Practice'], ['Повторение', 'Review'],
-           ['новых знака · 3 минуты', 'new characters · 3 minutes'], ['Рисунок', 'Picture'], ['Медленно', 'Slowly'], ['Подсказка звука', 'Sound hint'],
+           ['новых знака · 3 минуты', 'new characters · 3 minutes'], ['новых знаков · 3 минуты', 'new characters · 3 minutes'], ['новый знак · 3 минуты', 'new character · 3 minutes'],
+           ['Уже знаю этот знак', 'I already know this one'], ['ты узнаёшь', 'you recognise'], ['Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.', 'Tap a character to open its card, or "Review topic" to practise without changing your schedule.'], ['Отлично — этот знак пропускаем', 'Great — skipping this one'], ['Исправь ошибки', 'Fix your mistakes'], ['знаки, где ты ошибся · быстрый урок', 'characters you got wrong · a quick round'],
+           ['подсказывает звук', 'hints at the sound'], ['подсказывает смысл', 'hints at the meaning'], ['Семья', 'Family'], ['знаешь', 'you know'],
+           ['знаков в обычном тексте', 'of the characters in everyday text'], ['Ты узнаёшь', 'You recognise'], ['после всех наборов будет', 'after all sets'], ['заморозка серии', 'streak freeze'], ['заморозки серии', 'streak freezes'],
+           ['Пропущенный день закрыла заморозка — серия цела!', 'A streak freeze covered the missed day — your streak is safe!'], ['Неделя серии — держи заморозку: один пропуск не сбросит серию', 'A week in a row — here is a streak freeze: one missed day will not break your streak'],
+           ['Цвет — насколько крепко знак в памяти: серый — ещё нет, зелёный — учишь, тёмно-зелёный — крепко, золотой — надолго.', 'Colour shows how well you know it: grey — not yet, green — learning, dark green — solid, gold — long-term.'], ['Рисунок', 'Picture'], ['Медленно', 'Slowly'], ['Подсказка звука', 'Sound hint'],
            ['Часть иероглифа подсказывает чтение — так устроено большинство иероглифов.', 'Part of the character hints at its reading — most characters work this way.'],
            ['это настоящий древний рисунок.', 'this is a real ancient picture.'], ['На самом деле', 'Actually'], ['Ещё раз', 'Again'], ['Запомнил', 'Got it'], ['К списку', 'To the list'],
            ['Превратить в иероглиф', 'Turn into a character'], ['Запоминалка', 'Memory aid'], ['Подсказка', 'Hint'], ['Встретишь в', 'You will see it in'], ['Нарисовать', 'Draw'],
@@ -1330,9 +1368,15 @@ jobs:
             let main;
             if (nl) {
               const items = DAYS[nl.d].items.slice(nl.c * PER, nl.c * PER + PER);
-              main = `<button class="lessonbtn" data-a="lesson" data-v="${nl.d}.${nl.c}"><span class="hz" lang="zh-Hans" style="font-size:40px;line-height:1">${items[0][0]}</span><span class="grow"><b>Урок ${nl.c + 1} из ${lessonsIn(nl.d)} · ${dayName(nl.d)} · ${DAYS[nl.d].title}</b><br><span>${items.length} новых знака · 3 минуты</span></span><span aria-hidden="true" style="font-size:24px">›</span></button>`;
+              main = `<button class="lessonbtn" data-a="lesson" data-v="${nl.d}.${nl.c}"><span class="hz" lang="zh-Hans" style="font-size:40px;line-height:1">${items[0][0]}</span><span class="grow"><b>Урок ${nl.c + 1} из ${lessonsIn(nl.d)} · ${dayName(nl.d)} · ${DAYS[nl.d].title}</b><br><span>${items.length} ${plural(items.length, 'новый знак', 'новых знака', 'новых знаков')} · 3 минуты</span></span><span aria-hidden="true" style="font-size:24px">›</span></button>`;
             } else main = `<div class="card center"><b>Все наборы пройдены!</b><span class="small mut">Играй в «Пары», «Блиц» и читай истории — так знаки останутся в памяти.</span></div>`;
-            const rev = due.length ? `<button class="review" data-a="review"><div class="grow"><b>Повторить: ${due.length}</b><br><span>знаки, которые пора освежить · +5 очков</span></div><span style="font-size:22px">›</span></button>` : '';
+            const miss = (S.miss || []).filter(c => BY[c]).length;
+            const fix = miss >= 3 ? `<button class="review" data-a="fix" style="background:#FBE9E7;color:#7A1C14"><div class="grow"><b>Исправь ошибки: ${Math.min(20, miss)}</b><br><span>знаки, где ты ошибся · быстрый урок</span></div><span style="font-size:22px">›</span></button>` : '';
+            if (S.frozeNote) { S.frozeNote = 0; save(); setTimeout(() => toast('Пропущенный день закрыла заморозка — серия цела!'), 400); }
+            if (S.freezeNew) { S.freezeNew = 0; save(); setTimeout(() => toast('Неделя серии — держи заморозку: один пропуск не сбросит серию'), 400); }
+            const rp = readPct(), rpa = readPctAll();
+            const reading = rpa ? `<div style="margin-top:10px"><div class="small"><b>Ты узнаёшь ${rp}%</b> знаков в обычном тексте</div><div class="small mut">после всех наборов будет ${rpa}%</div><div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.min(100, rp)}%"></i></div></div>` : '';
+            const rev = due.length ? `<button class="review" data-a="review"><div class="grow"><b>Повторить: ${Math.min(20, due.length)}${due.length > 20 ? ` из ${due.length}` : ''}</b><br><span>знаки, которые пора освежить · +5 очков</span></div><span style="font-size:22px">›</span></button>` : '';
             const can = n >= 5;
             const tiles = `<div class="grid2">
               <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
@@ -1347,14 +1391,14 @@ jobs:
             const words = WORDS.filter(wordOpen).length;
             return `<div style="display:contents">
             <div class="row"><h1 class="grow">Сегодня</h1>
-            <div class="pill" aria-label="Дней подряд: ${st}">${ICON.flame}${st} ${plural(st, 'день', 'дня', 'дней')}</div>
+            <div class="pill" aria-label="Дней подряд: ${st}">${ICON.flame}${st} ${plural(st, 'день', 'дня', 'дней')}${S.freeze ? ` · ❄${S.freeze}` : ''}</div>
             <button class="icon" data-a="menu" aria-label="Меню">${ICON.menu}</button></div>
             <div class="card row" style="gap:16px">${ring}<div class="grow"><div style="font-weight:800">Цель дня: ${g} очков</div><div class="small mut">${goalTxt}</div></div></div>
-            ${main}${rev}${questCard()}${tiles}${story}
+            ${main}${rev}${fix}${questCard()}${tiles}${story}
             <div class="soft"><div style="font-weight:800;margin-bottom:8px">Ты уже читаешь</div><div class="stats">
               <button data-a="list"><b>${n}</b><span>${plural(n, 'иероглиф', 'иероглифа', 'иероглифов')} из ${ALL.length}</span></button>
               <button data-a="words"><b>${words}</b><span>${plural(words, 'слово', 'слова', 'слов')}</span></button>
-              <button data-a="stories"><b>${open.length}</b><span>${plural(open.length, 'история', 'истории', 'историй')}</span></button></div></div>
+              <button data-a="stories"><b>${open.length}</b><span>${plural(open.length, 'история', 'истории', 'историй')}</span></button></div>${reading}</div>
             <button class="btn ghost" data-a="path">Все уроки по дням</button>
             </div>`;
           }
@@ -1389,7 +1433,7 @@ jobs:
               <div class="small mut">Каждый день — 3 задания. Все выполнены — сундук с новой печатью.</div>
               <div class="bottom"><button class="btn" data-a="home">${CHnew ? 'Забрать' : 'На главную'}</button></div></div>`;
           }
-          function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
+          function plural(n, a, b, c) { if (LANG === 'en') return n === 1 ? a : c; const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
           function pathView() {
             const cur = currentDay();
             let last = 0; for (let i = 0; i < DAYS.length; i++) if (dayOpen(i)) last = i;
@@ -1411,8 +1455,9 @@ jobs:
 
           /* ---------- lesson & review sessions ---------- */
           function soundOn() { return S.opts.snd !== false; } // speak() itself stays silent when there is no voice
+          function canBuild(x) { return !!x.parts && (x.day < W1 || !SOUND[x.ch]) && x.parts.every(c => BY[c] || KEYPARTS[c]); }
           function pickKind(x) {
-            return x.parts ? (Math.random() < .6 ? 'build' : 'char') : (Math.random() < .5 ? 'meaning' : 'char');
+            return canBuild(x) ? (Math.random() < .6 ? 'build' : 'char') : (Math.random() < .5 ? 'meaning' : 'char');
           }
           function startLesson(d, c) {
             if (c === undefined) { c = 0; while (c < lessonsIn(d) - 1 && lessonDone(d, c)) c++; }
@@ -1422,15 +1467,15 @@ jobs:
             for (let i = 0; i < items.length; i += 2) {
               const two = items.slice(i, i + 2);
               two.forEach(x => q.push({ t: 'card', ch: x.ch }));
-              shuffle(two).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? 'build' : 'meaning' }));
+              shuffle(two).forEach(x => q.push({ t: 'q', ch: x.ch, kind: canBuild(x) ? 'build' : 'meaning' }));
             }
             const old = shuffle(ALL.filter(x => isLearned(x.ch) && items.indexOf(x) < 0)).slice(0, 2);
-            shuffle(items.concat(old)).forEach(x => q.push({ t: 'q', ch: x.ch, kind: x.parts ? (Math.random() < .5 ? 'build' : 'char') : 'char' }));
+            shuffle(items.concat(old)).forEach(x => q.push({ t: 'q', ch: x.ch, kind: canBuild(x) ? (Math.random() < .5 ? 'build' : 'char') : 'char' }));
             L = { mode: 'lesson', day: d, chunk: c, q: q, i: 0, total: q.length, wrong: 0, ans: null, before: learnedCount(), xp: 0 };
             go('lesson');
           }
           function startReview(list, practiceDay) {
-            const items = shuffle(list).slice(0, 20);
+            const items = shuffle(list.slice().sort((a, b) => ((S.items[a.ch] || {}).due || 0) - ((S.items[b.ch] || {}).due || 0) || ((S.items[a.ch] || {}).box || 0) - ((S.items[b.ch] || {}).box || 0)).slice(0, 20));
             if (!items.length) { toast('Пока нечего повторять'); return; }
             L = { mode: practiceDay === undefined ? 'review' : 'practice', day: practiceDay, q: items.map(x => ({ t: 'q', ch: x.ch, kind: pickKind(x) })), i: 0, wrong: 0, ans: null, graded: {} };
             L.total = L.q.length;
@@ -1458,7 +1503,7 @@ jobs:
             const notes = (snd ? `<div class="soft small"><b>Подсказка звука:</b> ${hz(snd[0])} ${snd[1]} → ${hz(x.ch)} ${x.py}. Часть иероглифа подсказывает чтение — так устроено большинство иероглифов.</div>` : '')
               + (real ? `<div class="small mut"><b>На самом деле:</b> ${real}</div>` : (x.pic ? '<div class="small mut"><b>На самом деле:</b> это настоящий древний рисунок.</div>' : ''));
             const actions = inLesson
-              ? `<div class="btns"><button class="btn grey" data-a="again">Ещё раз</button><button class="btn green" data-a="got" ${x.pic ? 'id="gotBtn"' : ''}>Запомнил</button></div>`
+              ? `<div class="btns"><button class="btn grey" data-a="again">Ещё раз</button><button class="btn green" data-a="got" ${x.pic ? 'id="gotBtn"' : ''}>Запомнил</button></div>${L.mode === 'lesson' && !isLearned(x.ch) ? '<button class="btn ghost" data-a="know" style="min-height:44px">Уже знаю этот знак</button>' : ''}`
               : `<button class="btn" data-a="list">К списку</button>`;
             return `${first}<div class="card center">${stage}${x.pic ? `<button class="btn ghost" id="morph" data-a="morph" style="min-height:44px;width:auto;padding:0 18px">Превратить в иероглиф</button>` : ''}
               ${pyLine}<div class="mean">${x.ru}</div></div>
@@ -1466,6 +1511,8 @@ jobs:
               ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
               <div class="bottom">${inLesson ? '' : `<button class="btn ghost" data-a="draw" data-v="${x.ch}" style="min-height:44px">Нарисовать</button>`}${actions}</div>`;
           }
+          function meanWords(ru) { return ru.toLowerCase().split(/[,;()]/).map(w => w.trim()).filter(Boolean); }
+          function clash(a, b) { const A = meanWords(a), B = meanWords(b); return A.some(w => B.indexOf(w) >= 0); }
           function optionsFor(x, n, bySound) {
             const sameDay = shuffle(ALL.filter(y => y.ch !== x.ch && y.day === x.day && y.ru !== x.ru));
             const known = shuffle(ALL.filter(y => y.ch !== x.ch && y.day !== x.day && isLearned(y.ch)));
@@ -1473,7 +1520,7 @@ jobs:
             const out = [], used = { [x.ru]: 1 }, usedPy = { [x.py.toLowerCase()]: 1 };
             for (const y of pool) {
               if (out.length >= n - 1) break;
-              if (used[y.ru] || out.indexOf(y) >= 0 || (bySound && usedPy[y.py.toLowerCase()])) continue;
+              if (used[y.ru] || out.indexOf(y) >= 0 || (bySound && usedPy[y.py.toLowerCase()]) || clash(y.ru, x.ru) || out.some(o => clash(o.ru, y.ru))) continue;
               used[y.ru] = 1; usedPy[y.py.toLowerCase()] = 1; out.push(y);
             }
             return shuffle(out.concat([x]));
@@ -1523,11 +1570,17 @@ jobs:
               <div style="display:flex;flex-direction:column;gap:8px">${open.map(wordRow).join('') || '<div class="mut">Пройди первый день — и появятся первые слова.</div>'}</div>
               ${locked ? `<div class="small mut" style="text-align:center">Ещё ${locked} ждут впереди</div>` : ''}</div>`;
           }
+          function boxStyle(ch) {
+            const b = (S.items[ch] || {}).box || 0;
+            return b === 0 ? 'opacity:.55' : b <= 2 ? 'border-color:#7AB378;background:#F1F8EE' : b <= 4 ? 'border-color:#2E6B4F;background:#DCEFD9' : 'border-color:#C9962B;background:#FFF4D6';
+          }
           function listView() {
             const cells = DAYS.map((d, i) => { const n = d.items.filter(a => isLearned(a[0])).length; return `<div class="row" style="margin-top:6px"><div class="small mut grow">${dayName(i)} · ${d.title} · выучено ${n} из ${d.items.length}</div>${n >= 2 ? `<button class="btn ghost" style="width:auto;min-height:44px;padding:0 14px;font-size:14px" data-a="practice" data-v="${i}">Повторить тему</button>` : ''}</div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${d.items.map(a =>
-              `<button class="opt hzopt" style="min-height:64px;font-size:34px;${isLearned(a[0]) ? 'border-color:#2E6B4F' : 'opacity:.75'}" data-a="view" data-v="${a[0]}" aria-label="${a[2]}" lang="zh-Hans">${hz(a[0])}</button>`).join('')}</div>`; }).join('');
+              `<button class="opt hzopt" style="min-height:64px;font-size:34px;${boxStyle(a[0])}" data-a="view" data-v="${a[0]}" aria-label="${a[2]}" lang="zh-Hans">${hz(a[0])}</button>`).join('')}</div>`; }).join('');
             return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Все иероглифы</h2></div>
-              <div class="soft small">Зелёная рамка — выучено. Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.</div>${cells}</div>`;
+              <div class="card"><div style="font-weight:800">${learnedCount()} из ${ALL.length} · ты узнаёшь ${readPct()}% знаков в обычном тексте</div><div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.round(learnedCount() / ALL.length * 100)}%"></i></div>
+              <div class="small mut" style="margin-top:6px">Цвет — насколько крепко знак в памяти: серый — ещё нет, зелёный — учишь, тёмно-зелёный — крепко, золотой — надолго.</div></div>
+              <div class="soft small">Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.</div>${cells}</div>`;
           }
           let viewing = null;
           function viewCard() {
@@ -1556,6 +1609,7 @@ jobs:
               case 'gpick': gameAnswer(v); break;
               case 'gnext': gameNext(); break;
               case 'part': { const [c, of] = v.split('|'), y = BY[c], k = KEYPARTS[c], sn = SOUND[of] && SOUND[of][0] === c;
+                if (familyOf(c).length >= 2) { openFamily(c); break; }
                 toast(c + ' — ' + (y ? y.ru : partName(c)) + (sn ? (LANG === 'en' ? ' · hints at the sound' : ' · подсказывает звук') : (LANG === 'en' ? ' · hints at the meaning' : ' · подсказывает смысл'))); break; }
               case 'bz': blitzAnswer(v); break;
               case 'bzAgain': startBlitz(); break;
@@ -1575,6 +1629,10 @@ jobs:
                 save(); quest('story'); go('home'); break;
               }
               case 'review': startReview(dueList()); break;
+              case 'fix': { const list = (S.miss || []).map(c => BY[c]).filter(Boolean); if (!list.length) break; startReview(list); L.fix = true; break; }
+              case 'know': { const ch = L.q[L.i].ch, r = rec(ch); r.box = Math.max(r.box, 3); r.due = today() + INTERVAL[r.box]; markActive(); save();
+                L.q = L.q.filter((q, k) => k <= L.i || q.ch !== ch); L.total = L.q.length; L.i++; L.ans = null; if (L.i >= L.q.length) finishLesson(); toast('Отлично — этот знак пропускаем'); render(); break; }
+              case 'family': openFamily(v); break;
               case 'reviewAll': startReview(dueList().length ? dueList() : ALL.filter(x => isLearned(x.ch))); break;
               case 'morph': { const s = document.getElementById('stage'); if (s) { s.classList.add('shown'); el.remove(); } break; }
               case 'got': learn(L.q[L.i].ch); L.i++; L.ans = null; render(); break;
@@ -1590,7 +1648,8 @@ jobs:
                   if (L.combo === 3 || L.combo === 5 || L.combo === 10) setTimeout(() => sfx('combo'), 250);
                   if (L.combo === 5) quest('combo');
                 } else L.combo = 0;
-                if (!ok) { L.wrong++; L.q.push({ t: 'q', ch: step.ch, kind: step.kind }); }
+                if (!ok) { L.wrong++; L.q.push({ t: 'q', ch: step.ch, kind: step.kind }); missAdd(step.ch); }
+                else if (L.fix && !L.missed) missDel(step.ch);
                 if (L.mode === 'review' && !L.graded[step.ch]) { L.graded[step.ch] = 1; grade(step.ch, ok); }
                 if (L.mode === 'lesson' && L.i === L.q.length - 1 && ok) finishLesson();
                 render(); break;
@@ -1621,7 +1680,7 @@ jobs:
           function startPairs() {
             const due = shuffle(dueList()), pool = due.concat(shuffle(ALL.filter(x => isLearned(x.ch) && due.indexOf(x) < 0)));
             const pick = [], used = {};
-            for (const x of pool) { if (pick.length >= 5) break; if (!used[x.ru]) { used[x.ru] = 1; pick.push(x); } }
+            for (const x of pool) { if (pick.length >= 5) break; if (!used[x.ru] && !pick.some(p => clash(p.ru, x.ru))) { used[x.ru] = 1; pick.push(x); } }
             if (pick.length < 5) { toast('Нужно хотя бы 5 выученных знаков'); return; }
             PR = { items: pick, left: shuffle(pick.map(x => x.ch)), right: shuffle(pick.map(x => x.ch)), found: {}, sel: null, bad: null, t0: Date.now(), miss: 0 };
             go('pairs');
@@ -1724,7 +1783,7 @@ jobs:
           function lkGroups() { return LOOKALIKE.filter(g => g.filter(isLearned).length >= 2); }
           function gq(kind) {
             if (kind === 'guess') {
-              const pool = GUESS.filter(g => !isLearned(g[0])), src = pool.length >= 3 ? pool : GUESS, g = src[Math.floor(Math.random() * src.length)], key = g[4];
+              const pool = GUESS.filter(g => !BY[g[0]]), src = pool.length >= 3 ? pool : GUESS, g = src[Math.floor(Math.random() * src.length)], key = g[4];
               const others = shuffle(Object.keys(KEYPARTS).filter(k => k !== key)).slice(0, 2);
               return { kind: kind, ch: g[0], py: g[1], mean: LANG === 'en' ? g[3] : g[2], key: key, opts: shuffle([key].concat(others)) };
             }
