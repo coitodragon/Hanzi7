@@ -6,14 +6,15 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const args = process.argv.slice(2), json = args.includes('--json');
 const root = args.find(a => !a.startsWith('--')) || path.join(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'src/data.js'), 'utf8');
-const ctx = { localStorage: { getItem: () => null }, console };
+const more = path.join(root, 'docs/data/more.js');   // sets after the first week (tools/build_more.py)
+const src = fs.readFileSync(path.join(root, 'src/data.js'), 'utf8') + (fs.existsSync(more) ? '\n' + fs.readFileSync(more, 'utf8') : '');
+const ctx = { localStorage: { getItem: () => null }, console }; ctx.window = ctx;
 vm.createContext(ctx);
 vm.runInContext(src + '\n;this.__d = { DAYS, WORDS, STORIES, SEALS, SYL, WREC: typeof WREC === "undefined" ? new Set() : WREC, SREC: typeof SREC === "undefined" ? new Set() : SREC };', ctx);
 const D = ctx.__d;
 
 // Characters that are only read with the light (neutral) tone: Tone Perfect has no such syllables, the phone voice reads them.
-const NEUTRAL = new Set(['的', '吗', '们', '了', '呢', '吧', '么']);
+const NEUTRAL = new Set(['的', '吗', '们', '了', '呢', '吧', '么', '着']);
 const VOICES = ['FV1', 'FV2', 'MV1', 'MV2'];
 const isPunct = t => t.length < 2;
 const hex = t => Array.from(t).map(c => c.codePointAt(0).toString(16)).join('-');
