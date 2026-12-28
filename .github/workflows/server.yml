@@ -60,6 +60,9 @@ jobs:
           curl -s "$url/health"; echo
           c=$(curl -s -X POST "$url/class/create" -H 'Content-Type: application/json' -d '{"name":"CI test"}'); echo "$c"
           code=$(echo "$c" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).code))")
+          tkey=$(echo "$c" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).tkey))")
+          curl -s -X POST "$url/class/chars" -H 'Content-Type: application/json' -d "{\"code\":\"$code\",\"tkey\":\"wrong\",\"chars\":\"@msu1.1\"}"; echo
+          curl -s -X POST "$url/class/chars" -H 'Content-Type: application/json' -d "{\"code\":\"$code\",\"tkey\":\"$tkey\",\"chars\":\"@msu1.1|@msu1.3|你好<b>x\"}"; echo
           curl -s -X POST "$url/class/join" -H 'Content-Type: application/json' -d "{\"code\":\"$code\",\"nick\":\"ci\",\"did\":\"ci-dev\",\"show\":true}"; echo
           t=$(($(date +%s%3N)-5000)); curl -s -X POST "$url/sync" -H 'Content-Type: application/json' -d "{\"code\":\"$code\",\"did\":\"ci-dev\",\"events\":[{\"id\":\"e1-$GITHUB_RUN_ID\",\"ch\":\"人\",\"ok\":1,\"ts\":$t},{\"id\":\"e2-$GITHUB_RUN_ID\",\"ch\":\"人\",\"ok\":1,\"ts\":$((t+100))},{\"id\":\"e3-$GITHUB_RUN_ID\",\"ch\":\"口\",\"ok\":0,\"ts\":$((t+2000))}]}"; echo
           curl -s "$url/class/board?code=$code&did=ci-dev"; echo
