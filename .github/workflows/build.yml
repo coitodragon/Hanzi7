@@ -128,7 +128,7 @@ jobs:
                   </intent>
               </queries>
               <application
-                  android:label="Иероглифы"
+                  android:label="Hanzi7"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher"
                   android:allowBackup="false"
@@ -221,7 +221,7 @@ jobs:
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
           <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
-          <title>Иероглифы за неделю</title>
+          <title>Hanzi7 — Chinese characters</title>
           <script>/* app-engine 1.0.0 */window.APP_CONFIG={"name": "Иероглифы за неделю", "lang": "ru", "tagline": "Китайские иероглифы через картинки: рисунок превращается в знак, знаки складываются в слова. Без интернета.", "data": ["Прогресс обучения — в памяти приложения на телефоне.", "Копии прогресса — в папке Download/Hanzi7, только если вы сами нажмёте «Сохранить копию»."], "permissions": [{"name": "Интернет", "why": "проверить и скачать обновление с GitHub", "github": true}, {"name": "Установка приложений", "why": "поставить скачанное обновление через установщик Android, только после вашего подтверждения", "github": true}], "author": "coitodragon", "color": "#B3261E"};</script>
           <script>
           /* Hanzi7: English UI by default, Russian if chosen in Settings (read before the engine starts) */
