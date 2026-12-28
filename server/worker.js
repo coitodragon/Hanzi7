@@ -19,7 +19,12 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS events_dev ON events (did, day)`,
 ];
 let ready = false;
-async function init(db) { if (!ready) { await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; } }
+async function init(db) {
+  if (ready) return;
+  await db.batch(SCHEMA.map(s => db.prepare(s)));
+  try { await db.prepare('ALTER TABLE classes ADD COLUMN chars TEXT').run(); } catch (e) { }   // class program (added build-23); fails when it already exists
+  ready = true;
+}
 
 async function gh(env, path, method, body) {
   const r = await fetch(`https://api.github.com/repos/${env.REPO}${path}`, {
@@ -89,24 +94,34 @@ const DAY_CAP = 300, GAP_MS = 700;
 function weekStart(now) { const d = new Date(now); const wd = (d.getUTCDay() + 6) % 7; return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - wd); }
 async function body(req) { try { return await req.json(); } catch (e) { return {}; } }
 const nickOk = n => clean(n, 20).replace(/[<>&"]/g, '');
+// Class program: groups split by "|": "@msu1.3" = lesson 3 of a textbook in the app, or the class's own characters (Chinese only).
+const charsOk = v => String(v == null ? '' : v).split('|').map(g => /^@[a-z0-9]{2,8}\.\d{1,2}$/.test(g) ? g : Array.from(new Set(Array.from(g).filter(c => /[\u3400-\u9fff]/.test(c)))).join('')).filter(Boolean).slice(0, 40).join('|').slice(0, 1500);
 
 async function classCreate(req, env) {
   const b = await body(req), name = nickOk(b.name) || 'Class', db = env.DB; await init(db);
   const ip = req.headers.get('CF-Connecting-IP') || '';
   let code = rnd(6); while (await db.prepare('SELECT 1 FROM classes WHERE code = ?').bind(code).first()) code = rnd(6);
-  const tkey = rnd(16);
-  await db.prepare('INSERT INTO classes (code, tkey, name, ts) VALUES (?,?,?,?)').bind(code, tkey, name, Date.now()).run();
-  return json({ ok: true, code, tkey, name });
+  const tkey = rnd(16), chars = charsOk(b.chars);
+  await db.prepare('INSERT INTO classes (code, tkey, name, ts, chars) VALUES (?,?,?,?,?)').bind(code, tkey, name, Date.now(), chars).run();
+  return json({ ok: true, code, tkey, name, chars });
+}
+async function classChars(req, env) {          // the teacher changes the class program
+  const b = await body(req), code = clean(b.code, 6), db = env.DB; await init(db);
+  const c = await db.prepare('SELECT tkey FROM classes WHERE code = ?').bind(code).first();
+  if (!c || c.tkey !== clean(b.tkey, 16)) return json({ ok: false }, 403);
+  const chars = charsOk(b.chars);
+  await db.prepare('UPDATE classes SET chars = ? WHERE code = ?').bind(chars, code).run();
+  return json({ ok: true, chars });
 }
 async function classJoin(req, env) {
   const b = await body(req), code = clean(b.code, 6).toUpperCase(), did = clean(b.did, 40), nick = nickOk(b.nick), db = env.DB; await init(db);
   if (!did || !nick) return json({ ok: false, err: 'missing' }, 400);
-  const c = await db.prepare('SELECT name FROM classes WHERE code = ?').bind(code).first();
+  const c = await db.prepare('SELECT name, chars FROM classes WHERE code = ?').bind(code).first();
   if (!c) return json({ ok: false, err: 'no class' }, 404);
   const n = await db.prepare('SELECT COUNT(*) n FROM members WHERE code = ?').bind(code).first();
   if (n.n >= 300) return json({ ok: false, err: 'full' }, 403);
   await db.prepare('INSERT INTO members (code, did, nick, show, ts, last) VALUES (?,?,?,?,?,?) ON CONFLICT(code, did) DO UPDATE SET nick = excluded.nick, show = excluded.show').bind(code, did, nick, b.show ? 1 : 0, Date.now(), Date.now()).run();
-  return json({ ok: true, name: c.name });
+  return json({ ok: true, name: c.name, chars: c.chars || '' });
 }
 async function classSet(req, env) {
   const b = await body(req), code = clean(b.code, 6), did = clean(b.did, 40), db = env.DB; await init(db);
@@ -149,7 +164,7 @@ async function sync(req, env) {
 }
 async function board(url, env) {
   const code = clean(url.searchParams.get('code'), 6), did = clean(url.searchParams.get('did'), 40), tkey = clean(url.searchParams.get('tkey'), 16), db = env.DB; await init(db);
-  const c = await db.prepare('SELECT name, tkey FROM classes WHERE code = ?').bind(code).first();
+  const c = await db.prepare('SELECT name, tkey, chars FROM classes WHERE code = ?').bind(code).first();
   if (!c) return json({ ok: false, err: 'no class' }, 404);
   const teacher = tkey && tkey === c.tkey, ws = weekStart(Date.now());
   const rows = (await db.prepare('SELECT m.did, m.nick, m.show, m.last, COALESCE(SUM(e.ok), 0) pts FROM members m LEFT JOIN events e ON e.code = m.code AND e.did = m.did AND e.ts >= ? WHERE m.code = ? GROUP BY m.did ORDER BY pts DESC').bind(ws, code).all()).results;
@@ -157,7 +172,7 @@ async function board(url, env) {
   if (!teacher && !me) return json({ ok: false, err: 'not a member' }, 403);
   const total = rows.reduce((t, r) => t + r.pts, 0);
   const list = rows.filter(r => teacher || r.show || r.did === did).map(r => ({ nick: r.nick, pts: r.pts, me: r.did === did ? 1 : 0, hidden: r.show ? 0 : 1, ...(teacher ? { who: r.did.slice(0, 8), last: r.last } : {}) }));
-  const out = { ok: true, name: c.name, week: ws, members: rows.length, total, goal: Math.max(1, rows.length) * 100, list, rank: me ? rows.indexOf(me) + 1 : 0 };
+  const out = { ok: true, name: c.name, week: ws, members: rows.length, total, goal: Math.max(1, rows.length) * 100, list, rank: me ? rows.indexOf(me) + 1 : 0, chars: c.chars || '' };
   if (teacher) out.missed = (await db.prepare('SELECT ch, COUNT(*) n, COUNT(DISTINCT did) s FROM events WHERE code = ? AND ok = 0 AND ts >= ? GROUP BY ch ORDER BY s DESC, n DESC LIMIT 12').bind(code, ws - 7 * 864e5).all()).results;
   return json(out);
 }
@@ -174,6 +189,7 @@ export default {
       if (req.method === 'POST' && url.pathname === '/class/show') return await classSet(req, env);
       if (req.method === 'POST' && url.pathname === '/class/leave') return await classLeave(req, env);
       if (req.method === 'POST' && url.pathname === '/class/kick') return await classKick(req, env);
+      if (req.method === 'POST' && url.pathname === '/class/chars') return await classChars(req, env);
       if (req.method === 'POST' && url.pathname === '/sync') return await sync(req, env);
       if (url.pathname === '/class/board') return await board(url, env);
       if (url.pathname === '/health') return json({ ok: true, issues: !!env.ISSUES_TOKEN });

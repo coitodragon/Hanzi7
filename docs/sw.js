@@ -1,7 +1,7 @@
 // Офлайн-режим: приложение кешируется при первом открытии.
-const CACHE = 'hanzi7-v18';
+const CACHE = 'hanzi7-v19';
 const AUDIO = 'hanzi7-audio';   // sounds stay cached across updates (never deleted by an update)
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './data/more.js', './data/scenes.js'];
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './data/more.js', './data/scenes.js', './data/msu.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
