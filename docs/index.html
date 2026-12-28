@@ -925,6 +925,10 @@ if (typeof XTRA !== 'undefined') XTRA.forEach(a => { if (BY[a[0]]) return; RAW[a
 let CMISS = [];                                                 // characters of the class program the app has no data for
 function classDays() {
   DAYS.length = NC; CMISS = [];
+  (typeof BOOKS !== 'undefined' ? BOOKS : []).forEach(b => b.lessons.forEach((l, i) => {   // textbook lessons: open to everyone
+    const items = Array.from(l.c).filter(c => RAW[c]).map(c => RAW[c]);
+    if (items.length) DAYS.push({ title: l.t[LANG === 'en' ? 1 : 0], intro: 'Знаки урока учебника по порядку. Знаки, которые ты уже знаешь, засчитываются сразу.', items: items, book: b.id, n: i + 1 });
+  }));
   let own = 0; const seen = new Set();
   (S.cls && S.cls.chars ? S.cls.chars.split('|') : []).forEach(g => {
     let t, cs; const m = /^@(\w+)\.(\d+)$/.exec(g);
@@ -933,10 +937,15 @@ function classDays() {
     cs = cs.filter(c => !seen.has(c)); cs.forEach(c => seen.add(c));
     cs.filter(c => !RAW[c]).forEach(c => CMISS.push(c));
     const items = cs.filter(c => RAW[c]).map(c => RAW[c]);
-    if (items.length) DAYS.push({ title: t, intro: 'Знаки из программы вашего класса.', items: items, cls: 1 });
+    if (items.length) DAYS.push({ title: t, intro: 'Знаки из программы вашего класса.', items: items, cls: 1, n: DAYS.filter(d => d.cls).length + 1 });
   });
 }
-function classCount() { const s = new Set(); DAYS.slice(NC).forEach(d => d.items.forEach(a => s.add(a[0]))); return s.size; }
+function bookCard() {
+  if (classCount() || typeof BOOKS === 'undefined' || !BOOKS.length) return '';
+  const ix = DAYS.map((d, i) => d.book ? i : -1).filter(i => i >= 0), done = ix.filter(i => dayDone(i)).length;
+  return `<button class="review" data-a="book" style="background:#EEF0FA;color:#27305E"><div class="grow"><b>Учебник MSU · Elementary Chinese I</b><br><span>${ix.length} ${plural(ix.length, 'урок', 'урока', 'уроков')} по книге${done ? ` · пройдено ${done}` : ''}</span></div><span style="font-size:22px">›</span></button>`;
+}
+function classCount() { const s = new Set(); DAYS.filter(d => d.cls).forEach(d => d.items.forEach(a => s.add(a[0]))); return s.size; }
 function programSize() { const s = new Set(); DAYS.forEach(d => d.items.forEach(a => s.add(a[0]))); return s.size; }
 function storyDay(st) { let m = 0; st.lines.forEach(l => l[0].forEach(t => { if (t.length > 1) Array.from(t[0]).forEach(c => { if (BY[c]) m = Math.max(m, BY[c].day); }); })); return m; }
 STORIES.sort((a, b) => storyDay(a) - storyDay(b));
@@ -987,14 +996,14 @@ const PER = 4;
 /* The first week (7 days) comes from data.js; data/more.js adds sets after it. A set opens when 80% of the previous one is learned. */
 const W1 = typeof WEEK1 === 'number' ? WEEK1 : DAYS.length;
 const OPEN_AT = 0.8;
-function dayName(i) { return i >= NC ? 'Класс' : i < W1 ? `День ${i + 1}` : `Набор ${i - W1 + 1}`; }
+function dayName(i) { return i >= NC ? (DAYS[i].cls ? 'Класс' : 'Учебник') : i < W1 ? `День ${i + 1}` : `Набор ${i - W1 + 1}`; }
 function learnedIn(i) { return DAYS[i].items.filter(a => isLearned(a[0])).length; }
 function dayOpen(i) { return i === 0 || dayDone(i) || dayDone(i - 1) || learnedIn(i - 1) >= Math.ceil(DAYS[i - 1].items.length * OPEN_AT); }
 function lessonsIn(d) { return Math.ceil(DAYS[d].items.length / PER); }
 function lessonDone(d, c) { if (d >= NC) return DAYS[d].items.slice(c * PER, c * PER + PER).every(a => isLearned(a[0])); return !!S.days[d] || !!(S.les && S.les[d + '.' + c]); }
 function dayDone(i) { if (i < NC && S.days[i]) return true; for (let c = 0; c < lessonsIn(i); c++) if (!lessonDone(i, c)) return false; return true; }
 function currentDay() { for (let i = 0; i < NC; i++) if (!dayDone(i)) return i; return -1; }
-function nextClassLesson() { for (let d = NC; d < DAYS.length; d++) for (let c = 0; c < lessonsIn(d); c++) if (!lessonDone(d, c)) return { d: d, c: c }; return null; }
+function nextClassLesson() { for (let d = NC; d < DAYS.length; d++) if (DAYS[d].cls) for (let c = 0; c < lessonsIn(d); c++) if (!lessonDone(d, c)) return { d: d, c: c }; return null; }
 function nextLesson() { const k = nextClassLesson(); if (k) return k; const d = currentDay(); if (d < 0) return null; for (let c = 0; c < lessonsIn(d); c++) if (!lessonDone(d, c)) return { d: d, c: c }; return null; }
 function lessonsDoneIn(d) { let n = 0; for (let c = 0; c < lessonsIn(d); c++) if (lessonDone(d, c)) n++; return n; }
 /* points: daily goal and total */
@@ -1177,7 +1186,9 @@ EN_UI.push(['Отметьте уроки учебника — студенты �
   ['Программа вашего преподавателя:', "Your teacher's program:"], ['Все уроки открыты.', 'All lessons are open.'], ['Знаки, которые задал преподаватель', 'Characters set by your teacher'],
   ['Свои знаки или текст урока', 'Your own characters or lesson text'], ['Сохранить программу', 'Save program'], ['Учить знаки класса', 'Learn class characters'],
   ['Не получилось сохранить', "Couldn't save"], ['Программа сохранена:', 'Program saved:'], ['Программа очищена', 'Program cleared'], ['Программа класса', 'Class program'],
-  ['Уроки класса', 'Class lessons'], ['Курс приложения', 'App course'], ['Свои знаки', 'Own characters'], ['Учебник:', 'Textbook:'], [' · урок ', ' · lesson ']);
+  ['Уроки класса', 'Class lessons'], ['Знаки урока учебника по порядку. Знаки, которые ты уже знаешь, засчитываются сразу.', 'The lesson characters in textbook order. Characters you already know count right away.'],
+  ['Уроки по учебнику Мичиганского университета (MSU), знаки в порядке книги. Все уроки открыты.', "Lessons from Michigan State University's (MSU) textbook, characters in book order. All lessons are open."],
+  ['Учебник MSU', 'MSU textbook'], ['Учебник:', 'Textbook:'], ['Учебник', 'Textbook'], [' по книге', ' from the book'], ['пройдено', 'done'], ['Курс приложения', 'App course'], ['Свои знаки', 'Own characters'], ['Учебник:', 'Textbook:'], [' · урок ', ' · lesson ']);
 const EN_RX = [
  [/Урок (\d+) из (\d+) · День (\d+) · /g, 'Lesson $1 of $2 · Day $3 · '], [/Урок (\d+) из (\d+)/g, 'Lesson $1 of $2'], [/День (\d+) из 7/g, 'Day $1 of 7'], [/День (\d+) пройден!/g, 'Day $1 completed!'],
  [/Открыть: Набор (\d+)/g, 'Open set $1'], [/Открыть: День (\d+)/g, 'Open day $1'], [/Открыть день (\d+)/g, 'Open day $1'], [/День (\d+)/g, 'Day $1'], [/Набор (\d+) пройден!/g, 'Set $1 completed!'], [/Набор (\d+)/g, 'Set $1'],
@@ -1257,7 +1268,7 @@ function home() {
   <div class="pill" aria-label="Дней подряд: ${st}">${ICON.flame}${st} ${plural(st, 'день', 'дня', 'дней')}${S.freeze ? ` · ❄${S.freeze}` : ''}</div>
   <button class="icon" data-a="menu" aria-label="Меню">${ICON.menu}</button></div>
   <div class="card row" style="gap:16px">${ring}<div class="grow"><div style="font-weight:800">Цель дня: ${g} очков</div><div class="small mut">${goalTxt}</div></div></div>
-  ${main}${rev}${fix}${clsCard}${questCard()}${tiles}${story}
+  ${main}${rev}${fix}${clsCard}${bookCard()}${questCard()}${tiles}${story}
   <div class="soft"><div style="font-weight:800;margin-bottom:8px">Ты уже читаешь</div><div class="stats">
     <button data-a="list"><b>${n}</b><span>${plural(n, 'иероглиф', 'иероглифа', 'иероглифов')} из ${programSize()}</span></button>
     <button data-a="words"><b>${words}</b><span>${plural(words, 'слово', 'слова', 'слов')}</span></button>
@@ -1304,17 +1315,21 @@ function pathView() {
   const row = i => {
     const d = DAYS[i], open = dayOpen(i), state = dayDone(i) ? 'done' : (i === cur || i >= NC || (open && i >= W1) ? 'now' : 'lock'), k = lessonsDoneIn(i), m = lessonsIn(i);
     const label = state === 'done' ? 'Готово' : `${k}/${m} уроков`;
-    return `<button class="day ${state}" data-a="day" data-v="${i}"><div class="chip">${i >= NC ? i - NC + 1 : i < W1 ? i + 1 : i - W1 + 1}</div><div class="grow"><div class="t">${d.title}</div><div class="c">${hz((i >= NC && d.items.length > 14 ? d.items.slice(0, 14) : d.items).map(a => a[0]).join(' ') + (i >= NC && d.items.length > 14 ? ' …' : ''))}</div></div><div class="s">${label}</div></button>`;
+    return `<button class="day ${state}" data-a="day" data-v="${i}"><div class="chip">${i >= NC ? DAYS[i].n : i < W1 ? i + 1 : i - W1 + 1}</div><div class="grow"><div class="t">${d.title}</div><div class="c">${hz((i >= NC && d.items.length > 14 ? d.items.slice(0, 14) : d.items).map(a => a[0]).join(' ') + (i >= NC && d.items.length > 14 ? ' …' : ''))}</div></div><div class="s">${label}</div></button>`;
   };
   const list = n => { let h = ''; for (let i = n[0]; i < n[1]; i++) h += row(i); return h; };
   const more = NC - shown, moreN = DAYS.slice(shown, NC).reduce((t, d) => t + d.items.length, 0);
-  const cls = DAYS.length > NC ? `<h2>Уроки класса</h2><div class="soft small">Программа вашего преподавателя: ${classCount()} ${plural(classCount(), 'знак', 'знака', 'знаков')}. Все уроки открыты.</div><div style="display:flex;flex-direction:column;gap:8px">${list([NC, DAYS.length])}</div><h2 style="margin-top:12px">Курс приложения</h2>` : '';
+  const idx = f => DAYS.map((d, i) => f(d) ? i : -1).filter(i => i >= 0);
+  const rowsOf = ix => `<div style="display:flex;flex-direction:column;gap:8px">${ix.map(row).join('')}</div>`;
+  const bk = typeof BOOKS !== 'undefined' && BOOKS.length ? BOOKS[0] : null;
+  const book = bk ? `<h2 id="book" style="margin-top:12px">Учебник: ${bk.t[LANG === 'en' ? 1 : 0]}</h2><div class="soft small">Уроки по учебнику Мичиганского университета (MSU), знаки в порядке книги. Все уроки открыты.</div>${rowsOf(idx(d => d.book))}` : '';
+  const cls = classCount() ? `<h2>Уроки класса</h2><div class="soft small">Программа вашего преподавателя: ${classCount()} ${plural(classCount(), 'знак', 'знака', 'знаков')}. Все уроки открыты.</div>${rowsOf(idx(d => d.cls))}` : '';
   const sets = NC > W1 ? `<h2 style="margin-top:12px">Дальше: наборы по 12 знаков</h2>
     <div class="soft small">Следующий набор открывается, когда выучено ${Math.round(OPEN_AT * 100)}% предыдущего.</div>
     <div style="display:flex;flex-direction:column;gap:8px">${list([W1, shown])}</div>
     ${more > 0 ? `<div class="small mut" style="text-align:center">Ещё ${more} ${plural(more, 'набор', 'набора', 'наборов')} впереди · ${moreN} ${plural(moreN, 'знак', 'знака', 'знаков')}</div>` : ''}` : '';
   return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Все уроки</h2></div>
-    ${cls}<h2>Неделя 1</h2><div style="display:flex;flex-direction:column;gap:8px">${list([0, W1])}</div>${sets}</div>`;
+    ${cls}${book}${cls || book ? '<h2 style="margin-top:16px">Курс приложения</h2>' : ''}<h2>Неделя 1</h2><div style="display:flex;flex-direction:column;gap:8px">${list([0, W1])}</div>${sets}</div>`;
 }
 
 /* ---------- lesson & review sessions ---------- */
@@ -1349,7 +1364,7 @@ function lessonView() {
   if (L.i >= L.q.length) return finishView();
   const step = L.q[L.i], x = BY[step.ch];
   const head = `<div class="row"><button class="icon" data-a="home" aria-label="Закрыть">${ICON.close}</button>
-    <div class="grow"><div class="small mut">${L.mode === 'lesson' ? `Урок ${L.chunk + 1} из ${lessonsIn(L.day)} · ${DAYS[L.day].title}` : (L.mode === 'practice' ? `Тренировка · ${DAYS[L.day].title}` : 'Повторение')}</div>
+    <div class="grow"><div class="small mut">${L.mode === 'lesson' ? (L.day >= NC ? `${DAYS[L.day].title} · урок ${L.chunk + 1} из ${lessonsIn(L.day)}` : `Урок ${L.chunk + 1} из ${lessonsIn(L.day)} · ${DAYS[L.day].title}`) : (L.mode === 'practice' ? `Тренировка · ${DAYS[L.day].title}` : 'Повторение')}</div>
     <div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.round(L.i / L.q.length * 100)}%"></i></div></div>
     <div class="small mut">${Math.min(L.i + 1, L.q.length)}/${L.q.length}</div></div>`;
   return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : quizHtml(step, x)}</div>`;
@@ -1539,6 +1554,7 @@ function act(a, v, el) {
       }).catch(() => toast('Нет интернета — попробуйте позже'));
       break;
     }
+    case 'book': go('path'); setTimeout(() => { const e = document.getElementById('book'); if (e) e.scrollIntoView(); }, 50); break;
     case 'clearn': { const k = nextClassLesson(); if (k) startLesson(k.d, k.c); else toast('Все уроки класса пройдены — повторяйте знаки'); break; }
     case 'ckick': post('/class/kick', { code: S.cls.code, tkey: S.cls.tkey, who: v }).then(() => { CB = null; render(); }); break;
     case 'reviewAll': startReview(dueList().length ? dueList() : ALL.filter(x => isLearned(x.ch))); break;
