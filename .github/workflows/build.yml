@@ -220,7 +220,7 @@ jobs:
           <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-          <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://hanzi7.kuznetsssov2.workers.dev">
+          <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://hanzi7.kuznetsssov2.workers.dev">
           <title>Hanzi7 — Chinese characters</title>
           <script>/* app-engine 1.0.0 */window.APP_CONFIG={"name": "Иероглифы за неделю", "lang": "ru", "tagline": "Китайские иероглифы через картинки: рисунок превращается в знак, знаки складываются в слова. Без интернета.", "data": ["Прогресс обучения — в памяти приложения на телефоне.", "Копии прогресса — в папке Download/Hanzi7, только если вы сами нажмёте «Сохранить копию»."], "permissions": [{"name": "Интернет", "why": "проверить и скачать обновление с GitHub", "github": true}, {"name": "Установка приложений", "why": "поставить скачанное обновление через установщик Android, только после вашего подтверждения", "github": true}], "author": "coitodragon", "color": "#B3261E"};</script>
           <script>
@@ -1299,7 +1299,7 @@ jobs:
            ['Новая печать · +15 очков', 'New seal · +15 points'], ['Печати из сундука', 'Seals from the chest'], ['Коллекция печатей', 'Seal collection'], ['Каждый день — 3 задания. Все выполнены — сундук с новой печатью.', 'Every day — 3 quests. Complete them all for a chest with a new seal.'],
            ['Забрать', 'Collect'], ['Печати', 'Seals'], ['Все уроки', 'All lessons'], ['Пока нечего повторять', 'Nothing to review yet'], ['Тренировка', 'Practice'], ['Повторение', 'Review'],
            ['новых знака · 3 минуты', 'new characters · 3 minutes'], ['новых знаков · 3 минуты', 'new characters · 3 minutes'], ['новый знак · 3 минуты', 'new character · 3 minutes'],
-           ['Уже знаю этот знак', 'I already know this one'], ['Класс и рейтинг', 'Class & ranking'], ['Войти в класс', 'Join a class'], ['Код даст преподаватель. Имя и почта не нужны — только ник.', 'Your teacher gives you the code. No name or email — just a nickname.'], ['Код класса', 'Class code'], ['Ник в классе', 'Nickname'],
+           ['Уже знаю этот знак', 'I already know this one'], ['Скачать все звуки для офлайна', 'Download all sounds for offline'], ['Скачиваю звуки…', 'Downloading sounds…'], ['Готово: все звуки работают без интернета', 'Done: all sounds work offline'], ['Интернет пропал — нажмите ещё раз позже', 'Connection lost — tap again later'], ['Класс и рейтинг', 'Class & ranking'], ['Войти в класс', 'Join a class'], ['Код даст преподаватель. Имя и почта не нужны — только ник.', 'Your teacher gives you the code. No name or email — just a nickname.'], ['Код класса', 'Class code'], ['Ник в классе', 'Nickname'],
            ['Показывать меня в рейтинге класса', 'Show me in the class ranking'], ['Войти', 'Join'], ['Вы преподаватель?', 'Are you a teacher?'], ['Создайте класс и раздайте код студентам. Вы увидите прогресс класса и знаки, в которых ошибаются чаще всего. Бесплатно.', 'Create a class and share the code with students. You will see the class progress and the characters they miss most. Free.'],
            ['Название класса', 'Class name'], ['Создать класс', 'Create class'], ['Нет интернета — попробуйте позже.', 'No internet — try again later.'], ['Не получилось. Проверьте код.', 'That did not work. Check the code.'], ['Нет интернета — рейтинг появится, когда будет сеть.', 'No internet — the ranking will appear when you are online.'],
            ['Вас нет в этом классе. Выйдите и войдите снова.', 'You are not in this class. Leave and join again.'], ['Загружаю…', 'Loading…'], ['Где класс ошибается', 'What the class gets wrong'], ['За 2 недели: знак · сколько студентов ошиблись', 'Last 2 weeks: character · students who missed it'], ['Пока ошибок нет', 'No mistakes yet'],
@@ -1364,7 +1364,7 @@ jobs:
            [/Ещё (\d+) \S+ впереди · (\d+) \S+/g, '$1 more sets ahead · $2 characters'], [/Ещё (\d+) очков — и серия продолжится/g, '$1 more points to keep your streak'],
            [/Новая история «([^»]*)» откроется через (\d+) \S+/g, 'New story "$1" opens in $2 more characters'], [/Открыта история «([^»]*)»!/g, 'Story "$1" unlocked!'],
            [/откроется через (\d+) \S+/g, 'opens in $1 more characters'], [/Цель дня: (\d+) из (\d+) очков/g, 'Daily goal: $1 of $2 points'], [/Цель дня: (\d+) очков/g, 'Daily goal: $1 points'],
-           [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons'], [/(\d)-й тон(?! [→↗↘])/g, 'tone $1'], [/Класс: /g, 'Class: '], [/место (\d+) из (\d+) · /g, 'place $1 of $2 · '], [/Ваше место: (\d+) из (\d+)/g, 'Your place: $1 of $2'], [/Студентов: (\d+)/g, 'Students: $1'], [/Цель класса на неделю: /g, 'Class goal this week: '], [/ из (\d+) верных ответов/g, ' of $1 right answers'],
+           [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons'], [/(\d)-й тон(?! [→↗↘])/g, 'tone $1'], [/Класс: /g, 'Class: '], [/≈(\d+) МБ · один раз, для выбранного голоса/g, '≈$1 MB · once, for the chosen voice'], [/Звуки: (\d+) из (\d+)/g, 'Sounds: $1 of $2'], [/место (\d+) из (\d+) · /g, 'place $1 of $2 · '], [/Ваше место: (\d+) из (\d+)/g, 'Your place: $1 of $2'], [/Студентов: (\d+)/g, 'Students: $1'], [/Цель класса на неделю: /g, 'Class goal this week: '], [/ из (\d+) верных ответов/g, ' of $1 right answers'],
            [/Вы преподаватель этого класса\./g, 'You are the teacher of this class.'], [/Раздайте студентам код /g, 'Share the code '], [/Скрытые студенты видны только вам\./g, 'Hidden students are visible only to you.'], [/Вы в классе /g, 'You joined '], [/>код </g, '>code <'], [/(\d+) мин\b/g, '$1 min'], [/(\d+) ч\b/g, '$1 h'], [/(\d+) дн\b/g, '$1 d'], [/Удалить (.+) из класса/g, 'Remove $1 from the class'], [/Нашли ошибку\?/g, 'Found a mistake?'], [/Сообщить об ошибке: /g, 'Report a mistake: '], [/Спасибо! Ошибка, о которой вы сообщили, исправлена: ([^·]*)· \+(\d+) очков/g, 'Thank you! The mistake you reported is fixed: $1· +$2 points'], [/Какой знак значит «([^»]*)»\?/g, 'Which character means "$1"?']
           ];
           const EN_RX2 = [[/ из /g, ' of '], [/«/g, '"'], [/»/g, '"'], [/(\d+) с(?![А-Яа-яЁё])/g, '$1 s']];
@@ -2132,6 +2132,7 @@ jobs:
           function sheetAct(a, v) {
             switch (a) {
               case 'close': closeSheet(); break;
+              case 'dlaudio': { const list = audioList(true); closeSheet(); toast('Скачиваю звуки…'); saveAudio(list, (n, t) => toast(`Звуки: ${n} из ${t}`)).then(n => toast(n >= list.length ? 'Готово: все звуки работают без интернета' : 'Интернет пропал — нажмите ещё раз позже')); break; }
               case 'cleave': { const c = S.cls; post('/class/leave', { code: c.code, did: S.did }).catch(() => { }); S.cls = null; S.evq = []; save(); CB = null; closeSheet(); toast('Вы вышли из класса, данные удалены'); render(); break; }
               case 'rkind': { REP.kind = v; document.querySelectorAll('.rk .rchip').forEach(b => b.classList.toggle('on', b.dataset.v === v)); const b = document.getElementById('rsend'); if (b) b.disabled = false; break; }
               case 'rsend': { if (!REP || !REP.kind) break; const n = (document.getElementById('rnote') || {}).value || ''; queueReport(REP.ch, REP.kind, n.trim()); closeSheet();
@@ -2369,6 +2370,26 @@ jobs:
               return true;
             } catch (e) { return false; }
           }
+          /* Web version: keep sounds for offline. The next lesson's sounds are saved quietly; "Download all sounds" saves everything for the chosen voice. */
+          function audioList(all) {
+            if (voxMode() === 'tts') return [];
+            const vs = VOX[voxMode()] || VOX.f, out = [];
+            const chars = all ? Object.keys(SYL) : (() => { const d = currentDay(); return d >= 0 ? DAYS[d].items.map(a => a[0]) : []; })();
+            chars.forEach(c => { if (SYL[c]) vs.forEach(v => out.push('audio/' + SYL[c] + '_' + v + '.mp3')); });
+            if (all) { if (typeof WREC !== 'undefined') WREC.forEach(w => out.push('audio/' + wordFile(w) + '.mp3')); if (typeof SREC !== 'undefined') SREC.forEach(id => out.push('audio/s_' + id + '.mp3')); }
+            return out;
+          }
+          async function saveAudio(list, progress) {
+            if (HAS || !('caches' in window) || navigator.onLine === false) return 0;
+            const c = await caches.open('hanzi7-audio'); let n = 0;
+            for (const u of list) {
+              if (!(await c.match(u))) { try { const r = await fetch(u); if (r.ok) { await c.put(u, r); } } catch (e) { return n; } }
+              n++; if (progress && n % 25 === 0) progress(n, list.length);
+            }
+            return n;
+          }
+          let audioPrefetched = false;
+          function prefetchLesson() { if (!audioPrefetched && !HAS) { audioPrefetched = true; setTimeout(() => saveAudio(audioList(false)), 4000); } }
           function speak(t, auto, slow) {
             if ((hasRec(t) || hasWordRec(t) || storyRecFile(t)) && playRec(t, slow)) return;
             if (HAS) {
@@ -2442,7 +2463,8 @@ jobs:
               ${row('bad', 'Ошибка', 'мягкий низкий тон', o.bad !== false)}
               ${row('brush', 'Кисть', 'тихий шорох, когда черта засчитана', o.brush !== false)}
               ${row('done', 'Конец урока', 'мелодия из пяти нот', o.done !== false)}
-              <button class="menu-item" data-s="testVoice">Проверить голос: 你好</button>`);
+              <button class="menu-item" data-s="testVoice">Проверить голос: 你好</button>
+              ${HAS ? '' : `<button class="menu-item" data-s="dlaudio"><b>Скачать все звуки для офлайна</b><br><span class="small mut">≈${Math.max(1, Math.round(audioList(true).length * 9 / 1024))} МБ · один раз, для выбранного голоса</span></button>`}`);
           }
 
           /* ---------- backup ---------- */
@@ -2480,7 +2502,7 @@ jobs:
           window.onResumeApp = function () { if (screen === 'home') render(); };
           document.documentElement.lang = LANG;
           render();
-          setTimeout(() => { flushReports(); checkFixed(); syncClass(); }, 1500);
+          setTimeout(() => { flushReports(); checkFixed(); syncClass(); prefetchLesson(); }, 1500);
           window.addEventListener('online', syncClass);
           </script>
           </body>
