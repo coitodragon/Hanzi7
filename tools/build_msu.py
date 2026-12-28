@@ -3,8 +3,8 @@
 lesson by lesson, plus the textbook characters that are not in the course (data for class lessons).
 
 Usage:
-  python3 tools/build_msu.py <lessons.json> <makemeahanzi dir> [<tone_perfect_all_mp3.zip>]
-lessons.json: [{"title": "Lesson 1 Dialogue 1: ...", "voc": [[chinese, pinyin, english], ...]}, ...] taken from the textbook EPUB
+  python3 tools/build_msu.py <makemeahanzi dir> <tone_perfect_all_mp3.zip | -> <lessons I.json> <lessons II.json>
+Books: Elementary Chinese I (lessons 1–7) and II (lessons 8–13), both CC BY-NC 4.0. lessons.json: [{"title": "Lesson 1 Dialogue 1: ...", "voc": [[chinese, pinyin, english], ...]}, ...] taken from the textbook EPUB
 (tables "Chinese | Pinyin | English"). Text of the extra characters: tools/msu_chars.txt (char|ru|en|hint ru|hint en).
 With the Tone Perfect zip, missing syllable recordings are added to docs/audio (mono 24 kHz, 48 kbit/s, FV1 FV2 MV1 MV2).
 Only character lists go into the app; the textbook's dialogues and glosses are not copied.
@@ -15,16 +15,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, 'tools/build_more.py'), encoding='utf8').read().replace('\nmain()\n', '\n')
 B = {'__file__': os.path.join(ROOT, 'tools/build_more.py')}; exec(compile(src, 'build_more.py', 'exec'), B)   # reuse PARTN, num(), bare(), final()
 
+BOOK = [('msu1', 'MSU · Elementary Chinese I', 'Wenying Zhou, Michigan State University Libraries (CC BY-NC 4.0)'),
+        ('msu2', 'MSU · Elementary Chinese II', 'Wenying Zhou, Michigan State University Libraries (CC BY-NC 4.0)')]
 LESSON_T = [('Знакомство', 'First Contact'), ('Семья и профессии', 'Family and Occupations'), ('Я угощаю', 'My Treat'),
             ('Хобби', 'Hobbies'), ('Еда и напитки', 'Eating and Drinking'), ('Звонок по телефону', 'Making Phone Calls'),
-            ('Учим китайский', 'Learning Chinese')]
-READ = {'乐': 'yuè', '只': 'zhǐ', '空': 'kòng', '漂': 'piào', '喂': 'wèi', '便': 'biàn', '片': 'piàn', '拜': 'bài'}
+            ('Учим китайский', 'Learning Chinese'), ('Новый семестр', 'New Semester'), ('Транспорт', 'Transportation'),
+            ('Покупки', 'Shopping'), ('Погода и климат', 'Weather and Climate'), ('Еда в кампусе и в городе', 'Eating on Campus and Outside'),
+            ('Как пройти', 'Locations and Directions')]
+READ = {'乐': 'yuè', '只': 'zhǐ', '空': 'kòng', '漂': 'piào', '喂': 'wèi', '便': 'biàn', '片': 'piàn', '拜': 'bài', '宿': 'sù', '舍': 'shè', '哦': 'ò', '发': 'fā', '合': 'hé', '匙': 'chí', '头': 'tóu'}
 NEUTRAL = {'呀', '啊', '嗯'}
 VOICES = ['FV1', 'FV2', 'MV1', 'MV2']
 
 def main():
-    lessons_json, mmah = ARGS[0], ARGS[1]
-    tp = ARGS[2] if len(ARGS) > 2 else None
+    mmah, tp, books_json = ARGS[0], (ARGS[1] if ARGS[1] != '-' else None), ARGS[2:]
     D, G = {}, {}
     for l in open(os.path.join(mmah, 'dictionary.txt'), encoding='utf8'):
         j = json.loads(l); D[j['character']] = j
@@ -35,16 +38,18 @@ def main():
     for l in open(os.path.join(ROOT, 'tools/msu_chars.txt'), encoding='utf8'):
         f = l.rstrip('\n').split('|')
         if len(f) == 5: text[f[0]] = f[1:]
-    L = json.load(open(lessons_json, encoding='utf8'))
     hz = lambda s: [c for c in s if '\u4e00' <= c <= '\u9fff']
-    seen, lessons = set(), []
-    for l in L:
-        n = int(re.match(r'Lesson (\d+)', l['title']).group(1))
-        while len(lessons) < n: lessons.append('')
-        for r in l['voc']:
-            for c in hz(r[0].split('/')[0]):
-                if c not in seen: seen.add(c); lessons[n - 1] += c
-    extra = [c for c in ''.join(lessons) if c not in course]
+    seen, lessons, lbook = set(), {}, {}
+    for bi, f in enumerate(books_json):
+        L = json.load(open(f, encoding='utf8'))
+        L.sort(key=lambda l: (int(re.search(r'Lesson (\d+)', l['title']).group(1)), l['title']))
+        for l in L:
+            n = int(re.search(r'Lesson (\d+)', l['title']).group(1))
+            lessons.setdefault(n, ''); lbook[n] = bi
+            for r in l['voc']:
+                for c in hz(r[0].split('/')[0]):
+                    if c not in seen: seen.add(c); lessons[n] += c
+    extra = [c for n in sorted(lessons) for c in lessons[n] if c not in course]
     miss = [c for c in extra if c not in text]
     if miss: sys.exit('нет текста в msu_chars.txt: ' + ''.join(miss))
     allc = course | set(extra)
@@ -94,8 +99,9 @@ def main():
     lost = [c for c, s in syl.items() if not all(os.path.exists(os.path.join(audio, f'{s}_{v}.mp3')) for v in VOICES)]
     for c in lost: del syl[c]
     J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
-    msu = [{'t': [f'Урок {i + 1} · {LESSON_T[i][0]}', f'Lesson {i + 1} · {LESSON_T[i][1]}'], 'c': c} for i, c in enumerate(lessons)]
-    out = f"""/* Class lessons by textbook. MSU "Elementary Chinese I" (Wenying Zhou, Michigan State University Libraries, 2022, CC BY-NC 4.0):
+    books = [{'id': b[0], 't': [b[1], b[1]], 'by': b[2], 'lessons': [{'n': n, 't': [f'Урок {n} · {LESSON_T[n - 1][0]}', f'Lesson {n} · {LESSON_T[n - 1][1]}'], 'c': lessons[n]}
+              for n in sorted(lessons) if lbook[n] == bi]} for bi, b in enumerate(BOOK[:len(books_json)])]
+    out = f"""/* Class lessons by textbook. MSU "Elementary Chinese I and II" (Wenying Zhou, Michigan State University Libraries, 2022, CC BY-NC 4.0):
    new characters of each lesson, in textbook order. Only the character lists are used.
    XTRA: {len(extra)} textbook characters that are not in the course (parts, sound hints, strokes: Make Me a Hanzi, Arphic Public License).
    Built by tools/build_msu.py. Loaded after more.js and before app.js. */
@@ -104,7 +110,7 @@ def main():
   const en = {J(en_items)};
   if (LANG === 'en') items.forEach(a => {{ const e = en[a[0]]; a[2] = e[0]; a[3] = e[1]; }});
   window.XTRA = items;
-  window.BOOKS = [{{ id: 'msu1', t: ['MSU · Elementary Chinese I', 'MSU · Elementary Chinese I'], by: 'Wenying Zhou, Michigan State University Libraries (CC BY-NC 4.0)', lessons: {J(msu)} }}];
+  window.BOOKS = {J(books)};
   Object.assign(SYL, {J(syl)});
   Object.assign(SOUND, {J(sound)});
   Object.assign(PARTN, {J(partn)});
@@ -112,7 +118,7 @@ def main():
 }})();
 """
     open(os.path.join(ROOT, 'docs/data/msu.js'), 'w', encoding='utf8').write(out)
-    print(f'docs/data/msu.js: уроков {len(lessons)}, знаков {sum(map(len, lessons))}, новых для курса {len(extra)}, с деталями {sum(1 for i in items if i[5])}, '
+    print(f'docs/data/msu.js: уроков {len(lessons)}, знаков {sum(map(len, lessons.values()))}, новых для курса {len(extra)}, с деталями {sum(1 for i in items if i[5])}, '
           f'звук {len(syl)} (новых файлов {made}, без записи: {"".join(lost) or "—"}), черт {len(strokes)}, {len(out) // 1024} КБ')
 
 main()

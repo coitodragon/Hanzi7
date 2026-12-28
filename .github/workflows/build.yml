@@ -1136,7 +1136,7 @@ jobs:
             DAYS.length = NC; CMISS = [];
             (typeof BOOKS !== 'undefined' ? BOOKS : []).forEach(b => b.lessons.forEach((l, i) => {   // textbook lessons: open to everyone
               const items = Array.from(l.c).filter(c => RAW[c]).map(c => RAW[c]);
-              if (items.length) DAYS.push({ title: l.t[LANG === 'en' ? 1 : 0], intro: 'Знаки урока учебника по порядку. Знаки, которые ты уже знаешь, засчитываются сразу.', items: items, book: b.id, n: i + 1 });
+              if (items.length) DAYS.push({ title: l.t[LANG === 'en' ? 1 : 0], intro: 'Знаки урока учебника по порядку. Знаки, которые ты уже знаешь, засчитываются сразу.', items: items, book: b.id, n: l.n || i + 1 });
             }));
             let own = 0; const seen = new Set();
             (S.cls && S.cls.chars ? S.cls.chars.split('|') : []).forEach(g => {
@@ -1152,7 +1152,7 @@ jobs:
           function bookCard() {
             if (classCount() || typeof BOOKS === 'undefined' || !BOOKS.length) return '';
             const ix = DAYS.map((d, i) => d.book ? i : -1).filter(i => i >= 0), done = ix.filter(i => dayDone(i)).length;
-            return `<button class="review" data-a="book" style="background:#EEF0FA;color:#27305E"><div class="grow"><b>Учебник MSU · Elementary Chinese I</b><br><span>${ix.length} ${plural(ix.length, 'урок', 'урока', 'уроков')} по книге${done ? ` · пройдено ${done}` : ''}</span></div><span style="font-size:22px">›</span></button>`;
+            return `<button class="review" data-a="book" style="background:#EEF0FA;color:#27305E"><div class="grow"><b>Учебники MSU · Elementary Chinese ${BOOKS.length > 1 ? 'I и II' : 'I'}</b><br><span>${ix.length} ${plural(ix.length, 'урок', 'урока', 'уроков')} по книгам${done ? ` · пройдено ${done}` : ''}</span></div><span style="font-size:22px">›</span></button>`;
           }
           function classCount() { const s = new Set(); DAYS.filter(d => d.cls).forEach(d => d.items.forEach(a => s.add(a[0]))); return s.size; }
           function programSize() { const s = new Set(); DAYS.forEach(d => d.items.forEach(a => s.add(a[0]))); return s.size; }
@@ -1397,7 +1397,7 @@ jobs:
             ['Не получилось сохранить', "Couldn't save"], ['Программа сохранена:', 'Program saved:'], ['Программа очищена', 'Program cleared'], ['Программа класса', 'Class program'],
             ['Уроки класса', 'Class lessons'], ['Знаки урока учебника по порядку. Знаки, которые ты уже знаешь, засчитываются сразу.', 'The lesson characters in textbook order. Characters you already know count right away.'],
             ['Уроки по учебнику Мичиганского университета (MSU), знаки в порядке книги. Все уроки открыты.', "Lessons from Michigan State University's (MSU) textbook, characters in book order. All lessons are open."],
-            ['Учебник MSU', 'MSU textbook'], ['Учебник:', 'Textbook:'], ['Учебник', 'Textbook'], [' по книге', ' from the book'], ['пройдено', 'done'], ['Курс приложения', 'App course'], ['Свои знаки', 'Own characters'], ['Учебник:', 'Textbook:'], [' · урок ', ' · lesson ']);
+            ['Учебник MSU', 'MSU textbook'], ['Учебник:', 'Textbook:'], ['Учебник', 'Textbook'], [' по книгам', ' from the books'], ['Учебники MSU', 'MSU textbooks'], ['Уроки по учебникам Мичиганского университета (MSU), знаки в порядке книги. Все уроки открыты.', "Lessons from Michigan State University's (MSU) textbooks, characters in book order. All lessons are open."], ['I и II', 'I and II'], ['пройдено', 'done'], ['Курс приложения', 'App course'], ['Свои знаки', 'Own characters'], ['Учебник:', 'Textbook:'], [' · урок ', ' · lesson ']);
           const EN_RX = [
            [/Урок (\d+) из (\d+) · День (\d+) · /g, 'Lesson $1 of $2 · Day $3 · '], [/Урок (\d+) из (\d+)/g, 'Lesson $1 of $2'], [/День (\d+) из 7/g, 'Day $1 of 7'], [/День (\d+) пройден!/g, 'Day $1 completed!'],
            [/Открыть: Набор (\d+)/g, 'Open set $1'], [/Открыть: День (\d+)/g, 'Open day $1'], [/Открыть день (\d+)/g, 'Open day $1'], [/День (\d+)/g, 'Day $1'], [/Набор (\d+) пройден!/g, 'Set $1 completed!'], [/Набор (\d+)/g, 'Set $1'],
@@ -1530,8 +1530,9 @@ jobs:
             const more = NC - shown, moreN = DAYS.slice(shown, NC).reduce((t, d) => t + d.items.length, 0);
             const idx = f => DAYS.map((d, i) => f(d) ? i : -1).filter(i => i >= 0);
             const rowsOf = ix => `<div style="display:flex;flex-direction:column;gap:8px">${ix.map(row).join('')}</div>`;
-            const bk = typeof BOOKS !== 'undefined' && BOOKS.length ? BOOKS[0] : null;
-            const book = bk ? `<h2 id="book" style="margin-top:12px">Учебник: ${bk.t[LANG === 'en' ? 1 : 0]}</h2><div class="soft small">Уроки по учебнику Мичиганского университета (MSU), знаки в порядке книги. Все уроки открыты.</div>${rowsOf(idx(d => d.book))}` : '';
+            const bks = typeof BOOKS !== 'undefined' ? BOOKS : [];
+            const book = bks.length ? `<h2 id="book" style="margin-top:12px">Учебники MSU</h2><div class="soft small">Уроки по учебникам Мичиганского университета (MSU), знаки в порядке книги. Все уроки открыты.</div>` +
+              bks.map(b => `<div class="small" style="margin-top:4px"><b>${b.t[LANG === 'en' ? 1 : 0]}</b></div>${rowsOf(idx(d => d.book === b.id))}`).join('') : '';
             const cls = classCount() ? `<h2>Уроки класса</h2><div class="soft small">Программа вашего преподавателя: ${classCount()} ${plural(classCount(), 'знак', 'знака', 'знаков')}. Все уроки открыты.</div>${rowsOf(idx(d => d.cls))}` : '';
             const sets = NC > W1 ? `<h2 style="margin-top:12px">Дальше: наборы по 12 знаков</h2>
               <div class="soft small">Следующий набор открывается, когда выучено ${Math.round(OPEN_AT * 100)}% предыдущего.</div>
@@ -2162,7 +2163,7 @@ jobs:
                 <label class="small" for="cown">Свои знаки или текст урока</label><textarea id="cown" class="inp" rows="3" style="min-height:88px;padding:10px;font-size:20px" lang="zh-Hans" placeholder="你好！我叫…">${e.own.replace(/[<>&]/g, '')}</textarea>
                 <button class="btn" data-a="csave">Сохранить программу</button>
                 ${CMISS.length ? `<div class="small mut">Этих знаков пока нет в приложении — они пропущены: ${hz(CMISS.join(' '))}</div>` : ''}
-                <div class="small mut">Учебник: ${books.map(b => b.by).join('; ')}.</div></div>`;
+                <div class="small mut">Учебник: ${Array.from(new Set(books.map(b => b.by))).join("; ")}.</div></div>`;
             }
             if (DAYS.length === NC) return '';
             const rows = DAYS.slice(NC).map(d => { const k = d.items.filter(a => isLearned(a[0])).length; return `<div class="row small"><span class="grow">${d.title}</span><span class="mut">${k} / ${d.items.length}</span></div>`; }).join('');

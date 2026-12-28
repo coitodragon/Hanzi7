@@ -99,3 +99,168 @@
 念|читать вслух|read aloud|Сейчас 今 и сердце 心: держать в уме, читать вслух.|Now 今 and heart 心: keep in mind, read aloud.
 如|как, если|like, if|Женщина 女 и рот 口: как сказано. 如果 — если.|A woman 女 and a mouth 口: as said. 如果 means if.
 举|поднимать|raise|Руки 扌 поднимают вверх. 举手 — поднять руку.|Hands 扌 lifting up. 举手 is to raise your hand.
+床|кровать|bed|Навес 广 и дерево 木: деревянная кровать под крышей. 起床 — вставать.|A shelter 广 over wood 木: a wooden bed. 起床 is to get up.
+已|уже|already|Змейка, свернувшаяся до конца: дело уже сделано. 已经 — уже.|A snake curled all the way: it's already done. 已经 means already.
+经|проходить; нить основы|pass through; warp|Нить 纟 основы на ткацком станке — через всё полотно. 已经 — уже.|Thread 纟 of the warp running through the cloth. 已经 means already.
+刷|щётка; чистить|brush|Ткань 巾 и нож 刂: скрести и чистить. 刷牙 — чистить зубы, 刷卡 — провести картой.|Cloth 巾 and a blade 刂: scrub clean. 刷牙 is brushing teeth, 刷卡 swiping a card.
+脸|лицо|face|Плоть 月 и звук 佥: лицо. 洗脸 — умываться.|Flesh 月 plus 佥: the face. 洗脸 is to wash your face.
+业|дело, занятие|trade, course of study|Стойка с инструментами мастера. 作业 — домашнее задание, 毕业 — окончить учёбу.|A craftsman's tool rack. 作业 is homework, 毕业 is to graduate.
+发|отправлять|send|Рука 又 выпускает стрелу. 发短信 — отправить сообщение.|A hand 又 letting an arrow fly. 发短信 is to send a text.
+脑|мозг|brain|Плоть 月 и голова с макушкой: мозг. 电脑 — компьютер, «электрический мозг».|Flesh 月 and a head: the brain. 电脑 is a computer, an "electric brain".
+带|брать с собой; пояс|bring; belt|Пояс с подвесками над тканью 巾. 带 — взять с собой.|A belt with hanging charms over cloth 巾. 带 is to bring along.
+食|еда|food|Крышка над миской с едой. 食堂 — столовая.|A lid over a bowl of food. 食堂 is a dining hall.
+堂|зал|hall|Высокий дом 尚 на земле 土: большой зал. 食堂 — столовая.|A tall house 尚 on the ground 土: a hall. 食堂 is a dining hall.
+最|самый|most|Солнце 日 и взять 取: взять самое лучшее. 最近 — недавно.|Sun 日 and take 取: grab the very best. 最近 means recently.
+近|близко|near|Движение 辶 на длину топора 斤: близко. 附近 — поблизости.|Moving 辶 an axe's 斤 length: near. 附近 means nearby.
+亲|родной|dear, kin|Стоять 立 рядом, как дерево с ветками: родные. 亲爱的 — дорогой.|Standing 立 close like a tree's branches: family. 亲爱的 means dear.
+收|получать|receive|Рука с палкой 攵 собирает. 收到 — получить.|A hand with a stick 攵 gathering in. 收到 is to receive.
+封|счётное для писем; запечатать|for letters; seal|Рука 寸 запечатывает конверт. 一封信 — одно письмо.|A hand 寸 sealing an envelope. 一封信 is one letter.
+信|письмо; верить|letter; trust|Человек 亻 и его слово 言: письмо, которому веришь. 短信 — сообщение.|A person 亻 and their word 言: a letter you trust. 短信 is a text message.
+思|думать|think|Поле 田 над сердцем 心: голова и сердце думают вместе. 意思 — смысл.|A field 田 over a heart 心: thinking. 意思 is meaning.
+活|жить|live|Вода 氵 и язык 舌: живой — значит пьёт и говорит. 生活 — жизнь.|Water 氵 and tongue 舌: alive means drinking and talking. 生活 is life.
+特|особый|special|Бык 牛 у храма 寺: особенный. 特别 — особенно.|An ox 牛 at a temple 寺: special. 特别 means especially.
+毕|закончить|finish|Сравнить 比 и десять 十: всё сосчитано, конец. 毕业 — окончить учёбу.|Compare 比 and ten 十: all counted, done. 毕业 is to graduate.
+专|особый, специальный|special, focused|Веретено, что крутится в одну сторону. 专业 — специальность.|A spindle turning one way. 专业 is a major.
+研|исследовать; растирать|research; grind|Камень 石 растирает: копать вглубь. 研究 — исследовать.|A stone 石 grinding down: digging deep. 研究 is research.
+究|исследовать|investigate|Пещера 穴 и девять 九: лезть до самого дна. 研究 — исследование.|A cave 穴 and nine 九: crawl to the bottom. 研究 is research.
+海|море|sea|Вода 氵 и каждый 每: вода повсюду — море. 上海 — Шанхай.|Water 氵 and every 每: water everywhere, the sea. 上海 is Shanghai.
+挺|довольно; прямой|quite; straight|Рука 扌 держит прямо. 挺好 — довольно хорошо.|A hand 扌 holding straight. 挺好 means pretty good.
+算|считать|count, plan|Бамбук ⺮ над счётами: считать. 打算 — собираться, план.|Bamboo ⺮ over an abacus: count. 打算 is to plan.
+除|кроме|except|Холм 阝 и звук 余: убрать лишнее. 除了…以外 — кроме…|A hill 阝 plus 余: clear away. 除了…以外 means besides…
+城|город, стена|city, wall|Земля 土 и готово 成: город за земляной стеной. 长城 — Великая стена.|Earth 土 and done 成: a walled city. 长城 is the Great Wall.
+市|рынок, город|market, city|Навес над тканью 巾: рынок. 城市 — город.|A roof over cloth 巾: a market. 城市 is a city.
+希|надеяться|hope|Сеть над тканью 巾: редкое, желанное. 希望 — надеяться.|A net over cloth 巾: something rare you long for. 希望 is to hope.
+望|смотреть вдаль|gaze, hope|Человек на холме 王 смотрит на луну 月. 希望 — надежда.|Someone on a mound 王 gazing at the moon 月. 希望 is hope.
+此|это|this|Нога 止 стоит здесь. 此致敬礼 — с уважением (в письме).|A foot 止 standing right here. 此致敬礼 signs off a letter.
+致|передавать|send, extend|Дойти 至 и рука с палкой 攵: доставить. 此致敬礼 — с уважением.|Reach 至 and a hand 攵: deliver. 此致敬礼 signs off a letter.
+敬|уважать|respect|Рука с палкой 攵 рядом: стоять почтительно. 敬礼 — приветствие с уважением.|A hand with a stick 攵 nearby: stand respectfully. 敬礼 is a salute.
+礼|вежливость; подарок|courtesy; gift|Алтарь 礻: поклон и подношение. 礼物 — подарок.|An altar 礻: a bow and an offering. 礼物 is a gift.
+园|сад|garden|Ограда 囗 вокруг сада. 公园 — парк.|A fence 囗 around a garden. 公园 is a park.
+共|вместе|together|Две руки 廾 держат вместе. 一共 — всего, 公共汽车 — автобус.|Two hands 廾 holding together. 一共 means altogether, 公共汽车 a bus.
+牌|табличка|sign, plate|Дощечка 片 и звук 卑: табличка. 站牌 — табличка остановки.|A board 片 plus 卑: a sign. 站牌 is a bus-stop sign.
+爷|дедушка|grandpa|Отец 父 сверху: отец отца. 爷爷 — дедушка.|Father 父 on top: father's father. 爷爷 is grandpa.
+叔|дядя|uncle|Рука 又 собирает бобы: младший брат отца. 叔叔 — дядя.|A hand 又 picking beans: father's younger brother. 叔叔 is uncle.
+或|или|or|Копьё 戈 охраняет землю 口: то ли то, то ли это. 或者 — или.|A spear 戈 guarding land 口: either this or that. 或者 means or.
+者|тот, кто|one who|Старик 耂 над солнцем 日: «тот, кто». 或者 — или, 作者 — автор.|Old man 耂 over sun 日: "the one who". 作者 is author.
+铁|железо|iron|Металл 钅 и звук 失: железо. 地铁 — метро.|Metal 钅 plus 失: iron. 地铁 is the subway.
+线|нить, линия|thread, line|Нить 纟: линия. 一号线 — первая линия метро.|Thread 纟: a line. 一号线 is subway line 1.
+钥|ключ|key|Металл 钅 и луна 月. 钥匙 — ключ.|Metal 钅 and moon 月. 钥匙 is a key.
+匙|ложка|spoon|Ложка 匕 внизу. 钥匙 (yàoshi) — ключ.|A spoon 匕 at the bottom. 钥匙 (yàoshi) is a key.
+速|скорость|speed|Движение 辶 и связка 束: быстро. 高速公路 — шоссе.|Moving 辶 with a bundle 束: fast. 高速公路 is a highway.
+紧|тугой|tight|Нить 糸 затянута рукой 又. 紧张 — нервничать.|Thread 糸 pulled tight by a hand 又. 紧张 means nervous.
+加|добавлять|add|Сила 力 и рот 口: подбадривать, добавлять. 加油 — заправить; «давай!»|Strength 力 and mouth 口: cheer on, add. 加油 is to refuel, also "go for it!"
+油|масло, бензин|oil, gas|Вода 氵 и звук 由: масло. 加油 — заправиться.|Water 氵 plus 由: oil. 加油 is to refuel.
+短|короткий|short|Стрела 矢 и сосуд 豆: короче стрелы. 短信 — сообщение.|An arrow 矢 and a vessel 豆: shorter than an arrow. 短信 is a text.
+麻|конопля|hemp|Под навесом 广 сушат коноплю 林. 麻烦 — хлопоты.|Hemp 林 drying under a shelter 广. 麻烦 means trouble.
+烦|досада|annoyed|Огонь 火 в голове 页: досада. 麻烦 — хлопотно.|Fire 火 in the head 页: annoyed. 麻烦 means troublesome.
+商|торговля|trade|Прилавок со стойкой: торговля. 商店 — магазин.|A counter with a stand: trade. 商店 is a shop.
+售|продавать|sell|Птица 隹 над ртом 口: громко зазывать. 售货员 — продавец.|A bird 隹 over a mouth 口: calling out to sell. 售货员 is a salesperson.
+货|товар|goods|Ракушка 贝 — деньги, превращаться 化: товар. 售货员 — продавец.|Shell 贝 (money) and change 化: goods. 售货员 is a salesperson.
+员|сотрудник|staff member|Рот 口 над ракушкой 贝: тот, кто считает деньги. 服务员 — официант.|A mouth 口 over a shell 贝: one who handles money. 服务员 is a waiter.
+迎|встречать|welcome|Движение 辶 навстречу. 欢迎 — добро пожаловать.|Moving 辶 to meet someone. 欢迎 means welcome.
+光|свет|light|Огонь над человеком: свет. 欢迎光临 — добро пожаловать.|Fire above a person: light. 欢迎光临 means welcome (in a shop).
+临|приходить|arrive|Человек склонился над вещами: прийти. 欢迎光临 — добро пожаловать.|A person bending over things: to arrive. 欢迎光临 means welcome.
+件|счётное для одежды, дел|item; for clothes|Человек 亻 и бык 牛: штука, предмет. 一件衣服 — одна вещь одежды.|A person 亻 and an ox 牛: an item. 一件衣服 is one piece of clothing.
+条|счётное для длинного|for long things|Ветка дерева 木: длинная полоска. 一条裤子 — одни брюки.|A branch of a tree 木: a long strip. 一条裤子 is a pair of pants.
+裤|брюки|pants|Одежда 衤 и звук 库. 裤子 — брюки.|Clothing 衤 plus 库. 裤子 are pants.
+色|цвет|color|Человек над другим: цвет лица. 颜色 — цвет.|One person over another: the color of a face. 颜色 is color.
+合|соединять|fit, join|Крышка 亼 над коробкой 口: всё совпало. 合适 — подходящий.|A lid 亼 on a box 口: it fits. 合适 means suitable.
+适|подходить|suit|Движение 辶 и язык 舌: в самый раз. 合适 — подходит.|Moving 辶 with a tongue 舌: just right. 合适 means suitable.
+颜|лицо, цвет|face, color|Голова 页 с красивым лицом. 颜色 — цвет.|A head 页 with a fine face. 颜色 is color.
+毛|шерсть; 10 фэней|fur; 1/10 yuan|Пучок шерсти. 一毛 — десять фэней.|A tuft of fur. 一毛 is a tenth of a yuan.
+宜|подходящий|fitting|Крыша 宀 над столом 且: всё как надо. 便宜 (piányi) — дешёвый.|A roof 宀 over a table 且: just right. 便宜 (piányi) means cheap.
+双|пара|pair|Две руки 又又: пара. 一双鞋 — пара обуви.|Two hands 又又: a pair. 一双鞋 is a pair of shoes.
+鞋|обувь|shoe|Кожа 革 и звук 圭: обувь. 鞋子 — обувь.|Leather 革 plus 圭: shoes. 鞋子 are shoes.
+虽|хотя|although|Рот 口 над жуком 虫. 虽然 — хотя.|A mouth 口 over a bug 虫. 虽然 means although.
+换|менять|change|Рука 扌 и звук 奂: обменять. 换 — поменять.|A hand 扌 plus 奂: to swap. 换 is to change.
+价|цена|price|Человек 亻 и звук 介: цена. 价钱 — цена.|A person 亻 plus 介: price. 价钱 is price.
+绿|зелёный|green|Нить 纟 и звук 录: зелёная пряжа. 红绿灯 — светофор.|Thread 纟 plus 录: green yarn. 红绿灯 is a traffic light.
+付|платить|pay|Человек 亻 протягивает руку 寸: отдать. 付钱 — платить.|A person 亻 holding out a hand 寸: hand over. 付钱 is to pay.
+卡|карта|card|Застряло между верх 上 и низ 下. 信用卡 — кредитная карта.|Stuck between up 上 and down 下. 信用卡 is a credit card.
+扫|подметать|sweep|Рука 扌 с метлой 彐. 扫码 — сканировать QR-код.|A hand 扌 with a broom 彐. 扫码 is to scan a QR code.
+码|код, цифра|code, number|Камень 石 и лошадь 马: знак-отметка. 扫码 — сканировать код.|Stone 石 and horse 马: a marker. 扫码 is to scan a code.
+微|крошечный|tiny|Шаг 彳 очень тихо. 微信 — WeChat.|A very quiet step 彳. 微信 is WeChat.
+卖|продавать|sell|Десять 十 над «купить» 买: продать. 买卖 — торговля.|Ten 十 on top of buy 买: sell. 买卖 is trade.
+旧|старый|old|Черта у солнца 日: давно было. 旧 — старый, ношеный.|A line beside the sun 日: long ago. 旧 means old, used.
+拍|хлопать; снимать|clap; shoot|Рука 扌 и белый 白: хлопок. 拍照 — фотографировать.|A hand 扌 plus 白: a clap. 拍照 is to take a photo.
+传|передавать|pass on|Человек 亻 и веретено 专: передать дальше. 上传 — загрузить.|A person 亻 and a spindle 专: pass along. 上传 is to upload.
+己|сам|self|Свёрнутая верёвка — сам по себе. 自己 — сам.|A coiled cord on its own. 自己 means oneself.
+露|роса; открытый|dew; open|Дождь 雨 на дороге 路: роса. 露营 — ночевать в палатке.|Rain 雨 on a road 路: dew. 露营 is camping.
+营|лагерь|camp|Трава 艹 и дома под крышей: лагерь. 露营 — кемпинг.|Grass 艹 and huts under a roof: a camp. 露营 is camping.
+查|проверять|check|Дерево 木 над солнцем 旦: проверить утром. 查 — искать, проверять.|A tree 木 over the rising sun 旦: check at dawn. 查 is to look up.
+晴|ясно|sunny|Солнце 日 и звук 青: ясно. 晴天 — ясный день.|Sun 日 plus 青: clear. 晴天 is a sunny day.
+温|тёплый|warm|Вода 氵 на солнце: тёплая. 气温 — температура.|Water 氵 in the sun: warm. 气温 is temperature.
+摄|снимать|take in|Рука 扌 и звук 聂. 摄氏 — по Цельсию.|A hand 扌 plus 聂. 摄氏 is Celsius.
+氏|род|clan|Корень рода. 摄氏 — Цельсий.|The root of a clan. 摄氏 is Celsius.
+度|градус|degree|Под навесом 广 рука 又 отмеряет. 二十度 — двадцать градусов.|Under a shelter 广 a hand 又 measures. 二十度 is twenty degrees.
+低|низкий|low|Человек 亻 и основание 氐: низко. 低 — низкий.|A person 亻 and a base 氐: low. 低 means low.
+暖|тёплый|warm|Солнце 日 и звук 爰: тепло. 暖和 — тёплый.|Sun 日 plus 爰: warmth. 暖和 means warm.
+转|поворачивать|turn|Машина 车 и веретено 专: колесо крутится. 转 — поворачиваться.|A cart 车 and a spindle 专: wheels turning. 转 is to turn.
+云|облако|cloud|Клубящееся облако. 多云 — облачно.|A curling cloud. 多云 means cloudy.
+阴|пасмурно|overcast|Холм 阝 и луна 月: тень. 阴天 — пасмурный день.|A hill 阝 and the moon 月: shade. 阴天 is an overcast day.
+糟|плохо|bad|Рис 米 и звук 曹: перебродивший рис. 糟糕 — ужасно.|Rice 米 plus 曹: spoiled rice. 糟糕 means awful.
+糕|пирожное|cake|Рис 米 и ягнёнок 羔: пирожок. 蛋糕 — торт.|Rice 米 and lamb 羔: a cake. 蛋糕 is cake.
+伞|зонт|umbrella|Похож на раскрытый зонт. 雨伞 — зонт.|Looks like an open umbrella. 雨伞 is an umbrella.
+帐|полог|canopy|Ткань 巾 длинная 长: полог. 帐篷 — палатка.|Cloth 巾 that's long 长: a canopy. 帐篷 is a tent.
+篷|навес|awning|Бамбук ⺮ и звук 逢: навес. 帐篷 — палатка.|Bamboo ⺮ plus 逢: an awning. 帐篷 is a tent.
+主|хозяин; главный|host; main|Огонёк над светильником 王: главный. 主题 — тема.|A flame over a lamp 王: the main one. 主题 is a topic.
+邮|почта|mail|Звук 由 и город 阝: почта. 邮件 — письмо, 电子邮件 — email.|由 and town 阝: post. 电子邮件 is email.
+冬|зима|winter|Две льдинки внизу: зима. 冬天 — зима.|Two bits of ice at the bottom: winter. 冬天 is winter.
+堆|куча|pile|Земля 土 и птица 隹: куча. 堆雪人 — лепить снеговика.|Earth 土 plus 隹: a pile. 堆雪人 is to build a snowman.
+雪|снег|snow|Дождь 雨, который можно смести метёлкой 彐: снег. 下雪 — идёт снег.|Rain 雨 you can sweep up with a broom 彐: snow. 下雪 means it snows.
+冰|лёд|ice|Лёд 冫 и вода 水. 滑冰 — кататься на коньках.|Ice 冫 and water 水. 滑冰 is to skate.
+春|весна|spring|Солнце 日 под ростками: весна. 春天 — весна.|The sun 日 under sprouts: spring. 春天 is spring.
+舒|расслабленный|relaxed|Дом 舍 и дать 予: отдыхать. 舒服 — удобно.|A home 舍 and give 予: ease. 舒服 means comfortable.
+夏|лето|summer|Человек с головой и ногами 夂 на жаре. 夏天 — лето.|A figure with head and feet 夂 in the heat. 夏天 is summer.
+极|крайне|extremely|Дерево 木 до 及 самой верхушки. 好极了 — отлично.|A tree 木 reaching 及 its top. 好极了 means excellent.
+秋|осень|autumn|Колос 禾 и огонь 火: урожай и жжёные поля. 秋天 — осень.|Grain 禾 and fire 火: harvest and burning fields. 秋天 is autumn.
+凉|прохладный|cool|Лёд 冫 и столица 京: прохлада. 凉快 — прохладно.|Ice 冫 plus 京: cool. 凉快 means cool.
+祝|желать|wish|Алтарь 礻 и старший брат 兄: молитва-пожелание. 祝你好 — желаю тебе добра.|An altar 礻 and elder brother 兄: a wish. 祝你好 means all the best.
+务|дело, служба|task, service|Сила 力 внизу: работа. 服务员 — официант.|Strength 力 below: duty. 服务员 is a waiter.
+稍|немного|slightly|Колос 禾 и малый 肖: чуть-чуть. 稍等 — минутку.|Grain 禾 and small 肖: a little. 稍等 means one moment.
+单|один; список|single; list|Одна табличка. 菜单 — меню, 买单 — счёт.|A single board. 菜单 is a menu, 买单 the bill.
+碗|миска|bowl|Камень 石 и звук 宛: каменная миска. 一碗饭 — миска риса.|Stone 石 plus 宛: a bowl. 一碗饭 is a bowl of rice.
+盘|тарелка|plate|Лодка 舟 над посудой 皿: тарелка. 一盘菜 — тарелка блюда.|A boat 舟 over a dish 皿: a plate. 一盘菜 is a plate of food.
+糖|сахар|sugar|Рис 米 и звук 唐: сладкое. 糖 — сахар.|Rice 米 plus 唐: sweets. 糖 is sugar.
+醋|уксус|vinegar|Кувшин 酉 и прошлое 昔: старое вино — уксус.|A jar 酉 and the past 昔: old wine is vinegar.
+饺|пельмень|dumpling|Еда 饣 и звук 交. 饺子 — пельмени.|Food 饣 plus 交. 饺子 are dumplings.
+豆|боб|bean|Сосуд на ножке похож на боб. 豆腐 — тофу.|A vessel on a stand, like a bean. 豆腐 is tofu.
+腐|гнить|rot|Под навесом 广 мясо 肉. 豆腐 — тофу.|Meat 肉 under a shelter 广. 豆腐 is tofu.
+汤|суп|soup|Вода 氵 и звук 昜: горячий суп.|Water 氵 plus 昜: hot soup.
+米|рис|rice|Зёрна риса рассыпаны вокруг. 米饭 — варёный рис.|Grains of rice scattered around. 米饭 is cooked rice.
+素|простой; вегетарианский|plain; vegetarian|Белая нить 糸: без украшений. 吃素 — быть вегетарианцем.|Plain thread 糸: undyed. 吃素 means to eat vegetarian.
+青|сине-зелёный|blue-green|Росток над колодцем: свежий цвет. 青菜 — зелень.|A sprout over a well: fresh color. 青菜 are greens.
+够|достаточно|enough|Звук 句 и много 多: хватит. 够了 — достаточно.|句 plus many 多: enough. 够了 means that's enough.
+筷|палочка для еды|chopstick|Бамбук ⺮ и быстро 快. 筷子 — палочки.|Bamboo ⺮ and fast 快. 筷子 are chopsticks.
+宿|ночевать|stay overnight|Крыша 宀 и человек на циновке: ночлег. 宿舍 — общежитие.|A roof 宀 and a person on a mat: lodging. 宿舍 is a dorm.
+舍|дом|house|Крыша над домиком. 宿舍 — общежитие.|A roof over a small house. 宿舍 is a dorm.
+清|чистый|clear|Вода 氵 и голубой 青: прозрачная вода. 清楚 — ясно.|Water 氵 and blue-green 青: clear water. 清楚 means clear.
+楚|ясный|clear|Лес 林 над ногой 疋. 清楚 — ясно.|Woods 林 over a foot 疋. 清楚 means clear.
+味|вкус|taste|Рот 口 и звук 未: вкус. 味道 — вкус.|Mouth 口 plus 未: taste. 味道 is flavor.
+份|порция|portion|Человек 亻 и делить 分: порция. 一份 — одна порция.|A person 亻 and divide 分: a share. 一份 is one portion.
+烧|жарить, жечь|burn, cook|Огонь 火 и звук 尧. 红烧 — тушить в соевом соусе.|Fire 火 plus 尧. 红烧 is to braise in soy sauce.
+兰|орхидея|orchid|Ростки над землёй: орхидея. 西兰花 — брокколи.|Shoots over the ground: an orchid. 西兰花 is broccoli.
+酸|кислый|sour|Кувшин 酉 перебродил: кисло. 酸辣汤 — кисло-острый суп.|A jar 酉 gone sour. 酸辣汤 is hot-and-sour soup.
+辣|острый|spicy|Горький 辛 и связка 束: жжёт. 辣 — остро.|Bitter 辛 and a bundle 束: it burns. 辣 means spicy.
+拌|перемешивать|mix|Рука 扌 и половина 半: смешать. 凉拌 — холодный салат.|A hand 扌 and half 半: toss. 凉拌 is a cold dressed dish.
+尝|пробовать|taste|Звук 尚 над облаком 云. 尝尝 — попробуй.|尚 over 云. 尝尝 means have a taste.
+故|старый; причина|old; reason|Древний 古 и рука 攵. 故宫 — Запретный город.|Ancient 古 and a hand 攵. 故宫 is the Forbidden City.
+宫|дворец|palace|Крыша 宀 над комнатами 吕: дворец.|A roof 宀 over rooms 吕: a palace.
+离|от, вдали|away from|Птица, улетевшая из сети. 离…远 — далеко от…|A bird slipping out of a net. 离…远 means far from…
+往|в сторону|toward|Шаг 彳 вперёд. 往前走 — идти вперёд.|A step 彳 forward. 往前走 means go straight ahead.
+拐|поворачивать|turn|Рука 扌 и другой 另: свернуть. 往左拐 — налево.|A hand 扌 and other 另: turn off. 往左拐 means turn left.
+灯|лампа|lamp|Огонь 火 и гвоздь 丁: светильник. 红绿灯 — светофор.|Fire 火 and a nail 丁: a lamp. 红绿灯 is a traffic light.
+右|правый|right|Рука и рот 口: правой рукой едят. 右边 — справа.|A hand and a mouth 口: the eating hand. 右边 is the right side.
+餐|еда, трапеза|meal|Рука 又 над едой 食. 中餐 — китайская кухня.|A hand 又 over food 食. 中餐 is Chinese food.
+左|левый|left|Рука и работа 工: левая держит инструмент. 左边 — слева.|A hand and work 工: the left holds the tool. 左边 is the left side.
+哦|«а, понятно»|oh, I see|Рот 口 и звук 我: «о!»|Mouth 口 plus 我: "oh!"
+运|возить|carry|Движение 辶 и облако 云. 运动 — спорт.|Moving 辶 with a cloud 云. 运动 is exercise.
+直|прямой|straight|Глаз 目 смотрит прямо. 一直走 — идти прямо.|An eye 目 looking straight. 一直走 means go straight.
+扰|мешать|disturb|Рука 扌 и звук 尤. 打扰 — беспокоить.|A hand 扌 plus 尤. 打扰 is to disturb.
+头|голова|head|Голова с двумя точками-глазами. 头 — голова; 外头 — снаружи.|A head with two dots for eyes. 头 is head.
+附|рядом|attach|Холм 阝 и дать 付: прилегающий. 附近 — поблизости.|A hill 阝 and give 付: adjoining. 附近 means nearby.
+厅|зал|hall|Утёс 厂 и гвоздь 丁: зал. 餐厅 — ресторан.|A cliff 厂 and a nail 丁: a hall. 餐厅 is a restaurant.
+另|другой|another|Рот 口 и сила 力 отдельно. 另外 — кроме того.|Mouth 口 and strength 力 apart. 另外 means besides.
+姑|тётя|aunt|Женщина 女 и древний 古. 姑娘 — девушка.|A woman 女 plus 古. 姑娘 is a young woman.
+娘|девушка; мама|girl; mother|Женщина 女 и хороший 良. 姑娘 — девушка.|A woman 女 and good 良. 姑娘 is a young woman.
+暑|жара|heat|Солнце 日 над 者: зной. 暑假 — летние каникулы.|The sun 日 over 者: heat. 暑假 is summer vacation.
