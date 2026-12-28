@@ -220,7 +220,7 @@ jobs:
           <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-          <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+          <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://hanzi7.kuznetsssov2.workers.dev">
           <title>Hanzi7 — Chinese characters</title>
           <script>/* app-engine 1.0.0 */window.APP_CONFIG={"name": "Иероглифы за неделю", "lang": "ru", "tagline": "Китайские иероглифы через картинки: рисунок превращается в знак, знаки складываются в слова. Без интернета.", "data": ["Прогресс обучения — в памяти приложения на телефоне.", "Копии прогресса — в папке Download/Hanzi7, только если вы сами нажмёте «Сохранить копию»."], "permissions": [{"name": "Интернет", "why": "проверить и скачать обновление с GitHub", "github": true}, {"name": "Установка приложений", "why": "поставить скачанное обновление через установщик Android, только после вашего подтверждения", "github": true}], "author": "coitodragon", "color": "#B3261E"};</script>
           <script>
@@ -585,6 +585,12 @@ jobs:
           button.part{border:0;color:inherit;font-family:inherit;cursor:pointer}
           .part.pmean{background:#F6DCD8;box-shadow:inset 0 0 0 2px #B3261E}
           .part.psnd{background:#DCE8F6;box-shadow:inset 0 0 0 2px #1F5FA8}
+
+          .flag{align-self:center;margin:6px auto 0;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;background:none;color:#7A6A58;font:600 14px/1 inherit;border-radius:22px}
+          .flag span{text-decoration:underline;text-underline-offset:3px}
+          .rchip{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid #E0D4BF;background:#fff;font-weight:600;font-size:15px;color:#2B2118;width:auto;line-height:1.2}
+          .rchip.on{background:#2B2118;color:#fff;border-color:#2B2118}
+          .btn[disabled]{opacity:.45}
           </style>
           </head>
           <body>
@@ -1292,7 +1298,9 @@ jobs:
            ['Новая печать · +15 очков', 'New seal · +15 points'], ['Печати из сундука', 'Seals from the chest'], ['Коллекция печатей', 'Seal collection'], ['Каждый день — 3 задания. Все выполнены — сундук с новой печатью.', 'Every day — 3 quests. Complete them all for a chest with a new seal.'],
            ['Забрать', 'Collect'], ['Печати', 'Seals'], ['Все уроки', 'All lessons'], ['Пока нечего повторять', 'Nothing to review yet'], ['Тренировка', 'Practice'], ['Повторение', 'Review'],
            ['новых знака · 3 минуты', 'new characters · 3 minutes'], ['новых знаков · 3 минуты', 'new characters · 3 minutes'], ['новый знак · 3 минуты', 'new character · 3 minutes'],
-           ['Уже знаю этот знак', 'I already know this one'], ['Лестница пройдена', 'Ladder finished'], ['Лестница', 'Ladder'], ['всё сложнее · 3 жизни', 'harder and harder · 3 lives'], ['Тоны', 'Tones'], ['проведи линию тона пальцем', 'swipe the tone line'],
+           ['Уже знаю этот знак', 'I already know this one'], ['Ошибка?', 'Mistake?'], ['Анонимно: только знак, причина и ваш комментарий.', 'Anonymous: only the character, the reason and your comment.'], ['Что не так? (можно пропустить)', 'What is wrong? (optional)'],
+           ['Перевод', 'Meaning / translation'], ['Пиньинь или тон', 'Pinyin or tone'], ['Звук', 'Audio'], ['Черты знака', 'Strokes'], ['Картинка или подсказка', 'Picture or hint'], ['Мой ответ правильный', 'My answer should be right'], ['Другое', 'Other'],
+           ['Отправить', 'Send'], ['Отмена', 'Cancel'], ['Сохранено — отправится, когда появится интернет', 'Saved — it will be sent when you are online'], ['Спасибо! Мы проверим и исправим', 'Thank you! We will check and fix it'], ['Лестница пройдена', 'Ladder finished'], ['Лестница', 'Ladder'], ['всё сложнее · 3 жизни', 'harder and harder · 3 lives'], ['Тоны', 'Tones'], ['проведи линию тона пальцем', 'swipe the tone line'],
            ['Вставь знак', 'Fill the gap'], ['пропуск в слове · 1 мин', 'missing character in a word · 1 min'], ['откроется после 3 слов', 'opens after 3 words'], ['Нужно хотя бы 3 открытых слова', 'You need at least 3 open words'],
            ['Какой тон? Проведи линию пальцем', 'Which tone? Swipe the line'], ['Какой знак пропущен?', 'Which character is missing?'], ['Что значит этот знак?', 'What does this character mean?'], ['Новый рекорд!', 'New record!'],
            ['верных ответов', 'right answers'], ['рекорд', 'record'], ['Ступень', 'Step'], ['ступень', 'step'], ['Жизни', 'Lives'], ['ты узнаёшь', 'you recognise'], ['Нажми на иероглиф, чтобы открыть карточку, или «Повторить тему» — тренировка без влияния на расписание.', 'Tap a character to open its card, or "Review topic" to practise without changing your schedule.'], ['Отлично — этот знак пропускаем', 'Great — skipping this one'], ['Исправь ошибки', 'Fix your mistakes'], ['знаки, где ты ошибся · быстрый урок', 'characters you got wrong · a quick round'],
@@ -1347,7 +1355,7 @@ jobs:
            [/Ещё (\d+) \S+ впереди · (\d+) \S+/g, '$1 more sets ahead · $2 characters'], [/Ещё (\d+) очков — и серия продолжится/g, '$1 more points to keep your streak'],
            [/Новая история «([^»]*)» откроется через (\d+) \S+/g, 'New story "$1" opens in $2 more characters'], [/Открыта история «([^»]*)»!/g, 'Story "$1" unlocked!'],
            [/откроется через (\d+) \S+/g, 'opens in $1 more characters'], [/Цель дня: (\d+) из (\d+) очков/g, 'Daily goal: $1 of $2 points'], [/Цель дня: (\d+) очков/g, 'Daily goal: $1 points'],
-           [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons'], [/(\d)-й тон/g, 'tone $1'], [/Какой знак значит «([^»]*)»\?/g, 'Which character means "$1"?']
+           [/Сундук дня · (\d+) из (\d+)/g, 'Daily chest · $1 of $2'], [/Все пары за (\d+) с!/g, 'All pairs in $1 s!'], [/(\d+)\/(\d+) уроков/g, '$1/$2 lessons'], [/(\d)-й тон(?! [→↗↘])/g, 'tone $1'], [/Нашли ошибку\?/g, 'Found a mistake?'], [/Сообщить об ошибке: /g, 'Report a mistake: '], [/Спасибо! Ошибка, о которой вы сообщили, исправлена: ([^·]*)· \+(\d+) очков/g, 'Thank you! The mistake you reported is fixed: $1· +$2 points'], [/Какой знак значит «([^»]*)»\?/g, 'Which character means "$1"?']
           ];
           const EN_RX2 = [[/ из /g, ' of '], [/«/g, '"'], [/»/g, '"'], [/(\d+) с(?![А-Яа-яЁё])/g, '$1 s']];
           const EN_W = { 'день': 'day', 'дня': 'days', 'дней': 'days', 'знак': 'character', 'знака': 'characters', 'знаков': 'characters', 'иероглиф': 'character', 'иероглифа': 'characters', 'иероглифов': 'characters',
@@ -1529,7 +1537,7 @@ jobs:
               ? `<div class="btns"><button class="btn grey" data-a="again">Ещё раз</button><button class="btn green" data-a="got" ${x.pic || sc ? 'id="gotBtn"' : ''}>Запомнил</button></div>${L.mode === 'lesson' && !isLearned(x.ch) ? '<button class="btn ghost" data-a="know" style="min-height:44px">Уже знаю этот знак</button>' : ''}`
               : `<button class="btn" data-a="list">К списку</button>`;
             return `${first}<div class="card center">${stage}${x.pic || sc ? `<button class="btn ghost" id="morph" data-a="morph" style="min-height:44px;width:auto;padding:0 18px">Превратить в иероглиф</button>` : ''}
-              ${pyLine}<div class="mean">${x.ru}</div></div>
+              ${pyLine}<div class="mean">${x.ru}</div>${flagBtn(x.ch)}</div>
               <div class="soft" style="font-size:15px;line-height:1.45"><b>${REAL[x.ch] ? 'Запоминалка' : 'Подсказка'}:</b> ${x.story}</div>${notes}
               ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
               <div class="bottom">${inLesson ? '' : `<button class="btn ghost" data-a="draw" data-v="${x.ch}" style="min-height:44px">Нарисовать</button>`}${actions}</div>`;
@@ -1566,7 +1574,7 @@ jobs:
             const fb = !done ? '' : (a.ok
               ? `<div class="fb ok"><b>Верно!</b>${a.mult > 1 ? `<span class="combo">серия ${L.combo} · ×${a.mult}</span>` : ''} ${hz(x.ch)} ${x.py} — ${x.ru} ${spk(x.ch, 'inline')}</div>`
               : `<div class="fb bad"><b>Почти.</b> ${hz(x.ch)} ${x.py} — ${x.ru}. ${x.story} ${spk(x.ch, 'inline')}</div>`);
-            return `${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${done ? '<button class="btn" data-a="next">Дальше</button>' : ''}</div>`;
+            return `${prompt}<div class="grid2">${opts}</div>${fb}${done ? flagBtn(x.ch, a.ok ? '' : 'answer') : ''}<div class="bottom">${done ? '<button class="btn" data-a="next">Дальше</button>' : ''}</div>`;
           }
           function finishView() {
             if (L.mode === 'lesson') {
@@ -1659,6 +1667,7 @@ jobs:
               case 'know': { const ch = L.q[L.i].ch, r = rec(ch); r.box = Math.max(r.box, 3); r.due = today() + INTERVAL[r.box]; markActive(); save();
                 L.q = L.q.filter((q, k) => k <= L.i || q.ch !== ch); L.total = L.q.length; L.i++; L.ans = null; if (L.i >= L.q.length) finishLesson(); toast('Отлично — этот знак пропускаем'); render(); break; }
               case 'family': openFamily(v); break;
+              case 'flag': openReport(v, el.dataset.k); break;
               case 'reviewAll': startReview(dueList().length ? dueList() : ALL.filter(x => isLearned(x.ch))); break;
               case 'morph': { const s = document.getElementById('stage'); if (s) { s.classList.add('shown'); el.remove(); } break; }
               case 'got': learn(L.q[L.i].ch); L.i++; L.ans = null; render(); break;
@@ -1929,11 +1938,56 @@ jobs:
               else if (k === 'meaning' || k === 'char') fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${BY[q.ch].ru} ${spk(q.ch, 'inline')}</div>`;
               else if (GM.kind === 'guess') { const k = KEYPARTS[q.key]; fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${hz(q.ch)} ${q.py} — ${q.mean}. ${hz(q.key)}${q.key !== k[2] ? ' = ' + hz(k[2]) : ''} — ${LANG === 'en' ? k[1] : k[0]}</div>`; }
               else fb = `<div class="fb ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Верно!' : 'Почти.'}</b> ${q.opts.map(c => `${hz(c)} ${BY[c].ru}`).join(' · ')}</div>`;
+              if (BY[q.ch]) fb += flagBtn(q.ch, a.ok ? '' : 'answer');
             }
             return `<div style="display:contents">${head}${prompt}<div class="grid2">${opts}</div>${fb}<div class="bottom">${a ? '<button class="btn" data-a="gnext">Дальше</button>' : ''}</div></div>`;
           }
 
           /* ---------- sheets ---------- */
+          /* ---------- "Report a mistake": ⚑ → reason → Send (3 taps). Anonymous; queued offline; the server groups reports into GitHub issues. ---------- */
+          const API = 'https://hanzi7.kuznetsssov2.workers.dev';
+          const REP_KINDS = [['meaning', 'Перевод'], ['pinyin', 'Пиньинь или тон'], ['audio', 'Звук'], ['strokes', 'Черты знака'], ['picture', 'Картинка или подсказка'], ['answer', 'Мой ответ правильный'], ['other', 'Другое']];
+          let REP = null;
+          function flagBtn(ch, kind) { return `<button class="flag" data-a="flag" data-v="${ch}"${kind ? ` data-k="${kind}"` : ''} aria-label="Сообщить об ошибке: ${ch}">⚑ <span>Ошибка?</span></button>`; }
+          function rid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+          function openReport(ch, kind) {
+            REP = { ch: ch, kind: kind || '' };
+            sheet(`<h2>Нашли ошибку? ${hz(ch)}</h2><div class="mut small">Анонимно: только знак, причина и ваш комментарий.</div>
+              <div class="rk" style="display:flex;flex-wrap:wrap;gap:8px">${REP_KINDS.map(k => `<button class="rchip${REP.kind === k[0] ? ' on' : ''}" data-s="rkind" data-v="${k[0]}">${k[1]}</button>`).join('')}</div>
+              <label class="small mut" for="rnote">Что не так? (можно пропустить)</label><textarea id="rnote" maxlength="500" rows="2" style="width:100%;box-sizing:border-box;border-radius:12px;border:1.5px solid var(--line, #E0D4BF);padding:10px;font:inherit"></textarea>
+              <button class="btn" data-s="rsend" ${REP.kind ? '' : 'disabled'} id="rsend">Отправить</button><button class="btn ghost" data-s="close">Отмена</button>`);
+          }
+          function queueReport(ch, kind, note) {
+            const r = { id: rid(), ch: ch, kind: kind, note: note, ver: (window.Android ? 'apk' : 'web'), lang: LANG, did: S.did || (S.did = rid()) };
+            (S.outbox = S.outbox || []).push(r); save(); flushReports();
+          }
+          let flushing = false;
+          async function flushReports() {
+            if (flushing || !S.outbox || !S.outbox.length || (navigator.onLine === false)) return;
+            flushing = true;
+            try {
+              while (S.outbox.length) {
+                const r = S.outbox[0];
+                const res = await fetch(API + '/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(r) });
+                if (!res.ok && res.status !== 400) break;           // try again later (offline, limit, server)
+                S.outbox.shift(); if (res.ok) { (S.sent = S.sent || []).push([r.id, r.ch]); if (S.sent.length > 50) S.sent.shift(); }
+                save();
+              }
+            } catch (e) { /* offline: keep the queue */ }
+            flushing = false;
+          }
+          async function checkFixed() {
+            if (!S.sent || !S.sent.length || navigator.onLine === false) return;
+            try {
+              const res = await fetch(API + '/status?ids=' + S.sent.map(x => x[0]).join(','));
+              const fx = (await res.json()).fixed || [];
+              if (!fx.length) return;
+              const chs = S.sent.filter(x => fx.indexOf(x[0]) >= 0).map(x => x[1]);
+              S.sent = S.sent.filter(x => fx.indexOf(x[0]) < 0); S.xp = S.xp || 0; addXP(5 * chs.length); save();
+              toast(`Спасибо! Ошибка, о которой вы сообщили, исправлена: ${Array.from(new Set(chs)).join(' ')} · +${5 * chs.length} очков`);
+            } catch (e) { }
+          }
+          window.addEventListener('online', flushReports);
           function sheet(html) {
             closeSheet();
             const s = document.createElement('div'); s.className = 'sheet'; s.id = 'sheet';
@@ -1975,6 +2029,9 @@ jobs:
           function sheetAct(a, v) {
             switch (a) {
               case 'close': closeSheet(); break;
+              case 'rkind': { REP.kind = v; document.querySelectorAll('.rk .rchip').forEach(b => b.classList.toggle('on', b.dataset.v === v)); const b = document.getElementById('rsend'); if (b) b.disabled = false; break; }
+              case 'rsend': { if (!REP || !REP.kind) break; const n = (document.getElementById('rnote') || {}).value || ''; queueReport(REP.ch, REP.kind, n.trim()); closeSheet();
+                toast(navigator.onLine === false ? 'Сохранено — отправится, когда появится интернет' : 'Спасибо! Мы проверим и исправим'); break; }
               case 'force': closeSheet(); startLesson(+v); break;
               case 'goal': S.opts.goal = +v; save(); openSettings(); break;
               case 'settings': openSettings(); break;
@@ -2318,6 +2375,7 @@ jobs:
           window.onResumeApp = function () { if (screen === 'home') render(); };
           document.documentElement.lang = LANG;
           render();
+          setTimeout(() => { flushReports(); checkFixed(); }, 1500);
           </script>
           </body>
           </html>
