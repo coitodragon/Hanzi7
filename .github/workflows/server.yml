@@ -8,7 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: 'Send one test report (creates a GitHub issue)'
+        description: 'Test the server (class flow)'
+        type: boolean
+        default: false
+      report:
+        description: 'Also send a test report (creates a GitHub issue)'
         type: boolean
         default: false
 jobs:
@@ -54,4 +58,11 @@ jobs:
         run: |
           url=$(grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1); sleep 10
           curl -s "$url/health"; echo
-          curl -s -X POST "$url/report" -H 'Content-Type: application/json' -d "{\"id\":\"test-$GITHUB_RUN_ID\",\"ch\":\"测\",\"kind\":\"other\",\"note\":\"Test report from the deploy workflow - close me\",\"ver\":\"ci\",\"lang\":\"en\",\"did\":\"ci\"}"; echo
+          c=$(curl -s -X POST "$url/class/create" -H 'Content-Type: application/json' -d '{"name":"CI test"}'); echo "$c"
+          code=$(echo "$c" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).code))")
+          curl -s -X POST "$url/class/join" -H 'Content-Type: application/json' -d "{\"code\":\"$code\",\"nick\":\"ci\",\"did\":\"ci-dev\",\"show\":true}"; echo
+          t=$(($(date +%s%3N)-5000)); curl -s -X POST "$url/sync" -H 'Content-Type: application/json' -d "{\"code\":\"$code\",\"did\":\"ci-dev\",\"events\":[{\"id\":\"e1-$GITHUB_RUN_ID\",\"ch\":\"人\",\"ok\":1,\"ts\":$t},{\"id\":\"e2-$GITHUB_RUN_ID\",\"ch\":\"人\",\"ok\":1,\"ts\":$((t+100))},{\"id\":\"e3-$GITHUB_RUN_ID\",\"ch\":\"口\",\"ok\":0,\"ts\":$((t+2000))}]}"; echo
+          curl -s "$url/class/board?code=$code&did=ci-dev"; echo
+          curl -s -X POST "$url/class/leave" -H 'Content-Type: application/json' -d "{\"code\":\"$code\",\"did\":\"ci-dev\"}"; echo
+          [ "${{ inputs.report }}" = "true" ] && curl -s -X POST "$url/report" -H 'Content-Type: application/json' -d "{\"id\":\"test-$GITHUB_RUN_ID\",\"ch\":\"测\",\"kind\":\"other\",\"note\":\"Test report from the deploy workflow - close me\",\"ver\":\"ci\",\"lang\":\"en\",\"did\":\"ci\"}"; echo
+          true

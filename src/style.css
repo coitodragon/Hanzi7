@@ -149,3 +149,4 @@ button.part{border:0;color:inherit;font-family:inherit;cursor:pointer}
 .rchip{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid #E0D4BF;background:#fff;font-weight:600;font-size:15px;color:#2B2118;width:auto;line-height:1.2}
 .rchip.on{background:#2B2118;color:#fff;border-color:#2B2118}
 .btn[disabled]{opacity:.45}
+.inp{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1.5px solid #E0D4BF;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:#2B2118}
