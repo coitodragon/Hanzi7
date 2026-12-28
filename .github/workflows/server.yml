@@ -6,6 +6,11 @@ on:
     branches: [main]
     paths: ['server/**', '.github/workflows/server.yml']
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Send one test report (creates a GitHub issue)'
+        type: boolean
+        default: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -43,3 +48,10 @@ jobs:
         run: |
           url=$(grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1); echo "URL: $url"
           sleep 5; curl -s "$url/health"; echo
+      - name: Test report
+        if: ${{ inputs.test }}
+        working-directory: server
+        run: |
+          url=$(grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1); sleep 10
+          curl -s "$url/health"; echo
+          curl -s -X POST "$url/report" -H 'Content-Type: application/json' -d "{\"id\":\"test-$GITHUB_RUN_ID\",\"ch\":\"测\",\"kind\":\"other\",\"note\":\"Test report from the deploy workflow - close me\",\"ver\":\"ci\",\"lang\":\"en\",\"did\":\"ci\"}"; echo
