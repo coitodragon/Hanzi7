@@ -113,6 +113,9 @@ const ICON = {
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.2" aria-hidden="true" width="18" height="18"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3"/></svg>'
 };
+/* scene pictures for the sets (data/scenes.js): the real strokes appear over the scene one by one */
+function sceneOf(ch) { return typeof SCENES !== 'undefined' && SCENES[ch] ? SCENES[ch] : ''; }
+function strokesSvg(ch) { const D = STROKES[ch]; return D ? `<svg class="over2" viewBox="0 0 100 100" aria-hidden="true"><g transform="scale(0.09765625,-0.09765625) translate(0,-900)">${D[0].map((d, i) => `<path d="${d}" style="--i:${i}"/>`).join('')}</g></svg>` : ''; }
 function pic(key) { return key && PICS[key] ? `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PICS[key]}</svg>` : ''; }
 function hz(t, cls) { return `<span class="hz ${cls || ''}" lang="zh-Hans">${t}</span>`; }
 function tone(py) {
@@ -395,7 +398,9 @@ function lessonView() {
 }
 function cardHtml(x, inLesson) {
   const first = inLesson && L.i === 0 && L.mode === 'lesson' && L.chunk === 0 ? `<div class="soft small">${DAYS[L.day].intro}</div>` : '';
-  const stage = x.pic
+  const sc = !x.pic && sceneOf(x.ch);
+  const stage = sc ? `<div class="stage sc" id="stage"><svg class="pic" viewBox="0 0 100 100" role="img" aria-label="Рисунок-ключ: ${x.ru}">${sc}</svg>${strokesSvg(x.ch)}</div>`
+    : x.pic
     ? `<div class="stage" id="stage"><svg class="pic" viewBox="0 0 100 100" role="img" aria-label="Рисунок: ${x.ru}">${PICS[x.pic]}</svg><div class="over hz" lang="zh-Hans" aria-hidden="true">${x.ch}</div></div>`
     : x.parts ? `<div class="center" style="min-height:170px;justify-content:center">${partsHtml(x, true)}<div class="small mut">${partsNames(x)}</div></div>`
     : `<div class="center" style="min-height:170px;justify-content:center">${hz(x.ch, 'big')}</div>`;
@@ -406,9 +411,9 @@ function cardHtml(x, inLesson) {
   const notes = (snd ? `<div class="soft small"><b>Подсказка звука:</b> ${hz(snd[0])} ${snd[1]} → ${hz(x.ch)} ${x.py}. Часть иероглифа подсказывает чтение — так устроено большинство иероглифов.</div>` : '')
     + (real ? `<div class="small mut"><b>На самом деле:</b> ${real}</div>` : (x.pic ? '<div class="small mut"><b>На самом деле:</b> это настоящий древний рисунок.</div>' : ''));
   const actions = inLesson
-    ? `<div class="btns"><button class="btn grey" data-a="again">Ещё раз</button><button class="btn green" data-a="got" ${x.pic ? 'id="gotBtn"' : ''}>Запомнил</button></div>${L.mode === 'lesson' && !isLearned(x.ch) ? '<button class="btn ghost" data-a="know" style="min-height:44px">Уже знаю этот знак</button>' : ''}`
+    ? `<div class="btns"><button class="btn grey" data-a="again">Ещё раз</button><button class="btn green" data-a="got" ${x.pic || sc ? 'id="gotBtn"' : ''}>Запомнил</button></div>${L.mode === 'lesson' && !isLearned(x.ch) ? '<button class="btn ghost" data-a="know" style="min-height:44px">Уже знаю этот знак</button>' : ''}`
     : `<button class="btn" data-a="list">К списку</button>`;
-  return `${first}<div class="card center">${stage}${x.pic ? `<button class="btn ghost" id="morph" data-a="morph" style="min-height:44px;width:auto;padding:0 18px">Превратить в иероглиф</button>` : ''}
+  return `${first}<div class="card center">${stage}${x.pic || sc ? `<button class="btn ghost" id="morph" data-a="morph" style="min-height:44px;width:auto;padding:0 18px">Превратить в иероглиф</button>` : ''}
     ${pyLine}<div class="mean">${x.ru}</div></div>
     <div class="soft" style="font-size:15px;line-height:1.45"><b>${REAL[x.ch] ? 'Запоминалка' : 'Подсказка'}:</b> ${x.story}</div>${notes}
     ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
