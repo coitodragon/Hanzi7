@@ -591,7 +591,7 @@ jobs:
           .rchip{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid #E0D4BF;background:#fff;font-weight:600;font-size:15px;color:#2B2118;width:auto;line-height:1.2}
           .rchip.on{background:#2B2118;color:#fff;border-color:#2B2118}
           .btn[disabled]{opacity:.45}
-          .inp{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1.5px solid #E0D4BF;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:#2B2118}
+          .inp{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1.5px solid #E0D4BF;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:#2B2118}.link { background: none; border: 0; color: var(--mut); text-decoration: underline; min-height: 44px; padding: 0 12px; font: inherit; align-self: center; cursor: pointer; }
           </style>
           </head>
           <body>
@@ -1159,7 +1159,7 @@ jobs:
           function storyDay(st) { let m = 0; st.lines.forEach(l => l[0].forEach(t => { if (t.length > 1) Array.from(t[0]).forEach(c => { if (BY[c]) m = Math.max(m, BY[c].day); }); })); return m; }
           STORIES.sort((a, b) => storyDay(a) - storyDay(b));
           const KEY = 'hanzi7.v1';
-          const INTERVAL = [0, 1, 2, 4, 7, 15, 30];
+          const INTERVAL = [0, 1, 2, 4, 7, 15, 30, 60, 120];   // 60 and 120 days: old characters stop piling up (build-28)
           const $app = document.getElementById('app');
 
           /* ---------- state ---------- */
@@ -1168,6 +1168,7 @@ jobs:
           function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) return Object.assign(blank(), s); } catch (e) { } return blank(); }
           let S = load();
           classDays();
+          setTimeout(catchUp, 0);
           /* 25.12: five seals became course characters — swap them for new ones, keeping what was collected */
           if (S.seals && !S.sealsV2) { const sw = { '喜': '竹', '和': '梅', '花': '兰', '星': '菊', '茶': '虎' }; S.seals = S.seals.map(c => sw[c] || c); S.sealsV2 = 1; }
           function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
@@ -1186,6 +1187,24 @@ jobs:
             S.streak.last = t;
             if (S.streak.n % 7 === 0 && (S.freeze || 0) < 2) { S.freeze = (S.freeze || 0) + 1; S.freezeNew = 1; }
           }
+          /* ---------- overload brake: few new lessons a day, reviews first when they pile up, catch-up after a break, pause ---------- */
+          const DUE_MAX = 40;
+          function newCap() { return S.opts.cap || 2; }
+          function lessonsToday() { return S.lt && S.lt.d === today() ? S.lt.n : 0; }
+          function catchUp() {                     // back after 3+ days with a big pile: weakest first, at most 30 a day
+            const t = today(); if (S.pause || S.spreadDay === t || t - (S.streak.last || t) < 3) return;
+            const due = dueList(); if (due.length <= 50) return;
+            due.sort((a, b) => (S.items[a.ch].box - S.items[b.ch].box) || (S.items[a.ch].due - S.items[b.ch].due));
+            due.forEach((x, i) => { S.items[x.ch].due = t + Math.floor(i / 30); });
+            S.spreadDay = t; S.spreadNote = Math.ceil(due.length / 30); save();
+          }
+          function pauseOn() { S.pause = today(); save(); }
+          function pauseOff() {
+            if (!S.pause) return;
+            const d = today() - S.pause;
+            if (d > 0) { for (const c in S.items) { const r = S.items[c]; if (r.box > 0) r.due += d; } if (S.pause - S.streak.last <= 1) S.streak.last += d; }
+            S.pause = 0; save();
+          }
           function streakNow() { const t = today(), g = t - S.streak.last; return (g <= 1 || (g === 2 && (S.freeze || 0) > 0)) ? S.streak.n : 0; }
           /* characters answered wrong recently: "Fix mistakes" */
           function missAdd(ch) { const m = S.miss || (S.miss = []); const i = m.indexOf(ch); if (i >= 0) m.splice(i, 1); m.push(ch); if (m.length > 30) m.shift(); }
@@ -1196,7 +1215,7 @@ jobs:
           function learn(ch) { const r = rec(ch); if (r.box === 0) { r.box = 1; r.due = today() + 1; } markActive(); save(); }
           function grade(ch, ok) {
             const r = rec(ch);
-            if (ok) { r.box = Math.min(r.box + 1, 6); r.r++; } else { r.box = 1; r.w++; }
+            if (ok) { r.box = Math.min(r.box + 1, INTERVAL.length - 1); r.r++; } else { r.box = 1; r.w++; }
             r.due = today() + INTERVAL[r.box];
             markActive(); save();
           }
@@ -1388,7 +1407,14 @@ jobs:
            ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
            ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language'], ['Настройки', 'Settings']
           ];
-          EN_UI.push(['Пиши знак пальцем или стилусом по чертам: цифра — где начать, стрелка — куда вести. Это отдельная тренировка, в уроках рисовать не нужно.', 'Write the character with your finger or a stylus, stroke by stroke: the number shows where to start, the arrow where to go. This is a separate practice — lessons never ask you to draw.'],
+          EN_UI.push(['Расписание повторений заморожено — серия и знаки ждут тебя.', 'Your review schedule is frozen — your streak and characters will wait for you.'],
+            ['накопилось много повторений — новые знаки после них запомнятся лучше', 'lots of reviews piled up — new characters stick better after them'],
+            ['Повтори, поиграй или пропиши знаки — новые завтра запомнятся лучше.', 'Review, play or practise writing — new ones will stick better tomorrow.'],
+            ['На сегодня новых знаков хватит', 'Enough new characters for today'], ['Всё равно новый урок', 'New lesson anyway'], ['Ещё урок', 'One more lesson'],
+            ['Продолжить учёбу', 'Resume learning'], ['Пауза включена — продолжить учёбу', 'Pause is on — resume learning'], ['Пауза (каникулы, сессия)', 'Pause (holidays, exams)'],
+            ['Пауза: повторения не копятся, серия не сгорит', "Paused: reviews won't pile up and your streak is safe"], ['С возвращением! Расписание продолжено', 'Welcome back! Your schedule continues'],
+            ['С возвращением! Повторения разложены на', 'Welcome back! Your reviews are spread over'], ['Новых уроков в день:', 'New lessons a day:'], ['Сначала повтори:', 'Review first:'], ['Пауза', 'Pause'],
+            ['Пиши знак пальцем или стилусом по чертам: цифра — где начать, стрелка — куда вести. Это отдельная тренировка, в уроках рисовать не нужно.', 'Write the character with your finger or a stylus, stroke by stroke: the number shows where to start, the arrow where to go. This is a separate practice — lessons never ask you to draw.'],
             ['Короткие игры на знаки, которые ты уже выучил. Ошибки попадут в «Исправь ошибки».', 'Short games with the characters you have learned. Mistakes go to "Fix mistakes".'],
             ['Сначала пройди урок — здесь появятся выученные знаки.', 'Finish a lesson first — your learned characters will appear here.'],
             ['Прописи готовы · +5 очков', 'Writing done · +5 points'], ['пиши знаки по чертам', 'write characters stroke by stroke'], ['после первого урока', 'after the first lesson'],
@@ -1447,20 +1473,24 @@ jobs:
             const C = 2 * Math.PI * 34, fill = Math.min(1, x / g) * C;
             const ring = `<svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="Цель дня: ${x} из ${g} очков"><circle cx="42" cy="42" r="34" fill="none" stroke="#EFE6D6" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${x >= g ? '#2E6B4F' : '#B3261E'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${fill} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="#1E1A16">${x}</text></svg>`;
             const goalTxt = x >= g ? 'Цель дня выполнена ✓' : (x ? `Ещё ${g - x} очков — и серия продолжится` : 'Один короткий урок — и день засчитан');
-            let main;
-            if (nl) {
+            let main, brake = '';
+            if (S.pause) main = `<div class="card center"><b>Пауза</b><span class="small mut">Расписание повторений заморожено — серия и знаки ждут тебя.</span><button class="btn" data-a="unpause">Продолжить учёбу</button></div>`;
+            else if (nl && due.length > DUE_MAX) { brake = 'due'; main = `<button class="review" data-a="review" style="min-height:88px"><div class="grow"><b>Сначала повтори: ${Math.min(20, due.length)}${due.length > 20 ? ` из ${due.length}` : ''}</b><br><span>накопилось много повторений — новые знаки после них запомнятся лучше</span></div><span style="font-size:22px">›</span></button><button class="link small" data-a="lesson" data-v="${nl.d}.${nl.c}">Всё равно новый урок</button>`; }
+            else if (nl && lessonsToday() >= newCap()) { brake = 'cap'; main = `<div class="card center"><b>На сегодня новых знаков хватит</b><span class="small mut">Повтори, поиграй или пропиши знаки — новые завтра запомнятся лучше.</span><button class="link small" data-a="lesson" data-v="${nl.d}.${nl.c}">Ещё урок</button></div>`; }
+            else if (nl) {
               const items = DAYS[nl.d].items.slice(nl.c * PER, nl.c * PER + PER);
               main = `<button class="lessonbtn" data-a="lesson" data-v="${nl.d}.${nl.c}"><span class="hz" lang="zh-Hans" style="font-size:40px;line-height:1">${items[0][0]}</span><span class="grow"><b>${nl.d >= NC ? `Класс · ${DAYS[nl.d].title} · урок ${nl.c + 1} из ${lessonsIn(nl.d)}` : `Урок ${nl.c + 1} из ${lessonsIn(nl.d)} · ${dayName(nl.d)} · ${DAYS[nl.d].title}`}</b><br><span>${items.length} ${plural(items.length, 'новый знак', 'новых знака', 'новых знаков')} · 3 минуты</span></span><span aria-hidden="true" style="font-size:24px">›</span></button>`;
             } else main = `<div class="card center"><b>Все наборы пройдены!</b><span class="small mut">Играй в «Пары», «Блиц» и читай истории — так знаки останутся в памяти.</span></div>`;
             const miss = (S.miss || []).filter(c => BY[c]).length;
             const fix = miss >= 3 ? `<button class="review" data-a="fix" style="background:#FBE9E7;color:#7A1C14"><div class="grow"><b>Исправь ошибки: ${Math.min(20, miss)}</b><br><span>знаки, где ты ошибся · быстрый урок</span></div><span style="font-size:22px">›</span></button>` : '';
+            if (S.spreadNote) { const k = S.spreadNote; S.spreadNote = 0; save(); setTimeout(() => toast(`С возвращением! Повторения разложены на ${k} ${plural(k, 'день', 'дня', 'дней')}`), 400); }
             if (S.frozeNote) { S.frozeNote = 0; save(); setTimeout(() => toast('Пропущенный день закрыла заморозка — серия цела!'), 400); }
             if (S.freezeNew) { S.freezeNew = 0; save(); setTimeout(() => toast('Неделя серии — держи заморозку: один пропуск не сбросит серию'), 400); }
             const clsCard = S.cls ? `<button class="review" data-a="class" style="background:#EAF2E3;color:#24452F"><div class="grow"><b>Класс: ${S.cls.name}</b><br><span>${CB && CB.rank ? `место ${CB.rank} из ${CB.members} · ` : ''}рейтинг недели</span></div><span style="font-size:22px">›</span></button>` : '';
             if (S.cls && !CB && navigator.onLine !== false) setTimeout(loadBoard, 2000);
             const rp = readPct(), rpa = readPctAll();
             const reading = rpa ? `<div style="margin-top:10px"><div class="small"><b>Ты узнаёшь ${rp}%</b> знаков в обычном тексте</div><div class="small mut">после всех наборов будет ${rpa}%</div><div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.min(100, rp)}%"></i></div></div>` : '';
-            const rev = due.length ? `<button class="review" data-a="review"><div class="grow"><b>Повторить: ${Math.min(20, due.length)}${due.length > 20 ? ` из ${due.length}` : ''}</b><br><span>знаки, которые пора освежить · +5 очков</span></div><span style="font-size:22px">›</span></button>` : '';
+            const rev = due.length && brake !== 'due' && !S.pause ? `<button class="review" data-a="review"><div class="grow"><b>Повторить: ${Math.min(20, due.length)}${due.length > 20 ? ` из ${due.length}` : ''}</b><br><span>знаки, которые пора освежить · +5 очков</span></div><span style="font-size:22px">›</span></button>` : '';
             const can = n >= 5, wcan = learnedCount() >= 1;
             const tiles = `<div class="grid2">
               <button class="tile" data-a="games"><b>Игры</b><span>${can ? '7 игр · по 1 минуте' : 'откроются после 5 знаков'}</span></button>
@@ -1690,7 +1720,8 @@ jobs:
                 if (dayDone(d)) { startLesson(d, 0); break; }
                 startLesson(d); break;
               }
-              case 'lesson': { const [d, c] = v.split('.').map(Number); startLesson(d, c); break; }
+              case 'lesson': { pauseOff(); const [d, c] = v.split('.').map(Number); startLesson(d, c); break; }
+              case 'unpause': pauseOff(); toast('С возвращением! Расписание продолжено'); render(); break;
               case 'path': go('path'); break;
               case 'pairs': startPairs(); break;
               case 'blitz': startBlitz(); break;
@@ -1721,7 +1752,7 @@ jobs:
                 if (sd && sd.id === storyId) S.sdone = today();
                 save(); quest('story'); go('home'); break;
               }
-              case 'review': startReview(dueList()); break;
+              case 'review': pauseOff(); startReview(dueList()); break;
               case 'fix': { const list = (S.miss || []).map(c => BY[c]).filter(Boolean); if (!list.length) break; startReview(list); L.fix = true; break; }
               case 'know': { const ch = L.q[L.i].ch, r = rec(ch); r.box = Math.max(r.box, 3); r.due = today() + INTERVAL[r.box]; markActive(); save();
                 L.q = L.q.filter((q, k) => k <= L.i || q.ch !== ch); L.total = L.q.length; L.i++; L.ans = null; if (L.i >= L.q.length) finishLesson(); toast('Отлично — этот знак пропускаем'); render(); break; }
@@ -1808,6 +1839,7 @@ jobs:
             if (L.finished) return;
             L.finished = true; sfx('done');
             DAYS[L.day].items.slice(L.chunk * PER, L.chunk * PER + PER).forEach(a => learn(a[0]));
+            S.lt = { d: today(), n: lessonsToday() + 1 };
             if (L.day < NC) { S.les = S.les || {}; S.les[L.day + '.' + L.chunk] = 1; if (dayDone(L.day)) S.days[L.day] = true; }
             L.xp += 10; addXP(10); quest('lesson');
           }
@@ -2192,6 +2224,8 @@ jobs:
             sheet(`<div class="row"><h2 class="grow">Настройки</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
               <button class="menu-item" data-s="py">Пиньинь (чтение латиницей): ${S.opts.py !== false ? 'показывать' : 'скрыт'}</button>
               <button class="menu-item" data-s="sound">Звук и голос</button>
+              <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Новых уроков в день:</span>${[1, 2, 3].map(k => `<button class="bchip${newCap() === k ? ' on' : ''}" data-s="cap" data-v="${k}">${k}</button>`).join('')}</div>
+              <button class="menu-item" data-s="pause">${S.pause ? 'Пауза включена — продолжить учёбу' : 'Пауза (каникулы, сессия)'}</button>
               <div class="row" style="gap:8px"><span class="small mut" style="flex:none">Цель дня:</span>${[20, 50, 100].map(g => `<button class="bchip${goal() === g ? ' on' : ''}" data-s="goal" data-v="${g}">${g}</button>`).join('')}</div>
               <button class="menu-item" data-s="lang" style="min-height:44px;font-size:14px;font-weight:600;color:var(--mut)">${LANG === 'en' ? 'Language: English → Русский' : 'Язык: Русский → English'}</button>`);
           }
@@ -2228,6 +2262,8 @@ jobs:
                 toast(navigator.onLine === false ? 'Сохранено — отправится, когда появится интернет' : 'Спасибо! Мы проверим и исправим'); break; }
               case 'force': closeSheet(); startLesson(+v); break;
               case 'goal': S.opts.goal = +v; save(); openSettings(); break;
+              case 'cap': S.opts.cap = +v; save(); openSettings(); render(); break;
+              case 'pause': if (S.pause) { pauseOff(); toast('С возвращением! Расписание продолжено'); } else { pauseOn(); toast('Пауза: повторения не копятся, серия не сгорит'); } closeSheet(); render(); break;
               case 'settings': openSettings(); break;
               case 'list': go('list'); break;
               case 'words': go('words'); break;
