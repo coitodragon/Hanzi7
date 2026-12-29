@@ -171,7 +171,26 @@ function emoScene(ch) {
   const bg = EMO_BG[ch.charCodeAt(0) % EMO_BG.length], img = (c, x, y, w) => `<image href="emo/${c}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
   return `<rect x="4" y="4" width="92" height="92" rx="16" fill="${bg}"/>` + (e.length > 1 ? img(e[0], 8, 8, 54) + img(e[1], 40, 40, 54) : img(e[0], 13, 13, 74));
 }
-function sceneOf(ch) { return emoScene(ch) || (typeof SCENES !== 'undefined' && SCENES[ch] ? SCENES[ch] : ''); }
+/* Parts picture: each part of the character as a picture in its place (form + meaning); a part without a picture is drawn as itself.
+   Meaning part on a soft red patch, sound part (SOUND) on a soft blue patch — colours only on the card, plain in games. */
+const PBOX = { '⿰': [[6, 20, 44], [50, 20, 44]], '⿱': [[28, 5, 44], [28, 51, 44]], '⿺': [[5, 42, 50], [44, 8, 46]], '⿸': [[5, 5, 50], [42, 42, 50]],
+  '⿹': [[45, 5, 50], [5, 42, 48]], '⿵': [[12, 5, 76], [30, 40, 40]], '⿴': [[8, 8, 84], [30, 30, 40]], '⿷': [[5, 12, 62], [42, 30, 42]], '⿻': [[8, 8, 62], [36, 36, 56]] };
+function partsScene(ch) {
+  const p = typeof EMOP !== 'undefined' && EMOP[ch]; if (!p) return '';
+  const box = PBOX[p[0]] || PBOX['⿰'], snd = SOUND[ch] && SOUND[ch][0], wrap = p[0] !== '⿰' && p[0] !== '⿱';
+  let out = `<rect x="4" y="4" width="92" height="92" rx="16" fill="#FBF6EC"/>`;
+  [0, 1].forEach(i => {
+    const [x, y, w] = box[i], part = p[3 + i], code = p[1 + i], sound = part === snd;
+    if (!wrap) out += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="10" fill="${sound ? '#DCE8F6' : '#F6DDD8'}"/>`;
+    const op = wrap && i === 0 ? ' opacity="0.75"' : '';
+    out += code ? `<image href="emo/${code}.webp" x="${x + w * 0.08}" y="${y + w * 0.08}" width="${w * 0.84}" height="${w * 0.84}"${op}/>`
+      : `<text x="${x + w / 2}" y="${y + w * 0.55}" font-size="${w * 0.78}" text-anchor="middle" dominant-baseline="central" fill="${sound ? '#2F5C9A' : '#B3261E'}" font-family="'Noto Sans SC','PingFang SC',sans-serif"${op}>${part}</text>`;
+  });
+  const m = typeof EMO !== 'undefined' && EMO[ch];
+  if (m && !wrap) out += `<circle cx="86" cy="13" r="11" fill="#fff"/><image href="emo/${m[0]}.webp" x="77" y="4" width="18" height="18"/>`;
+  return out;
+}
+function sceneOf(ch) { return partsScene(ch) || emoScene(ch) || (typeof SCENES !== 'undefined' && SCENES[ch] ? SCENES[ch] : ''); }
 function strokesSvg(ch) { const D = STROKES[ch]; return D ? `<svg class="over2" viewBox="0 0 100 100" aria-hidden="true"><g transform="scale(0.09765625,-0.09765625) translate(0,-900)">${D[0].map((d, i) => `<path d="${d}" style="--i:${i}"/>`).join('')}</g></svg>` : ''; }
 function pic(key) { return key && PICS[key] ? `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PICS[key]}</svg>` : ''; }
 function hz(t, cls) { return `<span class="hz ${cls || ''}" lang="zh-Hans">${t}</span>`; }
@@ -291,7 +310,9 @@ const EN_UI = [
  ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
  ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language'], ['Настройки', 'Settings']
 ];
-EN_UI.push(['Картинки-эмодзи: Noto Emoji 3D, © Google LLC, лицензия Apache 2.0', 'Emoji pictures: Noto Emoji 3D, © Google LLC, Apache License 2.0'], ['Расписание повторений заморожено — серия и знаки ждут тебя.', 'Your review schedule is frozen — your streak and characters will wait for you.'],
+EN_UI.push(['Придумай короткую смешную историю из деталей знака и его смысла — своя история запоминается лучше чужой.', 'Make up a short funny story from the parts of the character and its meaning — your own story sticks better than someone else\'s.'],
+  ['✎ Придумать свою запоминалку', '✎ Make up your own memory aid'], ['Своя запоминалка для', 'Your own memory aid for'], ['Моя запоминалка:', 'My memory aid:'],
+  ['Запоминалка сохранена · +3 очка', 'Memory aid saved · +3 points'], ['Запоминалка сохранена', 'Memory aid saved'], ['Запоминалка удалена', 'Memory aid deleted'], ['изменить', 'edit'], ['Картинки-эмодзи: Noto Emoji 3D, © Google LLC, лицензия Apache 2.0', 'Emoji pictures: Noto Emoji 3D, © Google LLC, Apache License 2.0'], ['Расписание повторений заморожено — серия и знаки ждут тебя.', 'Your review schedule is frozen — your streak and characters will wait for you.'],
   ['накопилось много повторений — новые знаки после них запомнятся лучше', 'lots of reviews piled up — new characters stick better after them'],
   ['Повтори, поиграй или пропиши знаки — новые завтра запомнятся лучше.', 'Review, play or practise writing — new ones will stick better tomorrow.'],
   ['На сегодня новых знаков хватит', 'Enough new characters for today'], ['Всё равно новый урок', 'New lesson anyway'], ['Ещё урок', 'One more lesson'],
@@ -492,10 +513,27 @@ function lessonView() {
     <div class="small mut">${Math.min(L.i + 1, L.q.length)}/${L.q.length}</div></div>`;
   return `<div style="display:contents">${head}${step.t === 'card' ? cardHtml(x, true) : quizHtml(step, x)}</div>`;
 }
+/* Own memory aid: a story the learner makes up is remembered best (Kuo & Hooper 2004). */
+const esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+function myNote(ch) {
+  const t = S.my && S.my[ch];
+  return t ? `<div class="soft" style="font-size:15px;line-height:1.45;border-left:4px solid #B3261E"><b>Моя запоминалка:</b> ${esc(t)} <button class="link small" data-a="myedit" data-v="${ch}" style="min-height:32px;padding:0 4px">изменить</button></div>`
+    : `<button class="link small" data-a="myedit" data-v="${ch}">✎ Придумать свою запоминалку</button>`;
+}
+function openMy(ch) {
+  const x = BY[ch], t = (S.my && S.my[ch]) || '';
+  sheet(`<div class="row"><h2 class="grow">Своя запоминалка для ${hz(ch)}</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+    <div class="small mut">${x.py} · ${x.ru}. Придумай короткую смешную историю из деталей знака и его смысла — своя история запоминается лучше чужой.</div>
+    <textarea id="myt" class="inp" rows="3" maxlength="160" style="min-height:96px;padding:10px;font-size:16px" placeholder="${esc(x.story).slice(0, 80)}">${esc(t)}</textarea>
+    <div class="btns">${t ? '<button class="btn grey" data-s="mydel">Удалить</button>' : ''}<button class="btn green" data-s="mysave" data-v="${ch}">Сохранить</button></div>`);
+  setTimeout(() => { const e = document.getElementById('myt'); if (e) e.focus(); }, 50);
+  MYCH = ch;
+}
+let MYCH = null;
 function cardHtml(x, inLesson) {
   const first = inLesson && L.i === 0 && L.mode === 'lesson' && L.chunk === 0 ? `<div class="soft small">${DAYS[L.day].intro}</div>` : '';
   const sc = !x.pic && sceneOf(x.ch);
-  const stage = sc ? `<div class="stage sc" id="stage"><svg class="pic" viewBox="0 0 100 100" role="img" aria-label="Рисунок-ключ: ${x.ru}">${sc}</svg>${strokesSvg(x.ch)}</div>`
+  const stage = sc ? `<div class="stage sc" id="stage"><svg class="pic" viewBox="0 0 100 100" role="img" aria-label="Рисунок-ключ: ${x.ru}">${sc}</svg>${strokesSvg(x.ch)}</div>${typeof EMOP !== 'undefined' && EMOP[x.ch] && x.parts ? `<div class="small mut">${partsNames(x)}</div>` : ''}`
     : x.pic
     ? `<div class="stage" id="stage"><svg class="pic" viewBox="0 0 100 100" role="img" aria-label="Рисунок: ${x.ru}">${PICS[x.pic]}</svg><div class="over hz" lang="zh-Hans" aria-hidden="true">${x.ch}</div></div>`
     : x.parts ? `<div class="center" style="min-height:170px;justify-content:center">${partsHtml(x, true)}<div class="small mut">${partsNames(x)}</div></div>`
@@ -511,7 +549,7 @@ function cardHtml(x, inLesson) {
     : `<button class="btn" data-a="list">К списку</button>`;
   return `${first}<div class="card center">${stage}${x.pic || sc ? `<button class="btn ghost" id="morph" data-a="morph" style="min-height:44px;width:auto;padding:0 18px">Превратить в иероглиф</button>` : ''}
     ${pyLine}<div class="mean">${x.ru}</div>${flagBtn(x.ch)}</div>
-    <div class="soft" style="font-size:15px;line-height:1.45"><b>${REAL[x.ch] ? 'Запоминалка' : 'Подсказка'}:</b> ${x.story}</div>${notes}
+    <div class="soft" style="font-size:15px;line-height:1.45"><b>${REAL[x.ch] ? 'Запоминалка' : 'Подсказка'}:</b> ${x.story}</div>${myNote(x.ch)}${notes}
     ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
     <div class="bottom">${actions}</div>`;
 }
@@ -705,6 +743,7 @@ function act(a, v, el) {
     }
     case 'next': L.i++; L.ans = null; if (L.i >= L.q.length) { if (L.mode === 'lesson') finishLesson(); else if (!L.bonus) { L.bonus = 1; L.xp = (L.xp || 0) + 5; addXP(5); sfx('done'); quest('review'); } } render(); break;
     case 'draw': openDraw(v); break;
+    case 'myedit': openMy(v); break;
     case 'games': go('games'); break;
     case 'write': WR = null; go('write'); break;
     case 'wone': WR = null; openDraw(v); break;
@@ -1136,6 +1175,8 @@ function askLocked(d) {
 }
 function sheetAct(a, v) {
   switch (a) {
+    case 'mysave': { const e = document.getElementById('myt'), t = e ? e.value.trim().slice(0, 160) : ''; S.my = S.my || {}; const first = !S.my[MYCH] && t; if (t) S.my[MYCH] = t; else delete S.my[MYCH]; if (first) addXP(3); save(); closeSheet(); toast(t ? (first ? 'Запоминалка сохранена · +3 очка' : 'Запоминалка сохранена') : 'Запоминалка удалена'); render(); return; }
+    case 'mydel': S.my = S.my || {}; delete S.my[MYCH]; save(); closeSheet(); toast('Запоминалка удалена'); render(); return;
     case 'wnext': WR.i++; writeNext(); return;
     case 'wstop': WR = null; closeSheet(); return;
     case 'close': closeSheet(); break;
