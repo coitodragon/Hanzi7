@@ -265,7 +265,11 @@ const EN_UI = [
  ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
  ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language'], ['Настройки', 'Settings']
 ];
-EN_UI.push(['Отметьте уроки учебника — студенты будут учить ровно эти знаки, уроки появятся у них на главном экране. Можно вставить свой текст: приложение возьмёт из него иероглифы.', 'Tick textbook lessons: students will learn exactly these characters, and the lessons appear on their home screen. You can also paste your own text: the app takes the characters from it.'],
+EN_UI.push(['Пиши знак пальцем или стилусом по чертам: цифра — где начать, стрелка — куда вести. Это отдельная тренировка, в уроках рисовать не нужно.', 'Write the character with your finger or a stylus, stroke by stroke: the number shows where to start, the arrow where to go. This is a separate practice — lessons never ask you to draw.'],
+  ['Короткие игры на знаки, которые ты уже выучил. Ошибки попадут в «Исправь ошибки».', 'Short games with the characters you have learned. Mistakes go to "Fix mistakes".'],
+  ['Сначала пройди урок — здесь появятся выученные знаки.', 'Finish a lesson first — your learned characters will appear here.'],
+  ['Прописи готовы · +5 очков', 'Writing done · +5 points'], ['пиши знаки по чертам', 'write characters stroke by stroke'], ['после первого урока', 'after the first lesson'],
+  ['7 игр · по 1 минуте', '7 games · 1 minute each'], ['откроются после 5 знаков', 'open after 5 characters'], ['Или выбери знак', 'Or pick a character'], ['подряд', 'in a row'], ['Пропиши', 'Write'], ['Прописи', 'Writing'], ['Игры', 'Games'], ['Отметьте уроки учебника — студенты будут учить ровно эти знаки, уроки появятся у них на главном экране. Можно вставить свой текст: приложение возьмёт из него иероглифы.', 'Tick textbook lessons: students will learn exactly these characters, and the lessons appear on their home screen. You can also paste your own text: the app takes the characters from it.'],
   ['Дальше отметьте в «Программе класса» уроки учебника — студенты будут учить ровно эти знаки.', 'Next, tick textbook lessons in "Class program": students will learn exactly those characters.'],
   ['Этих знаков пока нет в приложении — они пропущены:', 'These characters are not in the app yet and were skipped:'],
   ['Все уроки класса пройдены — повторяйте знаки', 'All class lessons done — keep reviewing'], ['Знаки из программы вашего класса.', 'Characters from your class program.'],
@@ -302,7 +306,7 @@ function L10(h) {
 let screen = 'home', L = null, sheetOpen = false;
 function go(s) { screen = s; closeSheet(); render(); window.scrollTo(0, 0); }
 function render() {
-  const f = { home: home, lesson: lessonView, words: wordsView, game: gameView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView, chest: chestView, class: classView }[screen] || home;
+  const f = { games: gamesView, write: writeView, home: home, lesson: lessonView, words: wordsView, game: gameView, list: listView, path: pathView, view: viewCard, pairs: pairsView, blitz: blitzView, story: storyView, stories: storiesView, chest: chestView, class: classView }[screen] || home;
   $app.innerHTML = L10(f());
   $app.firstElementChild && $app.firstElementChild.classList.add('fade');
   bind();
@@ -334,15 +338,10 @@ function home() {
   const rp = readPct(), rpa = readPctAll();
   const reading = rpa ? `<div style="margin-top:10px"><div class="small"><b>Ты узнаёшь ${rp}%</b> знаков в обычном тексте</div><div class="small mut">после всех наборов будет ${rpa}%</div><div class="bar" style="margin-top:6px;height:8px"><i style="width:${Math.min(100, rp)}%"></i></div></div>` : '';
   const rev = due.length ? `<button class="review" data-a="review"><div class="grow"><b>Повторить: ${Math.min(20, due.length)}${due.length > 20 ? ` из ${due.length}` : ''}</b><br><span>знаки, которые пора освежить · +5 очков</span></div><span style="font-size:22px">›</span></button>` : '';
-  const can = n >= 5;
+  const can = n >= 5, wcan = learnedCount() >= 1;
   const tiles = `<div class="grid2">
-    <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
-    <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button>
-    <button class="tile" data-a="guess" ${can ? '' : 'disabled'}><b>Угадай по детали</b><span>${can ? 'незнакомый знак — угадай по ключу · 1 мин' : 'откроется после 5 знаков'}</span></button>
-    <button class="tile" data-a="look" ${lkGroups().length >= 2 ? '' : 'disabled'}><b>Найди отличие</b><span>${lkGroups().length >= 2 ? 'похожие знаки · 1 мин' : 'откроется после 2 пар похожих выученных знаков'}</span></button>
-    <button class="tile" data-a="ladder" ${can ? '' : 'disabled'}><b>Лестница</b><span>${can ? (S.best && S.best.ladder ? 'рекорд: ' + S.best.ladder : 'всё сложнее · 3 жизни') : 'откроется после 5 знаков'}</span></button>
-    <button class="tile" data-a="tone" ${can ? '' : 'disabled'}><b>Тоны</b><span>${can ? 'проведи линию тона пальцем' : 'откроется после 5 знаков'}</span></button>
-    <button class="tile" data-a="cloze" ${clozeWords().length >= 3 ? '' : 'disabled'}><b>Вставь знак</b><span>${clozeWords().length >= 3 ? 'пропуск в слове · 1 мин' : 'откроется после 3 слов'}</span></button></div>`;
+    <button class="tile" data-a="games"><b>Игры</b><span>${can ? '7 игр · по 1 минуте' : 'откроются после 5 знаков'}</span></button>
+    <button class="tile" data-a="write"><b>Прописи</b><span>${wcan ? 'пиши знаки по чертам' : 'после первого урока'}</span></button></div>`;
   const read = S.read || {}, open = STORIES.filter(storyOpen), sd = storyOfDay(), next = STORIES.find(t => !storyOpen(t));
   const nextTxt = next ? `Новая история «${next.title}» откроется через ${storyNeed(next)} ${plural(storyNeed(next), 'знак', 'знака', 'знаков')}` : 'Ты открыл все истории!';
   const story = sd
@@ -477,7 +476,7 @@ function cardHtml(x, inLesson) {
     ${pyLine}<div class="mean">${x.ru}</div>${flagBtn(x.ch)}</div>
     <div class="soft" style="font-size:15px;line-height:1.45"><b>${REAL[x.ch] ? 'Запоминалка' : 'Подсказка'}:</b> ${x.story}</div>${notes}
     ${tags.length ? `<div class="tags"><span class="small mut">Встретишь в:</span>${tags.join('')}</div>` : ''}
-    <div class="bottom">${inLesson ? '' : `<button class="btn ghost" data-a="draw" data-v="${x.ch}" style="min-height:44px">Нарисовать</button>`}${actions}</div>`;
+    <div class="bottom">${actions}</div>`;
 }
 function meanWords(ru) { return ru.toLowerCase().split(/[,;()]/).map(w => w.trim()).filter(Boolean); }
 function clash(a, b) { const A = meanWords(a), B = meanWords(b); return A.some(w => B.indexOf(w) >= 0); }
@@ -668,6 +667,10 @@ function act(a, v, el) {
     }
     case 'next': L.i++; L.ans = null; if (L.i >= L.q.length) { if (L.mode === 'lesson') finishLesson(); else if (!L.bonus) { L.bonus = 1; L.xp = (L.xp || 0) + 5; addXP(5); sfx('done'); quest('review'); } } render(); break;
     case 'draw': openDraw(v); break;
+    case 'games': go('games'); break;
+    case 'write': WR = null; go('write'); break;
+    case 'wone': WR = null; openDraw(v); break;
+    case 'wfive': { const l = shuffle(ALL.filter(x => isLearned(x.ch) && STROKES[x.ch]).sort((a, b) => ((S.items[a.ch] || {}).box || 0) - ((S.items[b.ch] || {}).box || 0)).slice(0, 12)).slice(0, 5).map(x => x.ch); WR = { list: l, i: 0 }; writeNext(); break; }
     case 'drawn': L.i++; L.ans = null; render(); break;
     case 'clearPad': if (pad) pad.clear(); break;
     case 'words': go('words'); break;
@@ -1092,6 +1095,8 @@ function askLocked(d) {
 }
 function sheetAct(a, v) {
   switch (a) {
+    case 'wnext': WR.i++; writeNext(); return;
+    case 'wstop': WR = null; closeSheet(); return;
     case 'close': closeSheet(); break;
     case 'dlaudio': { const list = audioList(true); closeSheet(); toast('Скачиваю звуки…'); saveAudio(list, (n, t) => toast(`Звуки: ${n} из ${t}`)).then(n => toast(n >= list.length ? 'Готово: все звуки работают без интернета' : 'Интернет пропал — нажмите ещё раз позже')); break; }
     case 'cleave': { const c = S.cls; post('/class/leave', { code: c.code, did: S.did }).catch(() => { }); S.cls = null; S.evq = []; save(); classDays(); CSEL = null; CB = null; closeSheet(); toast('Вы вышли из класса, данные удалены'); render(); break; }
@@ -1129,6 +1134,35 @@ function sheetAct(a, v) {
   }
 }
 
+function gamesView() {
+  const n = learnedCount();
+  const can = n >= 5;
+  const tiles = `<div class="grid2">
+    <button class="tile" data-a="pairs" ${can ? '' : 'disabled'}><b>Пары</b><span>${can ? 'найди знак и смысл · 1 мин' : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="blitz" ${can ? '' : 'disabled'}><b>Блиц 60 с</b><span>${can ? (S.best && S.best.blitz ? 'рекорд: ' + S.best.blitz : 'сколько успеешь?') : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="guess" ${can ? '' : 'disabled'}><b>Угадай по детали</b><span>${can ? 'незнакомый знак — угадай по ключу · 1 мин' : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="look" ${lkGroups().length >= 2 ? '' : 'disabled'}><b>Найди отличие</b><span>${lkGroups().length >= 2 ? 'похожие знаки · 1 мин' : 'откроется после 2 пар похожих выученных знаков'}</span></button>
+    <button class="tile" data-a="ladder" ${can ? '' : 'disabled'}><b>Лестница</b><span>${can ? (S.best && S.best.ladder ? 'рекорд: ' + S.best.ladder : 'всё сложнее · 3 жизни') : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="tone" ${can ? '' : 'disabled'}><b>Тоны</b><span>${can ? 'проведи линию тона пальцем' : 'откроется после 5 знаков'}</span></button>
+    <button class="tile" data-a="cloze" ${clozeWords().length >= 3 ? '' : 'disabled'}><b>Вставь знак</b><span>${clozeWords().length >= 3 ? 'пропуск в слове · 1 мин' : 'откроется после 3 слов'}</span></button></div>`;
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Игры</h2></div>
+    <div class="soft small">Короткие игры на знаки, которые ты уже выучил. Ошибки попадут в «Исправь ошибки».</div>${tiles}</div>`;
+}
+/* ---------- Прописи: writing is its own practice, never inside lessons or cards ---------- */
+let WR = null;   // { list: [ch], i }
+function writeView() {
+  const learned = ALL.filter(x => isLearned(x.ch) && STROKES[x.ch]);
+  const grid = learned.length ? `<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${learned.map(x => `<button class="opt hzopt" style="min-height:60px;font-size:32px" data-a="wone" data-v="${x.ch}" aria-label="${x.ru}" lang="zh-Hans">${hz(x.ch)}</button>`).join('')}</div>` : '<div class="soft small">Сначала пройди урок — здесь появятся выученные знаки.</div>';
+  return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Прописи</h2></div>
+    <div class="soft small">Пиши знак пальцем или стилусом по чертам: цифра — где начать, стрелка — куда вести. Это отдельная тренировка, в уроках рисовать не нужно.</div>
+    ${learned.length >= 2 ? `<button class="btn" data-a="wfive">Пропиши ${Math.min(5, learned.length)} ${plural(Math.min(5, learned.length), 'знак', 'знака', 'знаков')} подряд</button>` : ''}
+    ${learned.length ? '<h2 style="margin-top:6px">Или выбери знак</h2>' : ''}${grid}</div>`;
+}
+function writeNext() {
+  if (!WR) return;
+  if (WR.i >= WR.list.length) { WR = null; closeSheet(); addXP(5); toast('Прописи готовы · +5 очков'); render(); return; }
+  openDraw(WR.list[WR.i], `${WR.i + 1}/${WR.list.length}`);
+}
 /* ---------- drawing: pen with pressure or finger, one black brush, arrows show stroke order ---------- */
 let pad = null;
 function drawStepHtml(x) {
@@ -1162,10 +1196,11 @@ function initLessonPad(ch) {
     if (b) b.disabled = k < n;
   });
 }
-function openDraw(ch) {
-  const s = sheet(`<div class="row"><h2 class="grow">Нарисуй ${hz(ch)}</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+function openDraw(ch, step) {
+  const x = BY[ch];
+  const s = sheet(`<div class="row"><h2 class="grow">Нарисуй ${hz(ch)}${x ? ` <span class="small mut" style="font-weight:400">${x.py} · ${x.ru}</span>` : ''}</h2>${step ? `<span class="small mut">${step}</span>` : ''}<button class="icon" data-s="${step ? 'wstop' : 'close'}" aria-label="Закрыть">${ICON.close}</button></div>
     <div class="draw" id="draw"></div><div class="padhint" id="sHint"></div>${brushChips()}
-    <div class="btns"><button class="btn grey" id="clr">Стереть</button><button class="btn green" data-s="close">Готово</button></div>`);
+    <div class="btns"><button class="btn grey" id="clr">Стереть</button><button class="btn green" data-s="${step ? 'wnext' : 'close'}">${step ? 'Дальше' : 'Готово'}</button></div>`);
   const p = makePad(s.querySelector('#draw'), ch, (k, n, msg) => { const h = s.querySelector('#sHint'); h.textContent = msg; h.classList.toggle('ok', k >= n); });
   s.querySelector('#clr').onclick = () => p.clear();
   bindBrush(s, () => p);

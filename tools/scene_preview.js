@@ -4,8 +4,9 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 global.localStorage = { getItem: () => null }; global.window = global;
 const src = fs.readFileSync(path.join(root, 'src/data.js'), 'utf8') + '\n' + fs.readFileSync(path.join(root, 'docs/data/more.js'), 'utf8')
+  + '\n' + fs.readFileSync(path.join(root, 'docs/data/msu.js'), 'utf8')
   + '\n' + fs.readFileSync(path.join(root, 'tools/scene_helpers.js'), 'utf8')
-  + '\n' + fs.readFileSync(process.argv[2], 'utf8') + '\n;global.__R={DAYS,STROKES,SCENES};';
+  + '\n' + fs.readFileSync(process.argv[2], 'utf8') + '\n;global.__R={DAYS:DAYS.concat([{items:window.XTRA||[]}]),STROKES,SCENES};';
 eval(src);
 const { DAYS, STROKES, SCENES } = global.__R;
 const meta = {}; DAYS.forEach(d => d.items.forEach(a => meta[a[0]] = a));
