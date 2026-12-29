@@ -1,0 +1,2 @@
+Emoji pictures: Noto Emoji 3D, Copyright Google LLC, Apache License 2.0 — https://github.com/googlefonts/noto-emoji
+Converted from 3D/png/128 to WebP for the Hanzi7 app.

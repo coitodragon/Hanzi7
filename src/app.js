@@ -164,7 +164,14 @@ const ICON = {
   flame: '<svg viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.2" aria-hidden="true" width="18" height="18"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3"/></svg>'
 };
 /* scene pictures for the sets (data/scenes.js): the real strokes appear over the scene one by one */
-function sceneOf(ch) { return typeof SCENES !== 'undefined' && SCENES[ch] ? SCENES[ch] : ''; }
+/* Card picture: Noto Emoji 3D (data/emo.js, files in emo/) where one fits the meaning, otherwise the drawn scene (data/scenes.js). */
+const EMO_BG = ['#F6EBDD', '#EAF2E3', '#EEF0FA', '#FDF1E4', '#F1ECF7', '#E8F3F4'];
+function emoScene(ch) {
+  const e = typeof EMO !== 'undefined' && EMO[ch]; if (!e) return '';
+  const bg = EMO_BG[ch.charCodeAt(0) % EMO_BG.length], img = (c, x, y, w) => `<image href="emo/${c}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+  return `<rect x="4" y="4" width="92" height="92" rx="16" fill="${bg}"/>` + (e.length > 1 ? img(e[0], 8, 8, 54) + img(e[1], 40, 40, 54) : img(e[0], 13, 13, 74));
+}
+function sceneOf(ch) { return emoScene(ch) || (typeof SCENES !== 'undefined' && SCENES[ch] ? SCENES[ch] : ''); }
 function strokesSvg(ch) { const D = STROKES[ch]; return D ? `<svg class="over2" viewBox="0 0 100 100" aria-hidden="true"><g transform="scale(0.09765625,-0.09765625) translate(0,-900)">${D[0].map((d, i) => `<path d="${d}" style="--i:${i}"/>`).join('')}</g></svg>` : ''; }
 function pic(key) { return key && PICS[key] ? `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PICS[key]}</svg>` : ''; }
 function hz(t, cls) { return `<span class="hz ${cls || ''}" lang="zh-Hans">${t}</span>`; }
@@ -284,7 +291,7 @@ const EN_UI = [
  ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
  ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language'], ['Настройки', 'Settings']
 ];
-EN_UI.push(['Расписание повторений заморожено — серия и знаки ждут тебя.', 'Your review schedule is frozen — your streak and characters will wait for you.'],
+EN_UI.push(['Картинки-эмодзи: Noto Emoji 3D, © Google LLC, лицензия Apache 2.0', 'Emoji pictures: Noto Emoji 3D, © Google LLC, Apache License 2.0'], ['Расписание повторений заморожено — серия и знаки ждут тебя.', 'Your review schedule is frozen — your streak and characters will wait for you.'],
   ['накопилось много повторений — новые знаки после них запомнятся лучше', 'lots of reviews piled up — new characters stick better after them'],
   ['Повтори, поиграй или пропиши знаки — новые завтра запомнятся лучше.', 'Review, play or practise writing — new ones will stick better tomorrow.'],
   ['На сегодня новых знаков хватит', 'Enough new characters for today'], ['Всё равно новый урок', 'New lesson anyway'], ['Ещё урок', 'One more lesson'],
@@ -1162,6 +1169,7 @@ function sheetAct(a, v) {
     case 'vox': S.opts.vox = v; save(); soundSheet(); if (v !== 'tts') speak('好'); break;
     case 'installVoice': closeSheet(); if (HAS && Android.installVoice) Android.installVoice(); break;
     case 'lic': sheet(`<div class="row"><h2 class="grow">Лицензии</h2><button class="icon" data-s="close" aria-label="Закрыть">${ICON.close}</button></div>
+      <div class="small">Картинки-эмодзи: Noto Emoji 3D, © Google LLC, лицензия Apache 2.0 — https://github.com/googlefonts/noto-emoji</div>
       <div class="small">Рисунки и тексты — собственные. Порядок черт: данные Make Me a Hanzi (Shaunak Kishore) и hanzi-writer-data (David Chanin), получены из шрифтов Arphic Technology и распространяются по лицензии ARPHIC PUBLIC LICENSE:</div>
       <pre style="white-space:pre-wrap;font-size:11px;max-height:45vh;overflow:auto;background:#fff;border-radius:12px;padding:10px;margin:0">${ARPHIC_LICENSE.replace(/</g, '&lt;')}</pre>
       <div class="small">Записи голосов: Catherine Ryu, Mandarin Tone Perception &amp; Production Team, and Michigan State University Libraries. Tone Perfect: Multimodal Database for Mandarin Chinese. https://tone.lib.msu.edu/ — Tone Perfect MP3 Dataset. Michigan State University Libraries. East Lansing, MI. https://listings.lib.msu.edu/toneperfect/ (accessed December 15, 2026).</div>
