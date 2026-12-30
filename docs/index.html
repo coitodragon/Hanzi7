@@ -383,6 +383,9 @@ button.part{border:0;color:inherit;font-family:inherit;cursor:pointer}
 .rchip.on{background:#2B2118;color:#fff;border-color:#2B2118}
 .btn[disabled]{opacity:.45}
 .inp{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1.5px solid #E0D4BF;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:#2B2118}.link { background: none; border: 0; color: var(--mut); text-decoration: underline; min-height: 44px; padding: 0 12px; font: inherit; align-self: center; cursor: pointer; }
+.draw .gs.pre{fill:#2A2420}
+.draw.m-dots .gs:not(.pre),.draw.m-mem .gs:not(.pre){fill:transparent}.draw.m-dots .arr,.draw.m-dots .arrh,.draw.m-mem .arrows{display:none}
+.draw.m-dots.hint .gs.cur,.draw.m-mem.hint .gs.cur{fill:#F1E2CC}.draw.m-mem.hint .arrows{display:block}.draw.win .gs{fill:#F6D8D4}.draw.win .gs.pre{fill:#2A2420}
 </style>
 </head>
 <body>
@@ -1226,7 +1229,14 @@ const EN_UI = [
  ['красный — смысл, синий — звук. Нажми на часть.', 'red — meaning, blue — sound. Tap a part.'], ['часть со смыслом', 'meaning part'], ['часть со звуком', 'sound part'], ['Игра готова', 'Game over'],
  ['откроется после 2 пар похожих выученных знаков', 'opens after 2 sets of look-alike learned characters'], ['Язык', 'Language'], ['Настройки', 'Settings']
 ];
-EN_UI.push(['Знаки с этой деталью обычно связаны со смыслом', 'Characters with this part are usually about'], ['Выбери 3 знака, где есть', 'Pick 3 characters that contain'],
+EN_UI.push([': начни у цифры', ': start at the number'], ['· ~2 мин', '· ~2 min'], ['Знак открывается постепенно:', 'A character opens step by step:'], ['обведи → допиши черту → по точкам → по памяти', 'trace → finish the strokes → start dots → from memory'],
+  ['Пройди 4 ступени — и на знаке появится печать «Пишу сам».', 'Pass 4 steps and the character gets an "I can write it" seal.'],
+  ['Все выученные знаки с печатью! Выучи новые в уроках.', 'Every learned character has a seal! Learn new ones in lessons.'],
+  ['Сначала пройди урок — здесь появятся выученные знаки, от самых простых.', 'Finish a lesson first — your learned characters will appear here, simplest first.'],
+  ['Знак написан, но с подсказками — по памяти ещё раз', 'Done, but with hints — try from memory once more'], ['Напиши знак по памяти:', 'Write the character from memory:'],
+  ['Допиши последнюю черту: начни у цифры', 'Finish the last stroke: start at the number'], ['Допиши последние черты: начни у цифры', 'Finish the last strokes: start at the number'],
+  ['Печать «Пишу сам» на', '"I can write it" seal on'], ['Отлично, по памяти! · +1', 'Great, from memory! · +1'], [': открыта ступень', ': step unlocked:'],
+  ['Мои прописи', 'My writing'], ['печатей:', 'seals:'], ['Допиши черту', 'Finish'], ['По точкам', 'Dots'], ['По памяти', 'Memory'], ['Обведи', 'Trace'], ['ступень', 'step'], ['печать', 'seal'], ['Знаки с этой деталью обычно связаны со смыслом', 'Characters with this part are usually about'], ['Выбери 3 знака, где есть', 'Pick 3 characters that contain'],
   ['Ты этот знак ещё не учил. Что он значит?', "You haven't learned this one yet. What does it mean?"], ['Подсказка: деталь', 'Hint: the part'], ['Смотри на деталь.', 'Look at the part.'],
   ['НОВАЯ ДЕТАЛЬ', 'NEW PART'], ['УГАДАЙ ПО ДЕТАЛИ', 'GUESS BY THE PART'], ['Проверить', 'Check'], ['Почти.', 'Almost.'], ['Придумай короткую смешную историю из деталей знака и его смысла — своя история запоминается лучше чужой.', 'Make up a short funny story from the parts of the character and its meaning — your own story sticks better than someone else\'s.'],
   ['✎ Придумать свою запоминалку', '✎ Make up your own memory aid'], ['Своя запоминалка для', 'Your own memory aid for'], ['Моя запоминалка:', 'My memory aid:'],
@@ -1738,8 +1748,8 @@ function act(a, v, el) {
     case 'myedit': openMy(v); break;
     case 'games': go('games'); break;
     case 'write': WR = null; go('write'); break;
-    case 'wone': WR = null; openDraw(v); break;
-    case 'wfive': { const l = shuffle(ALL.filter(x => isLearned(x.ch) && STROKES[x.ch]).sort((a, b) => ((S.items[a.ch] || {}).box || 0) - ((S.items[b.ch] || {}).box || 0)).slice(0, 12)).slice(0, 5).map(x => x.ch); WR = { list: l, i: 0 }; writeNext(); break; }
+    case 'wone': WR = null; openWrite(v); break;
+    case 'wfive': { const l = wPool().filter(x => wLevel(x.ch) < 4).sort((a, b) => wLevel(a.ch) - wLevel(b.ch)).slice(0, 3).map(x => x.ch); if (!l.length) break; WR = { list: l, i: 0 }; openWrite(l[0], `1/${l.length}`); break; }
     case 'drawn': L.i++; L.ans = null; render(); break;
     case 'clearPad': if (pad) pad.clear(); break;
     case 'words': go('words'); break;
@@ -2169,7 +2179,7 @@ function sheetAct(a, v) {
   switch (a) {
     case 'mysave': { const e = document.getElementById('myt'), t = e ? e.value.trim().slice(0, 160) : ''; S.my = S.my || {}; const first = !S.my[MYCH] && t; if (t) S.my[MYCH] = t; else delete S.my[MYCH]; if (first) addXP(3); save(); closeSheet(); toast(t ? (first ? 'Запоминалка сохранена · +3 очка' : 'Запоминалка сохранена') : 'Запоминалка удалена'); render(); return; }
     case 'mydel': S.my = S.my || {}; delete S.my[MYCH]; save(); closeSheet(); toast('Запоминалка удалена'); render(); return;
-    case 'wnext': WR.i++; writeNext(); return;
+    case 'wdone': writeDone(); return;
     case 'wstop': WR = null; closeSheet(); return;
     case 'close': closeSheet(); break;
     case 'dlaudio': { const list = audioList(true); closeSheet(); toast('Скачиваю звуки…'); saveAudio(list, (n, t) => toast(`Звуки: ${n} из ${t}`)).then(n => toast(n >= list.length ? 'Готово: все звуки работают без интернета' : 'Интернет пропал — нажмите ещё раз позже')); break; }
@@ -2225,20 +2235,48 @@ function gamesView() {
   return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Игры</h2></div>
     <div class="soft small">Короткие игры на знаки, которые ты уже выучил. Ошибки попадут в «Исправь ошибки».</div>${tiles}</div>`;
 }
-/* ---------- Прописи: writing is its own practice, never inside lessons or cards ---------- */
+/* ---------- Прописи: a ladder per character — trace → finish the strokes → start dots → from memory (build-34) ---------- */
+const WSTEP = ['Обведи', 'Допиши черту', 'По точкам', 'По памяти'], WMODE = ['trace', 'miss', 'dots', 'mem'];
 let WR = null;   // { list: [ch], i }
+function wLevel(ch) { return (S.wr && S.wr[ch]) || 0; }
+function wPool() { return ALL.filter(x => isLearned(x.ch) && STROKES[x.ch]).sort((a, b) => STROKES[a.ch][1].length - STROKES[b.ch][1].length); }
 function writeView() {
-  const learned = ALL.filter(x => isLearned(x.ch) && STROKES[x.ch]);
-  const grid = learned.length ? `<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${learned.map(x => `<button class="opt hzopt" style="min-height:60px;font-size:32px" data-a="wone" data-v="${x.ch}" aria-label="${x.ru}" lang="zh-Hans">${hz(x.ch)}</button>`).join('')}</div>` : '<div class="soft small">Сначала пройди урок — здесь появятся выученные знаки.</div>';
+  const pool = wPool(), seals = pool.filter(x => wLevel(x.ch) >= 4).length;
+  const tile = x => { const l = wLevel(x.ch);
+    return `<button class="opt hzopt" style="min-height:72px;font-size:34px;position:relative;flex-direction:column;gap:2px" data-a="wone" data-v="${x.ch}" aria-label="${x.ru}: ${l >= 4 ? 'печать' : 'ступень ' + (l + 1)}" lang="zh-Hans">
+      <span style="opacity:${[0.28, 0.5, 0.7, 0.88, 1][l]}">${hz(x.ch)}</span>
+      ${l >= 4 ? '<span style="position:absolute;right:4px;top:4px;width:14px;height:14px;border-radius:3px;background:#B3261E"></span>' : `<span style="display:flex;gap:3px">${[0, 1, 2, 3].map(k => `<i style="width:6px;height:6px;border-radius:3px;background:${k < l ? '#B3261E' : '#E3D6C4'}"></i>`).join('')}</span>`}</button>`; };
+  const todo = pool.filter(x => wLevel(x.ch) < 4);
   return `<div style="display:contents"><div class="row"><button class="icon" data-a="home" aria-label="Назад">${ICON.back}</button><h2>Прописи</h2></div>
-    <div class="soft small">Пиши знак пальцем или стилусом по чертам: цифра — где начать, стрелка — куда вести. Это отдельная тренировка, в уроках рисовать не нужно.</div>
-    ${learned.length >= 2 ? `<button class="btn" data-a="wfive">Пропиши ${Math.min(5, learned.length)} ${plural(Math.min(5, learned.length), 'знак', 'знака', 'знаков')} подряд</button>` : ''}
-    ${learned.length ? '<h2 style="margin-top:6px">Или выбери знак</h2>' : ''}${grid}</div>`;
+    <div class="soft small">Знак открывается постепенно: <b>обведи → допиши черту → по точкам → по памяти</b>. Пройди 4 ступени — и на знаке появится печать «Пишу сам».</div>
+    ${pool.length ? `${todo.length ? `<button class="btn" data-a="wfive">Пропиши ${Math.min(3, todo.length)} ${plural(Math.min(3, todo.length), 'знак', 'знака', 'знаков')} · ~2 мин</button>` : '<div class="fb ok" style="padding:12px 14px;border-radius:14px">Все выученные знаки с печатью! Выучи новые в уроках.</div>'}
+      <div class="row"><h2 class="grow" style="margin:6px 0 0">Мои прописи</h2><span class="small mut">печатей: ${seals} из ${pool.length}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${pool.map(tile).join('')}</div>`
+    : '<div class="soft small">Сначала пройди урок — здесь появятся выученные знаки, от самых простых.</div>'}</div>`;
 }
-function writeNext() {
-  if (!WR) return;
-  if (WR.i >= WR.list.length) { WR = null; closeSheet(); addXP(5); toast('Прописи готовы · +5 очков'); render(); return; }
-  openDraw(WR.list[WR.i], `${WR.i + 1}/${WR.list.length}`);
+function openWrite(ch, step) {
+  const x = BY[ch], lv = Math.min(3, wLevel(ch)), again = wLevel(ch) >= 4;
+  const s = sheet(`<div class="row"><h2 class="grow">${hz(ch)} <span class="small mut" style="font-weight:400">${x.py} · ${x.ru}</span></h2>${step ? `<span class="small mut">${step}</span>` : ''}<button class="icon" data-s="wstop" aria-label="Закрыть">${ICON.close}</button></div>
+    <div class="row" style="gap:6px">${WSTEP.map((t, k) => `<span class="small" style="flex:1;text-align:center;padding:6px 2px;border-radius:10px;${k === lv ? 'background:#B3261E;color:#fff;font-weight:700' : k < lv ? 'background:#F6DDD8;color:#7A1E18' : 'background:#F1E9DC;color:#7A6E62'}">${t}</span>`).join('')}</div>
+    <div class="draw" id="draw"></div><div class="padhint" id="sHint"></div>${brushChips()}
+    <div class="btns"><button class="btn grey" id="clr">Стереть</button><button class="btn green" id="wdone" data-s="wdone" disabled>${step ? 'Дальше' : 'Готово'}</button></div>`);
+  WR = WR || { list: [ch], i: 0, one: true }; WR.cur = ch; WR.lv = lv; WR.ok = false; WR.again = again;
+  const p = makePad(s.querySelector('#draw'), ch, (k, n, msg, tm) => {
+    const h = s.querySelector('#sHint'); h.textContent = msg; h.classList.toggle('ok', k >= n);
+    if (k >= n) { WR.ok = !(lv === 3 && tm > 2); s.querySelector('#wdone').disabled = false; }
+  }, WMODE[lv]);
+  s.querySelector('#clr').onclick = () => { p.clear(); s.querySelector('#wdone').disabled = true; };
+  bindBrush(s, () => p);
+}
+function writeDone() {
+  const ch = WR.cur, lv = WR.lv;
+  if (WR.ok && !WR.again) {
+    S.wr = S.wr || {}; S.wr[ch] = lv + 1; addXP(lv === 3 ? 5 : 1); save();
+    toast(lv === 3 ? `Печать «Пишу сам» на ${ch} · +5 очков` : `${ch}: открыта ступень «${WSTEP[lv + 1]}» · +1`);
+  } else if (WR.ok) { addXP(1); toast('Отлично, по памяти! · +1'); }
+  WR.i++;
+  if (WR.one || WR.i >= WR.list.length) { WR = null; closeSheet(); render(); return; }
+  openWrite(WR.list[WR.i], `${WR.i + 1}/${WR.list.length}`);
 }
 /* ---------- drawing: pen with pressure or finger, one black brush, arrows show stroke order ---------- */
 let pad = null;
@@ -2283,7 +2321,7 @@ function openDraw(ch, step) {
   bindBrush(s, () => p);
 }
 /* box: square .draw element. onStep(k, n, message) after every stroke. */
-function makePad(box, ch, onStep) {
+function makePad(box, ch, onStep, mode) {   // mode: trace (default) | miss (finish the last strokes) | dots (start points only) | mem (from memory)
   const D = STROKES[ch], N = D ? D[1].length : 1;
   const R0 = box.getBoundingClientRect(), W = Math.min(R0.width, R0.height || R0.width) || 300, sc = W / 1024;
   box.style.width = box.style.height = W + 'px'; box.style.margin = '0 auto';
@@ -2302,11 +2340,14 @@ function makePad(box, ch, onStep) {
   gx.putImageData(gi, 0, 0);
   ctx.strokeStyle = ctx.fillStyle = ctx.createPattern(gr, 'repeat') || '#111';
   let BASE = W / BRUSH[brushKey()][1];
-  let ink = [], cur = null, k = 0, miss = 0, lastPen = -1e9, active = null;
+  const K0 = D && mode === 'miss' ? N - (N >= 5 ? 2 : 1) : 0;   // strokes already written for the learner
+  let ink = [], cur = null, k = K0, miss = 0, tm = 0, lastPen = -1e9, active = null;
+  if (mode && mode !== 'trace') box.classList.add(mode === 'mem' ? 'm-mem' : 'm-dots');
   const med = i => { const m = D[1][i], o = []; for (let j = 0; j < m.length; j += 2) o.push([m[j], 900 - m[j + 1]]); return o; };
   function arrows() {
     if (!D) return;
-    svg.querySelectorAll('.gs').forEach(p => { const i = +p.dataset.i; p.setAttribute('class', 'gs' + (i < k ? ' done' : i === k ? ' cur' : '')); });
+    svg.querySelectorAll('.gs').forEach(p => { const i = +p.dataset.i; p.setAttribute('class', 'gs' + (i < K0 ? ' pre' : i < k ? ' done' : i === k ? ' cur' : '')); });
+    box.classList.toggle('hint', miss > 0);
     const g = svg.querySelector('.arrows');
     if (k >= N) { g.innerHTML = ''; return; }
     const m = med(k), a = m[m.length - 1], b = m[Math.max(0, m.length - 2)];
@@ -2315,7 +2356,7 @@ function makePad(box, ch, onStep) {
     g.innerHTML = `<polyline class="arr" points="${m.map(p => p.join(',')).join(' ')}"/><path class="arrh" d="${head}"/>` +
       `<circle class="num" cx="${m[0][0]}" cy="${m[0][1]}" r="50"/><text class="numt" x="${m[0][0]}" y="${m[0][1] + 20}">${k + 1}</text>`;
   }
-  function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, L10(msg)); }
+  function tell(msg) { onStep && onStep(D ? k : (ink.length ? 1 : 0), N, L10(msg), tm); }
   /* ---- ink: width from pen pressure; for a finger, from speed (slow = wider, like a brush) ---- */
   function seg(a, b, c) { // quadratic from mid(a,b) to mid(b,c) through b
     ctx.lineWidth = Math.max(1, (a.w + b.w + c.w) / 3 * BASE);
@@ -2383,16 +2424,16 @@ function makePad(box, ch, onStep) {
     const st = u[0], dirOk = lm < 160 || Math.hypot(st[0] - m[0][0], st[1] - m[0][1]) < Math.hypot(st[0] - m[m.length - 1][0], st[1] - m[m.length - 1][1]);
     if ((near && dirOk) || miss >= 2) {
       k++; miss = 0; arrows();
-      if (k >= N) { box.classList.add('win'); tell('Отлично! Иероглиф нарисован ✓'); sfx('ok'); if (soundOn()) speak(ch, true); }
-      else { sfx('brush'); tell(`Черта ${k + 1} из ${N}: начни у цифры, веди по стрелке`); }
+      if (k >= N) { box.classList.add('win'); tell(mode === 'mem' && tm > 2 ? 'Знак написан, но с подсказками — по памяти ещё раз' : 'Отлично! Иероглиф нарисован ✓'); sfx('ok'); if (soundOn()) speak(ch, true); }
+      else { sfx('brush'); tell(mode === 'mem' ? `Черта ${k + 1} из ${N}` : mode === 'dots' || mode === 'miss' ? `Черта ${k + 1} из ${N}: начни у цифры` : `Черта ${k + 1} из ${N}: начни у цифры, веди по стрелке`); }
     } else {
-      miss++; ink.pop(); repaint(); sfx('bad');
+      miss++; tm++; ink.pop(); repaint(); sfx('bad'); arrows();
       box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
       tell(!near ? `Не та черта. Нужна черта ${k + 1}: от цифры по стрелке` : 'Другое направление: начни у цифры');
     }
   }
-  function clear() { ink = []; k = 0; miss = 0; box.classList.remove('win'); repaint(); arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф'); }
-  arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф');
+  function clear() { ink = []; k = K0; miss = 0; tm = 0; box.classList.remove('win'); repaint(); arrows(); tell(D ? `Черта 1 из ${N}: начни у цифры, веди по стрелке` : 'Обведи серый иероглиф'); }
+  arrows(); tell(!D ? 'Обведи серый иероглиф' : mode === 'mem' ? `Напиши знак по памяти: ${N} ${LANG === 'en' ? (N === 1 ? 'stroke' : 'strokes') : plural(N, 'черта', 'черты', 'черт')}` : mode === 'miss' ? `Допиши ${N - K0 === 1 ? 'последнюю черту' : 'последние черты'}: начни у цифры` : mode === 'dots' ? `Черта 1 из ${N}: начни у цифры` : `Черта 1 из ${N}: начни у цифры, веди по стрелке`);
   function setBrush() { BASE = W / BRUSH[brushKey()][1]; repaint(); }
   return { clear: clear, setBrush: setBrush };
 }
