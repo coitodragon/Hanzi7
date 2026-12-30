@@ -1,5 +1,5 @@
 // Офлайн-режим: приложение кешируется при первом открытии.
-const CACHE = 'hanzi7-v28';
+const CACHE = 'hanzi7-v29';
 const AUDIO = 'hanzi7-audio';   // sounds stay cached across updates (never deleted by an update)
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './data/more.js', './data/scenes.js', './data/msu.js', './data/emo.js'];
 
